@@ -86,3 +86,13 @@ A altura de composição usa 100svh, medida na inicialização e preservada quan
 Execute `node scripts/verificar-toque.cjs` para os testes de reversão e de estabilidade da geometria. Para conferir o percurso de toque num computador, use `/?touch=1#inicio`; em aparelhos de toque ele é selecionado automaticamente. A simulação de mudanças de altura no Chromium não equivale a um teste no Safari físico.
 
 Validação desta alteração: Chromium em 320 × 568, 390 × 844 e 844 × 390; alturas 844 → 760 → 820 sem reconstruir as cenas; navegação e reversão Hero/Sobre; fotos e descrições completas das cinco etapas; diagrama único; movimento reduzido; desktop preservado. Safari em iPhone físico ainda precisa de validação.
+
+### Ajustes móveis de composição — versão 17
+
+Formação e Experiência compartilham um único quadro sticky. A transição em onda termina em 720 ms mesmo sem novos eventos de rolagem e pode voltar a partir do ponto atual. Os atalhos do menu mantêm destinos separados para as duas seções. Ao reduzir os movimentos, a estrutura volta ao fluxo convencional.
+
+Sobre Murilo preserva o texto integral em um único quadro, com corpo ajustado à área disponível e fotografia discreta ao fundo. A citação seguinte ocupa mais espaço com a fonte de destaque original.
+
+No toque, o progresso do método é desenhado como arco geométrico, sem tracejado dependente da escala. Cada etapa corresponde a um quinto do círculo; a divisão de um parágrafo em várias telas não adianta as próximas etapas. O círculo fecha somente no fim da quinta etapa.
+
+Conferidos Chromium 320 × 568, 390 × 667, 390 × 844 e 844 × 390, conteúdo integral, transição e reversão com quadro imóvel, menu, movimento reduzido e altura estável. Safari físico permanece pendente de validação.

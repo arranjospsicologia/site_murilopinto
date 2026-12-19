@@ -51,6 +51,11 @@ window.MuriloPresentation={
         if(kind==='method'){const space=document.createElement('div');space.className='method-diagram-space';entry.inner.insertBefore(space,entry.mark);}
         lines(entry.inner.querySelector('.scene-title'));
         const style=getComputedStyle(entry.panel),limit=Math.min(entry.inner.clientHeight,stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
+        if(native&&kind==='about'){
+          let size=parseFloat(getComputedStyle(p).fontSize);
+          do{p.style.fontSize=size+'px';p.textContent=words.join(' ');lines(p);if(entry.inner.scrollHeight<=limit+1)break;size-=.25;}while(size>=13);
+          return;
+        }
         const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;
         const clearsPhoto=()=>kind!=='method'||innerWidth>767||p.getBoundingClientRect().bottom<=entry.visual.getBoundingClientRect().top-gap+1;
         let low=1,high=words.length,best=1;
