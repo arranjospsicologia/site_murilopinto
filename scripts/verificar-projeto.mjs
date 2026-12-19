@@ -12,7 +12,7 @@ for(const job of data.work.items)phrases.push(job.title,job.company,job.location
 for(const phrase of phrases)assert(visible.includes(normalize(phrase)),`Texto ausente ou alterado: ${phrase}`);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'IDs duplicados');
 for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(id),`Âncora sem destino: ${id}`);
-const files=new Set([...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(s=>!s.includes(':')));
+const files=new Set([...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(s=>!s.includes(':')).map(s=>s.split('?')[0]));
 for(const [,value] of html.matchAll(/srcset="([^"]+)"/g))for(const item of value.split(','))files.add(item.trim().split(' ')[0]);
 const css=fs.readFileSync(path.join(base,'styles.css'),'utf8');for(const [,file]of css.matchAll(/url\("([^"]+)"\)/g))files.add(file);
 for(const file of files)assert(fs.statSync(path.join(base,file)).isFile(),`Arquivo ausente: ${file}`);

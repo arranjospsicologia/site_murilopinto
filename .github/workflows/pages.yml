@@ -23,6 +23,8 @@ jobs:
         run: |
           node --check script.js
           node --check surf-story.js
+          node --check presentation.js
+          node scripts/verificar-apresentacao.cjs
           node scripts/verificar-surfista.cjs
           node scripts/verificar-projeto.mjs
       - name: Preparar arquivos públicos

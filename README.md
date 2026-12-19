@@ -14,7 +14,9 @@ Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.githu
 
 `dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
 
-As entradas do conteúdo completam a animação após o disparo e aparecem uma única vez. O surfista e a onda seguem diretamente a posição da rolagem, podendo parar no salto e reverter ao subir. A opção “Reduzir animações”, no menu, é persistida no navegador; a preferência de movimento reduzido do dispositivo também é respeitada.
+O conteúdo usa cenas fixas na tela. A rolagem conduz a entrada, a permanência de leitura e a saída de cada cena, com sobreposição suave e movimentos horizontais curtos; os textos não sobem como uma folha contínua. A altura disponível determina a divisão dos parágrafos em cenas para evitar cortes. Voltar a rolagem reverte a sequência. O surfista continua ligado diretamente à posição da página.
+
+A fonte de títulos e textos é Rubik, no arquivo variável fornecido por Murilo. A opção “Reduzir animações” oferece a leitura convencional e é persistida no navegador; a preferência do dispositivo também é respeitada.
 
 ## Abrir
 
@@ -33,7 +35,7 @@ Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.
 - `scripts/otimizar-fotos.ps1`: recria as imagens derivadas no Windows com System.Drawing.
 - `scripts/preparar-publicacao.mjs`: prepara a pasta `dist/` com os arquivos de produção.
 
-As fontes utilizadas continuam sendo Bebas Neue e Inter. Na pasta local, `referencia/drive/` preserva os 24 arquivos recebidos, incluindo Rubik e PNGs originais. Os documentos `PLANO_EQUIPE_ANIMACOES.md` e `RELATORIO_IMPLEMENTACAO.md` também permanecem locais.
+Rubik é utilizada em toda a interface, com licença em `assets/fontes/Rubik-OFL.txt`. Na pasta local, `referencia/drive/` preserva os 24 arquivos recebidos. Os documentos de planejamento e relatório também permanecem locais.
 
 ## Publicar como site estático
 

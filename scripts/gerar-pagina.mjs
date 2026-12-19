@@ -26,10 +26,12 @@ const html=`<!doctype html>
   <meta property="og:description" content="${e(d.metadata.socialDescription)}">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='5' y='25' fill='white' font-family='sans-serif' font-size='25' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fontes/bebas-neue-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fontes/rubik-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="presentation.css">
+  <script src="presentation.js" defer></script>
   <script src="surf-story.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
