@@ -50,8 +50,10 @@ window.MuriloPresentation={
         if(kind==='method'){const space=document.createElement('div');space.className='method-diagram-space';entry.inner.insertBefore(space,entry.mark);}
         lines(entry.inner.querySelector('.scene-title'));
         const style=getComputedStyle(entry.panel),limit=Math.min(entry.inner.clientHeight,stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
+        const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;
+        const clearsPhoto=()=>kind!=='method'||innerWidth>767||p.getBoundingClientRect().bottom<=entry.visual.getBoundingClientRect().top-gap+1;
         let low=1,high=words.length,best=1;
-        while(low<=high){const mid=(low+high)>>1;p.textContent=words.slice(0,mid).join(' ');lines(p);if(entry.inner.scrollHeight<=limit+1){best=mid;low=mid+1}else high=mid-1;}
+        while(low<=high){const mid=(low+high)>>1;p.textContent=words.slice(0,mid).join(' ');lines(p);if(entry.inner.scrollHeight<=limit+1&&clearsPhoto()){best=mid;low=mid+1}else high=mid-1;}
         best=design.readingCut(words,best);
         p.textContent=words.splice(0,best).join(' ');
       }

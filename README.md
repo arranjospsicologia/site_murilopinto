@@ -71,3 +71,5 @@ Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 
 - Celular: cabeçalho em uma linha, com 61 px na verificação em 320 px; mais espaço para leitura. O modo de movimento reduzido conserva o conteúdo estático.
 
 Referência de acessibilidade: [W3C — animação decorrente de interações](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
+
+Na metodologia móvel, título e descrição aparecem antes da fotografia em toda a largura. A altura da imagem se adapta à tela e o diagrama fica junto à legenda. A paginação também mede a distância até a foto para manter o texto fora da área da imagem; em telas curtas, preserva a foto enquanto a descrição continua.
