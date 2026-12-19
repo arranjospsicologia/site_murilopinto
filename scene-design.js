@@ -5,6 +5,29 @@ window.MuriloSceneDesign={
     const box=document.createElement('ul');box.className='skills-overview';box.setAttribute('aria-label','Habilidades');
     items.forEach((name,i)=>{const item=document.createElement('li');item.className='overview-skill';item.style.setProperty('--skill-delay',(i*35)+'ms');item.style.setProperty('--skill-drift',(i%2?8:-8)+'px');item.textContent=name.trim();box.append(item);});return box;
   },
+  readingCut(words,limit){
+    let cut=limit;
+    const tail=words.length-cut;if(tail>0&&tail<Math.min(8,cut*.4))cut-=Math.ceil((cut-tail)/2);
+    if(cut>=18&&cut<words.length){
+      for(let i=cut-1;i>=Math.ceil(cut*.65);i--)if(/[.!?;:]$/.test(words[i]))return i+1;
+      const minimum=Math.floor(cut*.8);
+      while(cut>minimum&&/^(a|o|as|os|de|do|da|dos|das|e|em|no|na|nos|nas|para|com|que|por|um|uma)$/i.test(words[cut-1]))cut--;
+    }return cut;
+  },
+  methodPath(step,value){
+    const v=this.clamp(value);
+    if(step===0){const r=.72*v,k=r*.55228475;return 'M'+(.5-r)+' .5C'+(.5-r)+' '+(.5-k)+' '+(.5-k)+' '+(.5-r)+' .5 '+(.5-r)+'S'+(.5+r)+' '+(.5-k)+' '+(.5+r)+' .5S'+(.5+k)+' '+(.5+r)+' .5 '+(.5+r)+'S'+(.5-r)+' '+(.5+k)+' '+(.5-r)+' .5Z';}
+    if(step===1){const edge=-1+3*v;return 'M-2 -1H'+(edge+2)+'L'+(edge-1)+' 2H-2Z';}
+    if(step===2)return 'M0 0H'+v/2+'V1H0Z M'+(1-v/2)+' 0H1V1H'+(1-v/2)+'Z';
+    if(step===3)return 'M0 1H'+v+'V'+(1-v)+'H0Z';
+    const top=.42*(1-v),bottom=.42+.58*v;return 'M0 '+top+'H1V'+bottom+'H0Z';
+  },
+  methodGuides(step){
+    if(step!==1&&step!==3)return null;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','process-guides');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('pathLength','1');
+    path.setAttribute('d',step===1?'M18 82L82 18M72 18H82V28':'M38.2 0V100M61.8 0V100M0 38.2H100M0 61.8H100');svg.append(path);return svg;
+  },
   australia(){
     const box=document.createElement('div');box.className='australia-map';
     box.innerHTML='<svg viewBox="0 0 180 155" role="img" aria-label="Contorno da Austrália"><path pathLength="1" d="M136 125L124 121 114 113 107 116 100 104 85 105 71 110 60 103 47 106 36 114 25 112 23 101 17 96 20 84 18 72 26 59 38 56 44 42 57 44 65 32 77 34 84 19 92 25 96 16 104 21 109 44 119 50 129 38 133 21 139 12 143 39 151 54 153 67 165 82 159 99 148 118Z"/><path class="map-tasmania" pathLength="1" d="M138 150L135 137 146 135 145 145Z"/></svg>';

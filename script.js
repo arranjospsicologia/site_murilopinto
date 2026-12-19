@@ -75,7 +75,7 @@
     if(location.hash!==hash)history.pushState(null,'',hash);const token=++pendingNavigation;
     window.scrollTo({top:desired,behavior:reduced?'instant':'smooth'});
     let stable=0,last=-1;
-    function settle(){if(token!==pendingNavigation)return;const current=scrollY();stable=Math.abs(last-current)<.5?stable+1:0;last=current;if(stable>=5){const heading=presentation&&!reduced?presentation.focusTarget():target.matches('h1,h2,h3,main')?target:target.querySelector('h1,h2,h3');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}schedule(true);return;}requestAnimationFrame(settle);}
+    function settle(){if(token!==pendingNavigation)return;const current=scrollY();stable=Math.abs(last-current)<.5?stable+1:0;last=current;if(stable>=5){const heading=presentation&&!reduced?presentation.focusTarget(target):target.matches('h1,h2,h3,main')?target:target.querySelector('h1,h2,h3');if(presentation&&!reduced&&!heading){requestAnimationFrame(settle);return;}if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}schedule(true);return;}requestAnimationFrame(settle);}
     requestAnimationFrame(settle);
   }
   try{
@@ -95,13 +95,13 @@
     systemMotion.addEventListener('change',setMotion);window.addEventListener('scroll',()=>schedule(),{passive:true});
     window.addEventListener('resize',()=>{if(matchMedia('(min-width:1200px) and (min-height:650px)').matches&&dialog.open)closeMenu();schedule(true);});
     window.addEventListener('pageshow',()=>schedule(true));
-    window.addEventListener('popstate',()=>{pendingNavigation++;const target=document.getElementById(location.hash.slice(1));if(target)revealDestination(target);schedule(true);});
+    window.addEventListener('popstate',()=>{pendingNavigation++;const target=document.getElementById(location.hash.slice(1));if(target)navigate(target,location.hash);else schedule(true);});
     // Uma ação do visitante interrompe a transferência de foco da navegação anterior.
     window.addEventListener('wheel',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('touchstart',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('keydown',event=>{if(['Tab','Home','End','PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(event.key))pendingNavigation++;});
     window.visualViewport?.addEventListener('resize',()=>schedule(true));
-    document.querySelectorAll('img').forEach(img=>img.addEventListener('load',()=>schedule(true),{once:true}));document.fonts?.ready.then(()=>schedule(true));
+    document.querySelectorAll('img').forEach(img=>img.addEventListener('load',()=>schedule(true),{once:true}));document.fonts?.ready.then(()=>{schedule(true);const target=document.getElementById(location.hash.slice(1));if(target&&pendingNavigation===0&&performance.getEntriesByType('navigation')[0]?.type==='navigate')navigate(target,location.hash);});
     if('ResizeObserver' in window){const ro=new ResizeObserver(()=>schedule(true));ro.observe(header);ro.observe(document.querySelector('main'));ro.observe(document.querySelector('footer'));}
     document.addEventListener('focusin',event=>{
       if(menuLock||root.classList.contains('cinematic')||header.contains(event.target)||event.target.matches('main')||event.target.closest('.desktop-nav'))return;

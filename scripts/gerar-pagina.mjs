@@ -6,7 +6,7 @@ const portfolio = 'https://www.behance.net/murilopereira';
 const external = 'target="_blank" rel="noopener noreferrer"';
 const portfolioLink = (label,cls='') => `<a class="${cls}" href="${portfolio}" ${external} aria-label="${label} (abre em nova aba)">${label}<span aria-hidden="true"> ↗</span></a>`;
 const contacts = `<a href="mailto:murilo.pintopereira@gmail.com">E-mail</a><a href="https://wa.me/5551997738316" ${external} aria-label="WhatsApp (abre em nova aba)">WhatsApp <span aria-hidden="true">↗</span></a>`;
-const nav = [...d.menu].sort((a,b)=>{const order=['about','skills','writing','work','education'];return (a.href?99:order.indexOf(a.id))-(b.href?99:order.indexOf(b.id))}).map(m=>m.href ? portfolioLink(m.label,'nav-link') : `<a class="nav-link" href="#${m.id}" data-section-link>${e(m.label)}</a>`).join('\n');
+const nav = [...d.menu].sort((a,b)=>{const order=['about','skills','writing','work','education'];return (a.href?99:order.indexOf(a.id))-(b.href?99:order.indexOf(b.id))}).map(m=>m.href ? portfolioLink(m.label,'nav-link') : `<a class="nav-link" href="#${m.id}" data-section-link data-nav-index="${String(['about','skills','writing','work','education'].indexOf(m.id)+1).padStart(2,'0')}">${e(m.label)}</a>`).join('\n');
 const u = (html,kind='P',cls='') => `<div class="reveal-unit ${cls}" data-unit="${kind}"><div class="motion-target">${html}</div></div>`;
 const label = (text,heading=false) => `<div class="section-label" data-unit="H"><${heading?'h2 tabindex="-1"':'span'} class="eyebrow motion-target">${e(text)}</${heading?'h2':'span'}><div class="label-rule draw-rule" aria-hidden="true"></div></div>`;
 const title = (text,id,cls='')=>u(`<h2 id="${id}" tabindex="-1" class="section-title display preserve-lines ${cls}">${e(text)}</h2>`,'H');
@@ -27,26 +27,26 @@ const html=`<!doctype html>
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='5' y='25' fill='white' font-family='sans-serif' font-size='25' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fontes/bebas-neue-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="presentation.css?v=12">
-  <script src="scene-design.js?v=12" defer></script>
-  <script src="presentation.js?v=12" defer></script>
-  <script src="surf-story.js?v=12" defer></script>
-  <script src="script.js?v=12" defer></script>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="presentation.css?v=13">
+  <script src="scene-design.js?v=13" defer></script>
+  <script src="presentation.js?v=13" defer></script>
+  <script src="surf-story.js?v=13" defer></script>
+  <script src="script.js?v=13" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <div class="header-start"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button></div>
+    <div class="header-start"><a class="header-home" href="#inicio" data-section-link>Murilo Pinto Pereira</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button></div>
     <div class="header-contacts" aria-label="Contato">${contacts}</div>
   </header>
   <dialog id="site-menu" aria-labelledby="menu-title">
     <div class="menu-top"><p id="menu-title" class="eyebrow">Navegação</p><button class="menu-close" autofocus type="button">Fechar <span aria-hidden="true">×</span></button></div>
-    <nav class="dialog-nav" aria-label="Menu principal"><a class="nav-link" href="#inicio" data-section-link>Início</a>${nav}<a class="nav-link" href="#contato" data-section-link>Contato</a></nav>
+    <nav class="dialog-nav" aria-label="Menu principal"><a class="nav-link" href="#inicio" data-section-link>Início</a>${nav}<a class="nav-link" href="#contato" data-section-link data-nav-index="06">Contato</a></nav>
     <div class="menu-contacts">${contacts}</div>
     <button class="motion-toggle" type="button" aria-pressed="false">Reduzir animações</button>
   </dialog>
-  <nav class="desktop-nav" aria-label="Navegação principal">${nav}<a class="nav-link" href="#contato" data-section-link>Contato</a><button class="motion-toggle" type="button" aria-pressed="false">Reduzir animações</button></nav>
+  <nav class="desktop-nav" aria-label="Navegação principal">${nav}<a class="nav-link" href="#contato" data-section-link data-nav-index="06">Contato</a><button class="motion-toggle" type="button" aria-pressed="false">Reduzir animações</button></nav>
   <noscript><nav class="no-script-nav" aria-label="Navegação">${nav}</nav></noscript>
   <main id="conteudo" tabindex="-1">
     <section class="hero" id="inicio" aria-labelledby="intro-title">
@@ -92,8 +92,8 @@ const html=`<!doctype html>
   </main>
   <footer class="contact-footer" id="contato" aria-labelledby="contact-title"><div class="container">
     ${u('<h2 id="contact-title" class="display" tabindex="-1">Contato</h2>','H')}
-    <div class="footer-actions">${portfolioLink('Ver portfólio')}${contacts}</div>
-    <p class="footer-email">murilo.pintopereira@gmail.com</p>
+    <div class="footer-actions"><a class="contact-primary" href="https://wa.me/5551997738316" ${external} aria-label="WhatsApp (abre em nova aba)">WhatsApp <span aria-hidden="true">↗</span></a><a href="mailto:murilo.pintopereira@gmail.com">E-mail</a>${portfolioLink('Ver portfólio')}</div>
+    <a class="footer-email" href="mailto:murilo.pintopereira@gmail.com">murilo.pintopereira@gmail.com</a>
     <a class="back-top" href="#inicio" data-section-link>Voltar ao início <span aria-hidden="true">↑</span></a>
   </div></footer>
   <div class="scroll-story" aria-hidden="true">

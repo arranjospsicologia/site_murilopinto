@@ -14,7 +14,7 @@ Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.githu
 
 `dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
 
-O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens surgem através de um recorte SVG com borda de água. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as dez habilidades compartilham uma tela com divisores discretos. Nas experiências, título da seção, empresa, cargo, período e tags permanecem como contexto dos relatos. A rolagem tem uma breve acomodação visual no conteúdo; o surfista continua ligado diretamente à posição real da página.
+O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens usam recortes SVG associados ao conteúdo: foco no diagnóstico, direção na estratégia, convergência no conceito, construção no desenvolvimento e horizonte na entrega. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as dez habilidades compartilham uma tela com divisores discretos. Nas experiências, título da seção, empresa, cargo, período e tags permanecem como contexto dos relatos. A rolagem dispara transições de conteúdo que se completam em 720 ms, inclusive com a rolagem parada, e podem ser revertidas durante o movimento. O surfista continua ligado diretamente à posição real da página.
 
 A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
@@ -59,3 +59,15 @@ Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 
 - Portfólio do cabeçalho removido; mantidos Hero e menu, além da chamada no contato final.
 - Onda sincronizada às seções: surge à esquerda em Habilidades, alcança o surfista em Experiência e o personagem termina além da borda direita. O surfista continua uma função da rolagem real: curvas verticais na onda, aéreo com grab, apoio sobre os joelhos ao subir e descer e remada em perfil com articulação de braços, tronco e pernas.
 
+
+## Direção visual e leitura
+
+- Abertura: o portfólio é a ação principal; o papel de designer recebe contraste legível. O nome no cabeçalho oferece retorno ao início.
+- Sobre e citação: o texto mantém sua posição; a citação abre o campo de leitura a partir do centro. Destaques pontuais usam somente palavras e números já presentes no conteúdo.
+- Carreira: a paginação prefere finais de frase e evita artigos ou preposições isolados no fim dos trechos; empresas, funções e tags permanecem como contexto. Valores e resultados existentes recebem ênfase, sem contadores que alterem os números.
+- Método: cada imagem tem um gesto associado à etapa. A fotografia anterior sustenta a transição da próxima; legendas trocam sem sobreposição e o ponto do diagrama acompanha o conteúdo ativo. Na estratégia há um vetor discreto de direção; no desenvolvimento, guias em 38,2%/61,8% remetem ao planejamento.
+- Navegação: índices acompanham os capítulos; o destaque segue a cena predominante; o endereço direto de uma seção é corrigido após carregar as fontes. O foco aguarda o título de destino ficar ativo.
+- Contato: WhatsApp como ação principal, e-mail selecionável e clicável, portfólio como alternativa. O quadro permanece no fim da página.
+- Celular: cabeçalho em uma linha, com 61 px na verificação em 320 px; mais espaço para leitura. O modo de movimento reduzido conserva o conteúdo estático.
+
+Referência de acessibilidade: [W3C — animação decorrente de interações](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

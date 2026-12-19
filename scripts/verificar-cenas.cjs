@@ -21,3 +21,25 @@ assert(design.timelineCursor(events,2300,end)>events.length-1,'A linha deve cont
 assert(design.timelineCursor(events,2800,end)>design.timelineCursor(events,2300,end),'A linha não pode estacionar após 2026');
 for(const event of events)assert(Math.abs(design.timelineCursor(events,event.start-.000001,end)-design.timelineCursor(events,event.start+.000001,end))<.000001,'Não deve haver salto nas junções');
 console.log('Linha do tempo: 10.001 posições contínuas e avanço além da última experiência.');
+
+// Recortes distintos, contínuos e limitados ao progresso normalizado.
+for(let step=0;step<5;step++){
+ let previous;
+ for(let i=0;i<=10000;i++){
+  const path=design.methodPath(step,i/10000);assert(!/NaN|Infinity|undefined/.test(path));
+  const coordinates=path.match(/-?(?:\d*\.\d+|\d+)/g).map(Number);assert(coordinates.every(Number.isFinite));
+  if(previous)coordinates.forEach((n,j)=>assert(Math.abs(n-previous[j])<.004,'O recorte não pode saltar entre quadros'));
+  previous=coordinates;
+ }
+ assert.equal(design.methodPath(step,-1),design.methodPath(step,0));
+ assert.equal(design.methodPath(step,2),design.methodPath(step,1));
+}
+assert.equal(new Set(Array.from({length:5},(_,i)=>design.methodPath(i,.5))).size,5);
+const sentence='Primeira frase completa para compreender o contexto da marca e seus objetivos. Segunda frase para aprofundar as decisões visuais e organizar a entrega final.'.split(' ');
+assert.equal(design.readingCut(sentence,20),12,'Privilegiar um final de frase quando houver espaço suficiente');
+for(const capacity of [7,18,24,60]){
+ const remaining=sentence.slice(),pages=[];
+ while(remaining.length){const count=design.readingCut(remaining,Math.min(capacity,remaining.length));assert(count>0&&count<=capacity);pages.push(...remaining.splice(0,count));}
+ assert.deepEqual(pages,sentence,'A paginação deve preservar todas as palavras, na mesma ordem');
+}
+console.log('Método: cinco gestos distintos em 50.005 quadros contínuos; paginação preserva frases e conteúdo.');
