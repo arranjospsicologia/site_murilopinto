@@ -11,25 +11,26 @@
   <meta property="og:description" content="Visual Storyteller &amp; Documentary Photographer">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='5' y='25' fill='white' font-family='sans-serif' font-size='25' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fontes/rubik-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="presentation.css?v=4">
-  <script src="presentation.js?v=4" defer></script>
+  <link rel="preload" href="assets/fontes/bebas-neue-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="presentation.css?v=5">
+  <script src="scene-design.js?v=5" defer></script>
+  <script src="presentation.js?v=5" defer></script>
   <script src="surf-story.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <div class="header-start"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button><a class="header-portfolio" href="https://www.behance.net/murilopereira" target="_blank" rel="noopener noreferrer" aria-label="Portfólio (abre em nova aba)">Portfólio<span aria-hidden="true"> ↗</span></a></div>
+    <div class="header-start"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button></div>
     <div class="header-contacts" aria-label="Contato"><a href="mailto:murilo.pintopereira@gmail.com">E-mail</a><a href="https://wa.me/5551997738316" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (abre em nova aba)">WhatsApp <span aria-hidden="true">↗</span></a></div>
   </header>
   <dialog id="site-menu" aria-labelledby="menu-title">
     <div class="menu-top"><p id="menu-title" class="eyebrow">Navegação</p><button class="menu-close" autofocus type="button">Fechar <span aria-hidden="true">×</span></button></div>
     <nav class="dialog-nav" aria-label="Menu principal"><a class="nav-link" href="#inicio" data-section-link>Início</a><a class="nav-link" href="#about" data-section-link>Sobre mim</a>
 <a class="nav-link" href="#skills" data-section-link>Habilidades</a>
-<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#writing" data-section-link>Formação</a>
+<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#education" data-section-link>Metodologia</a>
 <a class="nav-link" href="https://www.behance.net/murilopereira" target="_blank" rel="noopener noreferrer" aria-label="Portfólio (abre em nova aba)">Portfólio<span aria-hidden="true"> ↗</span></a><a class="nav-link" href="#contato" data-section-link>Contato</a></nav>
     <div class="menu-contacts"><a href="mailto:murilo.pintopereira@gmail.com">E-mail</a><a href="https://wa.me/5551997738316" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (abre em nova aba)">WhatsApp <span aria-hidden="true">↗</span></a></div>
@@ -37,14 +38,14 @@
   </dialog>
   <nav class="desktop-nav" aria-label="Navegação principal"><a class="nav-link" href="#about" data-section-link>Sobre mim</a>
 <a class="nav-link" href="#skills" data-section-link>Habilidades</a>
-<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#writing" data-section-link>Formação</a>
+<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#education" data-section-link>Metodologia</a>
 <a class="nav-link" href="https://www.behance.net/murilopereira" target="_blank" rel="noopener noreferrer" aria-label="Portfólio (abre em nova aba)">Portfólio<span aria-hidden="true"> ↗</span></a><a class="nav-link" href="#contato" data-section-link>Contato</a><button class="motion-toggle" type="button" aria-pressed="false">Reduzir animações</button></nav>
   <noscript><nav class="no-script-nav" aria-label="Navegação"><a class="nav-link" href="#about" data-section-link>Sobre mim</a>
 <a class="nav-link" href="#skills" data-section-link>Habilidades</a>
-<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#writing" data-section-link>Formação</a>
+<a class="nav-link" href="#work" data-section-link>Experiência</a>
 <a class="nav-link" href="#education" data-section-link>Metodologia</a>
 <a class="nav-link" href="https://www.behance.net/murilopereira" target="_blank" rel="noopener noreferrer" aria-label="Portfólio (abre em nova aba)">Portfólio<span aria-hidden="true"> ↗</span></a></nav></noscript>
   <main id="conteudo" tabindex="-1">
@@ -69,6 +70,13 @@
       <div class="section-label" data-unit="H"><span class="eyebrow motion-target">EXPERIÊNCIA</span><div class="label-rule draw-rule" aria-hidden="true"></div></div><div class="reveal-unit " data-unit="H"><div class="motion-target"><h2 id="skills-title" tabindex="-1" class="section-title display preserve-lines skills-title">HABILIDADES</h2></div></div>
       <ul class="skills-grid"><li class="skill" data-unit="T"><span class="motion-target">Branding</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target"> Key Visual</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Identidade Visual</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Marketing de Performance</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Direção de Arte</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">UI &amp; UX Design</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Design System</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Design de Embalagens</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Design para Redes Sociais</span><span class="draw-rule" aria-hidden="true"></span></li><li class="skill" data-unit="T"><span class="motion-target">Motion Design</span><span class="draw-rule" aria-hidden="true"></span></li></ul>
     </div></section>
+    <section class="section" id="writing" aria-labelledby="academic-title"><div class="container">
+      <div class="section-label" data-unit="H"><span class="eyebrow motion-target">FORMAÇÃO</span><div class="label-rule draw-rule" aria-hidden="true"></div></div><div class="reveal-unit " data-unit="H"><div class="motion-target"><h2 id="academic-title" tabindex="-1" class="section-title display preserve-lines ">FORMAÇÃO
+ACADÊMICA</h2></div></div>
+      <div class="academic-list"><div class="academic-item" data-unit="T"><span class="draw-rule" aria-hidden="true"></span><h3 class="academic-title motion-target">GRADUAÇÃO
+PUBLICIDADE E PROPAGANDA</h3><p class="academic-institution motion-target">PUCRS — 2010</p></div><div class="academic-item" data-unit="T"><span class="draw-rule" aria-hidden="true"></span><h3 class="academic-title motion-target">PÓS - GRADUAÇÃO
+VISUAL ARTS</h3><p class="academic-institution motion-target">RAFFLES COLLEGE OF DESIGN (AUSTRÁLIA) — 2013</p></div></div>
+    </div></section>
     <section class="section" id="work" aria-labelledby="work-title"><div class="container">
       <div class="section-label" data-unit="H"><span class="eyebrow motion-target">CARREIRA</span><div class="label-rule draw-rule" aria-hidden="true"></div></div><div class="reveal-unit " data-unit="H"><div class="motion-target"><h2 id="work-title" tabindex="-1" class="section-title display preserve-lines ">EXPERIÊNCIAS
 PROFISSIONAIS</h2></div></div>
@@ -85,13 +93,6 @@ PROFISSIONAIS</h2></div></div>
         <div class="work-identification" data-unit="T"><span class="draw-rule" aria-hidden="true"></span><div class="motion-target work-identification-grid"><div class="work-heading"><h3 class="work-title">Designer Gráfico Pleno</h3><p class="work-company">Gad Design</p><p class="work-city">Porto Alegre</p></div><p class="work-period eyebrow">2016 — 2020</p></div></div>
         <div class="work-body"><div class="reveal-unit " data-unit="P"><div class="motion-target"><p class="work-description">Atuei como Designer na GAD Design, um dos principais núcleos de design do Brasil, sendo responsável pelo atendimento das contas de endomarketing da Gerdau e participando do desenvolvimento de diversos projetos de logotipos e identidades visuais.</p></div></div><div class="reveal-unit " data-unit="G"><div class="motion-target"><ul class="tags" aria-label="Áreas de atuação"><li class="tag">Brang</li><li class="tag">Branding</li><li class="tag">Identidade Visual</li><li class="tag">Logotipo</li><li class="tag">Desing System</li></ul></div></div></div>
       </article></div>
-    </div></section>
-    <section class="section" id="writing" aria-labelledby="academic-title"><div class="container">
-      <div class="section-label" data-unit="H"><span class="eyebrow motion-target">FORMAÇÃO</span><div class="label-rule draw-rule" aria-hidden="true"></div></div><div class="reveal-unit " data-unit="H"><div class="motion-target"><h2 id="academic-title" tabindex="-1" class="section-title display preserve-lines ">FORMAÇÃO
-ACADÊMICA</h2></div></div>
-      <div class="academic-list"><div class="academic-item" data-unit="T"><span class="draw-rule" aria-hidden="true"></span><h3 class="academic-title motion-target">GRADUAÇÃO
-PUBLICIDADE E PROPAGANDA</h3><p class="academic-institution motion-target">PUCRS — 2010</p></div><div class="academic-item" data-unit="T"><span class="draw-rule" aria-hidden="true"></span><h3 class="academic-title motion-target">PÓS - GRADUAÇÃO
-VISUAL ARTS</h3><p class="academic-institution motion-target">RAFFLES COLLEGE OF DESIGN (AUSTRÁLIA) — 2013</p></div></div>
     </div></section>
     <section class="section section--surface" id="education" aria-labelledby="method-title"><div class="container">
       <div class="section-label" data-unit="H"><span class="eyebrow motion-target">ETAPAS DO PROCESSO</span><div class="label-rule draw-rule" aria-hidden="true"></div></div><div class="reveal-unit " data-unit="H"><div class="motion-target"><h2 id="method-title" tabindex="-1" class="section-title display preserve-lines ">METODOLOGIA</h2></div></div>

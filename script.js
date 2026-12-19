@@ -57,7 +57,7 @@
     let active='inicio';for(const s of sectionPositions){if(s.top<=y+headerHeight+100)active=s.id;}
     if(presentation&&!reduced){presentation.render(y);active=presentation.section(y);}
     links.forEach(link=>{const match=link.hash===`#${active}`;link.classList.toggle('is-active',match);if(match)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    progress.style.transform=`scaleX(${p})`;if(scene&&!reduced&&!compact)scene.render(p,width,stageHeight);previousY=y;
+    progress.style.transform=`scaleX(${p})`;if(scene&&!reduced&&!compact)scene.render(presentation?presentation.surfProgress(y):p,width,stageHeight,p);previousY=y;
   }
   function schedule(dirty=false){if(dirty)geometryDirty=true;if(!frame)frame=requestAnimationFrame(()=>{try{update();}catch(error){failOpen(error);}});}
   function failOpen(error){observer?.disconnect();units.forEach(unit=>unit.classList.remove('is-prepared','water-prepared'));root.classList.remove('story-ready','cinematic');console.error('Não foi possível ativar os efeitos.',error);}

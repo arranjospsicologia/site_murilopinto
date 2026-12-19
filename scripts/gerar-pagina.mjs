@@ -6,7 +6,7 @@ const portfolio = 'https://www.behance.net/murilopereira';
 const external = 'target="_blank" rel="noopener noreferrer"';
 const portfolioLink = (label,cls='') => `<a class="${cls}" href="${portfolio}" ${external} aria-label="${label} (abre em nova aba)">${label}<span aria-hidden="true"> ↗</span></a>`;
 const contacts = `<a href="mailto:murilo.pintopereira@gmail.com">E-mail</a><a href="https://wa.me/5551997738316" ${external} aria-label="WhatsApp (abre em nova aba)">WhatsApp <span aria-hidden="true">↗</span></a>`;
-const nav = d.menu.map(m=>m.href ? portfolioLink(m.label,'nav-link') : `<a class="nav-link" href="#${m.id}" data-section-link>${e(m.label)}</a>`).join('\n');
+const nav = [...d.menu].sort((a,b)=>{const order=['about','skills','writing','work','education'];return (a.href?99:order.indexOf(a.id))-(b.href?99:order.indexOf(b.id))}).map(m=>m.href ? portfolioLink(m.label,'nav-link') : `<a class="nav-link" href="#${m.id}" data-section-link>${e(m.label)}</a>`).join('\n');
 const u = (html,kind='P',cls='') => `<div class="reveal-unit ${cls}" data-unit="${kind}"><div class="motion-target">${html}</div></div>`;
 const label = (text,heading=false) => `<div class="section-label" data-unit="H"><${heading?'h2 tabindex="-1"':'span'} class="eyebrow motion-target">${e(text)}</${heading?'h2':'span'}><div class="label-rule draw-rule" aria-hidden="true"></div></div>`;
 const title = (text,id,cls='')=>u(`<h2 id="${id}" tabindex="-1" class="section-title display preserve-lines ${cls}">${e(text)}</h2>`,'H');
@@ -26,17 +26,18 @@ const html=`<!doctype html>
   <meta property="og:description" content="${e(d.metadata.socialDescription)}">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='5' y='25' fill='white' font-family='sans-serif' font-size='25' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fontes/rubik-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="presentation.css?v=4">
-  <script src="presentation.js?v=4" defer></script>
+  <link rel="preload" href="assets/fontes/bebas-neue-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="presentation.css?v=5">
+  <script src="scene-design.js?v=5" defer></script>
+  <script src="presentation.js?v=5" defer></script>
   <script src="surf-story.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <div class="header-start"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button>${portfolioLink('Portfólio','header-portfolio')}</div>
+    <div class="header-start"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">+</span></button></div>
     <div class="header-contacts" aria-label="Contato">${contacts}</div>
   </header>
   <dialog id="site-menu" aria-labelledby="menu-title">
@@ -103,5 +104,8 @@ const html=`<!doctype html>
   </div>
 </body>
 </html>\n`;
-fs.writeFileSync(new URL('../index.html',import.meta.url),html);
+const formation=html.match(/    <section class="section" id="writing"[\s\S]*?<\/section>/)[0];
+const career=html.match(/    <section class="section" id="work"[\s\S]*?<\/section>/)[0];
+const ordered=html.replace(career,'__CAREER__').replace(formation,career).replace('__CAREER__',formation);
+fs.writeFileSync(new URL('../index.html',import.meta.url),ordered);
 console.log('index.html atualizado com o conteúdo da referência.');

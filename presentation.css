@@ -82,3 +82,71 @@
 /* O cabeçalho não muda de lugar quando muda a quantidade de itens. */
 .scene-skills .scene-inner,.scene-course .scene-inner{display:grid;height:100%;grid-template-rows:20px auto 1fr 12px;gap:24px}
 .scene-skills .skills-grid,.scene-course .academic-item{align-self:center}
+/* Tipografia da referência original: Bebas Neue 400 + Inter 300/400. */
+body{font-family:Inter,system-ui,sans-serif;font-weight:400}
+.display,.scene-title,.scene-hero .hero-title,.scene-quote .about-quote h2{font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;letter-spacing:-.02em!important;line-height:.9}
+.scene-paragraph,.scene-composed .scene-paragraph{font-family:Inter,system-ui,sans-serif;font-weight:400}
+.scene-hero .hero-title{font-size:min(15vw,192px,calc((100dvh - var(--header-height) - var(--bottom-reserve) - 240px)/2.55));line-height:.85}
+.scene-hero .hero-title .hero-role{font-weight:400;color:#525252}
+.scene-about .scene-title{font-size:clamp(58px,7vw,100px);text-transform:uppercase;line-height:.9}
+.scene-method .scene-title{font-family:Inter,system-ui,sans-serif!important;font-weight:300!important;font-size:clamp(23px,2.4vw,34px);letter-spacing:-.02em!important;line-height:1.15}
+.scene-identity .scene-title,.scene-work .scene-title,.scene-tags .scene-title{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;font-size:clamp(28px,3.8vw,48px);line-height:1.1}
+.scene-inner .academic-title{font-family:Inter,system-ui,sans-serif;font-weight:300}
+.scene-chapter .scene-title,.scene-course .scene-title,.scene-planning .scene-title{font-size:clamp(50px,8vw,116px);line-height:.9}
+/* Uma única cena mantém as dez habilidades no mesmo percurso. */
+.scene-skills .scene-inner{display:block;position:relative;height:100%}
+.scene-skills .scene-kicker{text-align:center}
+.scene-skills .scene-title{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:clamp(64px,8vw,120px);line-height:.9}
+.scene-skills .tide-rule{position:absolute;bottom:0;left:calc(50% - 50px)}
+.skills-constellation{position:absolute;top:145px;bottom:28px;left:0;right:0}
+.skills-spiral{position:relative;width:100%;height:100%;list-style:none;padding:0;margin:0}
+.spiral-skill{position:absolute;left:0;top:0;width:190px;max-width:30%;text-align:center;line-height:1.35;font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:300;color:#acbbc3;will-change:transform,opacity;transform-origin:center}
+.spiral-skill.is-current{color:#fff;font-weight:400}
+/* A linha cronológica desliza sob um marcador central. */
+.scroll-panel[data-timeline] .scene-inner{height:calc(100% - 82px);margin-top:0;margin-bottom:82px}
+.career-timeline{position:absolute;left:40px;right:40px;bottom:12px;height:72px;overflow:hidden;pointer-events:none;opacity:0;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.career-timeline::after{content:'';position:absolute;left:50%;top:0;width:1px;height:17px;background:#d1e0e7}
+.timeline-track{position:absolute;top:10px;left:0;height:1px;width:1800px;background:#40525c;will-change:transform}
+.timeline-event{position:absolute;top:0;width:210px;transform:translateX(-50%);text-align:center;color:#738894}
+.timeline-event::before{content:'';position:absolute;left:50%;top:-3px;width:6px;height:6px;border-radius:50%;background:#40525c}
+.timeline-event span{display:block;margin-top:10px;font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1}
+.timeline-event small{display:block;margin-top:6px;font-family:Inter,system-ui,sans-serif;font-size:9px;line-height:1.3;letter-spacing:.5px;text-transform:uppercase}
+.timeline-event.is-current{color:#eef5f8}.timeline-event.is-current::before{background:#b2d4e4}
+.scene-course .scene-inner{position:relative}.scene-course .scene-title{font-size:clamp(48px,6vw,88px)}
+.australia-map{position:absolute;right:0;bottom:10px;width:130px;color:#8db0c1;line-height:0}
+.australia-map svg{width:100%;height:auto;display:block}.australia-map path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.australia-map span{display:block;font-size:9px;line-height:15px;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:5px}
+/* Planejamento: cinco pontos e retorno ao primeiro. */
+.scene-planning .scene-inner{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:20px 1fr 12px;height:100%;gap:24px 60px}
+.scene-planning .scene-kicker{grid-area:1/1}.scene-planning .scene-title{grid-area:2/1;align-self:center}.scene-planning .tide-rule{grid-area:3/1}
+.planning-board{grid-area:1/2/4/3;align-self:center;color:#7199ac}
+.planning-board svg{width:100%;display:block;overflow:visible}.planning-board circle,.planning-board path{stroke:currentColor;fill:none;stroke-width:1}
+.planning-board .planning-grid{opacity:.12}.planning-board g circle{fill:#0a0a0a;stroke:#c2dce8;stroke-width:1.5}.planning-board text{fill:#b5cbd6;font:20px 'Bebas Neue',sans-serif;letter-spacing:4px}.planning-board .planning-return{stroke:#c2dce8}
+.method-cycle{position:absolute;right:52px;bottom:25px;width:78px;height:78px;opacity:0;pointer-events:none;color:#a4c7d7;background:#0a0a0ad9;border-radius:50%}
+.method-cycle svg{display:block;width:100%;height:100%;overflow:visible}.method-cycle circle{fill:none;stroke-width:1.3}.cycle-track{stroke:#33434b}.cycle-progress{stroke:#b5d7e7;stroke-dasharray:1;stroke-dashoffset:1}.cycle-arrow{fill:none;stroke:#b5d7e7;stroke-width:1.3;opacity:0}
+.method-cycle span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:11px Inter,system-ui,sans-serif;letter-spacing:1px}
+@media(min-width:1200px) and (min-height:650px){.career-timeline{right:208px;left:64px}.method-cycle{right:224px}}
+@media(max-width:767px){
+ .scene-hero .hero-title{font-size:15vw}
+ .scene-about .scene-title{font-size:clamp(54px,15vw,74px)}
+ .scene-method .scene-title{font-size:23px;line-height:1.15}
+ .scene-skills .scene-title{top:27px;font-size:68px}.skills-constellation{top:114px;bottom:24px}
+ .spiral-skill{font-size:13px;width:108px;max-width:36%;line-height:1.35}
+ .career-timeline{left:24px;right:24px;bottom:8px;height:64px}.timeline-event span{font-size:20px}
+ .scene-course .scene-title{font-size:48px}.scene-course .scene-inner{gap:18px}.scene-inner .academic-title{font-size:20px}
+ .australia-map{width:84px;bottom:0;right:0}.australia-map span{font-size:8px}
+ .scene-course:has(.australia-map) .academic-item{padding-bottom:75px}
+ .scene-planning .scene-inner{grid-template-columns:1fr;grid-template-rows:20px auto 1fr 12px;gap:22px}
+ .scene-planning .scene-title{grid-area:2/1;font-size:68px}.planning-board{grid-area:3/1;width:min(220px,65%);justify-self:center}.scene-planning .tide-rule{grid-area:4/1}
+ .method-cycle{width:62px;height:62px;right:27px;bottom:22px}
+ .scene-method .tide-rule{width:65px}
+}
+@media(max-height:620px){
+ .scene-skills .scene-title{top:25px;font-size:56px}.skills-constellation{top:95px;bottom:18px}.spiral-skill{font-size:11px;width:90px;max-width:34%;line-height:1.25}
+ .scene-about .scene-title{font-size:54px}.scene-method .scene-title{font-size:21px}
+ .scene-course .scene-title{font-size:38px}.scene-inner .academic-title{font-size:17px}.scene-inner .academic-institution{margin-top:10px;font-size:10px}.australia-map{width:66px}.scene-course:has(.australia-map) .academic-item{padding-bottom:60px}
+ .scene-planning .scene-title{font-size:54px}.planning-board{width:145px}.scene-planning .scene-inner{gap:12px}
+}
+@media(max-width:767px){.method-cycle{top:28px;bottom:auto;right:30px}}
+@media(max-height:620px){.spiral-skill{font-size:13px;width:92px;line-height:1.25}}
+@media(max-height:620px){.skills-constellation{top:85px;bottom:0}}

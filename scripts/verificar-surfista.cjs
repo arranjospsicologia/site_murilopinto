@@ -28,3 +28,14 @@ for(const [id,expected] of [['arm-left',[-12,-3]],['arm-right',[12,-3]],['leg-le
   world.forEach((coordinate,i)=>assert(Math.abs(coordinate-expected[i])<.005,`${id} fora da prancha`));
 }
 console.log('Surfista: 10.001 posições verificadas; reversão exata, fases contínuas, ápice e apoios na prancha válidos.');
+renderer.render(.14,1280,72,.15);
+const startScene=numbers(attributes.get('#story-scene:transform'));
+const startWave=numbers(attributes.get('#story-wave:transform'));
+const left=startScene[0]+startScene[2]*(startWave[0]-40);
+assert(left>=0&&left<15,'A onda precisa nascer junto da borda esquerda');
+renderer.render(.35,1280,72,.30);
+const catchWave=numbers(attributes.get('#story-wave:transform'));
+assert(Math.abs((catchWave[0]-12)*.78)<20,'A onda precisa alcançar a prancha no início da experiência');
+renderer.render(1,320,56,1);
+assert(numbers(attributes.get('#story-scene:transform'))[0]>340,'O personagem deve terminar inteiramente além da borda');
+console.log('Onda junto da borda, alcance da prancha e saída completa conferidos.');

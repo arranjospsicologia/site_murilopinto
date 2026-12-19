@@ -27,9 +27,9 @@
     const ids=['story-scene','story-wave','wave-mass','story-foam','story-rider','story-body','arm-left','arm-right','leg-left','leg-right'];
     const el=Object.fromEntries(ids.map(id=>[id,container.querySelector('#'+id)]));
     const set=(id,key,value)=>el[id].setAttribute(key,value),f=n=>Math.round(n*1000)/1000;
-    function render(progress,width,height){
+    function render(progress,width,height,travel=progress){
       const v=pose(progress),scale=height<65?.62:.78;
-      const x=mix(24,width-24,v.p),y=height-9;
+      const x=mix(24,width-24,travel)+64*smooth(clamp((travel-.92)/.08)),y=height-9;
       set('story-scene','transform',`translate(${f(x)} ${y}) scale(${scale})`);
       set('story-rider','transform',`translate(0 ${f(v.boardY)}) rotate(${f(v.boardAngle)})`);
       set('story-body','transform',`translate(-2 ${f(v.bodyY)}) rotate(${f(v.bodyAngle)})`);
@@ -45,7 +45,8 @@
       set('arm-left','d',`M-4-3Q${elbowL} ${handL}`);set('arm-right','d',`M4-3Q${elbowR} ${handR}`);
       set('leg-left','d',`M-4 6Q${kneeL} ${footL}`);set('leg-right','d',`M4 6Q${kneeR} ${footR}`);
       set('story-wave','opacity',f(v.waveOpacity));
-      set('story-wave','transform',`translate(${f(v.waveX)} 0) scale(1 ${f(v.waveScaleY)})`);
+      const catchUp=smooth(clamp((v.p-.14)/.21)),waveX=mix((36-x)/scale,v.waveX,catchUp);
+      set('story-wave','transform',`translate(${f(waveX)} 0) scale(1 ${f(v.waveScaleY)})`);
       const curl=smooth(clamp((v.p-.60)/.22));
       set('wave-mass','d',`M-40 0C-43-13-32-29-21-29C${f(-15+curl*6)}-29 ${f(-11+curl*9)} ${f(-26+curl*10)} ${f(-11+curl*7)} ${f(-22+curl*12)}C-24-28-28-10-12 0Z`);
       set('story-foam','opacity',f(v.foamOpacity));

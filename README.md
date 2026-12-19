@@ -18,7 +18,7 @@ O conteúdo usa cenas fixas com composição editorial: texto e fotografia compa
 
 A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
-A fonte de títulos e textos é Rubik, no arquivo variável fornecido por Murilo. A opção “Reduzir animações” oferece a leitura convencional e é persistida no navegador; a preferência do dispositivo também é respeitada.
+A tipografia foi restaurada conforme a referência: Bebas Neue 400 no Hero, nos títulos principais e na citação; Inter 300/400 nos demais textos. A opção “Reduzir animações” oferece a leitura convencional e é persistida no navegador; a preferência do dispositivo também é respeitada.
 
 ## Abrir
 
@@ -37,7 +37,7 @@ Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.
 - `scripts/otimizar-fotos.ps1`: recria as imagens derivadas no Windows com System.Drawing.
 - `scripts/preparar-publicacao.mjs`: prepara a pasta `dist/` com os arquivos de produção.
 
-Rubik é utilizada em toda a interface, com licença em `assets/fontes/Rubik-OFL.txt`. Na pasta local, `referencia/drive/` preserva os 24 arquivos recebidos. Os documentos de planejamento e relatório também permanecem locais.
+As fontes da referência são utilizadas na interface. Rubik e sua licença continuam preservadas nos materiais recebidos. Na pasta local, `referencia/drive/` preserva os 24 arquivos recebidos. Os documentos de planejamento e relatório também permanecem locais.
 
 ## Publicar como site estático
 
@@ -50,3 +50,12 @@ Os textos profissionais, a ordem das seções e a identidade tipográfica seguem
 Execute `npm test` para continuidade e reversibilidade da cena; `npm run check` para preservação dos textos, recursos e âncoras. Com o servidor ativo, `node scripts/verificar-projeto.mjs --http` verifica também as rotas de produção.
 
 Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 768, 844, 1280 e 1440 px. Não houve teste em aparelhos físicos ou Safari. Os resultados completos estão no relatório local de implementação.
+
+## Percursos por seção
+
+- Habilidades: uma única cena com os dez nomes, que entram no centro e se reorganizam em espiral, com rotação e ampliação suave. O conjunto fica completo ao final.
+- Formação antes da carreira, com linha do tempo contínua entre 2010, 2013 e os períodos nas empresas. O contorno simplificado da Austrália é desenhado durante a entrada da pós-graduação.
+- Metodologia: composição de planejamento, cinco pontos e um círculo que se completa ao longo das etapas, terminando com uma seta de retorno.
+- Portfólio do cabeçalho removido; mantidos Hero e menu, além da chamada no contato final.
+- Onda sincronizada às seções: surge à esquerda em Habilidades, alcança o surfista em Experiência e o personagem termina além da borda direita. O surfista continua uma função da rolagem real.
+
