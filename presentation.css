@@ -79,3 +79,6 @@
 }
 @media(max-height:620px){.scene-composed .scene-inner{grid-template-rows:100px auto 1fr 10px}.scene-composed .scene-visual{height:100px}.scene-composed .scene-title{font-size:24px}}
 .scene-hero .scene-inner{gap:26px}.scene-hint{position:relative;z-index:2;font-size:9px;line-height:14px;letter-spacing:2px;text-transform:uppercase;color:#84969f}
+/* O cabeçalho não muda de lugar quando muda a quantidade de itens. */
+.scene-skills .scene-inner,.scene-course .scene-inner{display:grid;height:100%;grid-template-rows:20px auto 1fr 12px;gap:24px}
+.scene-skills .skills-grid,.scene-course .academic-item{align-self:center}
