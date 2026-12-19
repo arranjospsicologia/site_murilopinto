@@ -140,7 +140,7 @@ window.MuriloPresentation={
       const stageRect=stage.getBoundingClientRect();panels.forEach(p=>{const space=p.inner.querySelector('.method-diagram-space');if(space){const r=space.getBoundingClientRect();p.diagramRect={left:r.left-stageRect.left,top:r.top-stageRect.top,width:r.width,height:r.height};}});
       maxTravel=panels.at(-1).start;
       const events=panels.filter(p=>p.event).map(p=>({...p.event,start:p.start}));
-      if(timeline)timeline.box.remove();timeline=design.timeline(events);stage.append(timeline.box);
+      if(timeline)timeline.box.remove();timeline=design.timeline(events,starts.find(s=>s.chapter.id==='education').y);stage.append(timeline.box);
       methodRanges=Array.from({length:5},(_,i)=>{const group=panels.filter(p=>p.methodIndex===i);return{start:group[0].start,end:group.at(-1).start+group.at(-1).length,finish:group.at(-1).start+group.at(-1).length*.70};});
       chapters.at(-1).style.setProperty('--chapter-distance',`${stride+innerHeight-parseFloat(getComputedStyle(document.body).paddingBottom)}px`);
     }

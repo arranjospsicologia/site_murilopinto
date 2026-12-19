@@ -168,8 +168,6 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .scene-career .scene-paragraph{font-size:16px;line-height:1.65}
 .scene-career .tide-rule{display:none}
 /* A mesma construção geométrica atravessa as cinco etapas. */
-.planning-board .golden-guide{fill:none;stroke:currentColor;stroke-width:.65;opacity:.22}
-.planning-board .golden-spiral{stroke-width:.7;opacity:.26}
 .planning-board .planning-pentagon{opacity:.7}
 .planning-board .cycle-track{stroke:#557989;opacity:.7}
 .planning-board .cycle-progress{stroke:#c3deeb;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1}
@@ -239,3 +237,16 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .australia-map.is-drawing .map-tasmania{animation-duration:240ms;animation-delay:780ms}
 @keyframes map-outline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.australia-map path{animation:none!important;stroke-dashoffset:0}}
+
+/* A razão áurea vem das medidas do próprio pentágono inscrito. */
+.planning-board .ratio-diagonal{stroke:#bdd5e1;stroke-width:1;opacity:.8}
+.planning-board .ratio-side{stroke:#8cabbc;stroke-width:1.8}
+.planning-board .ratio-length{font:italic 12px Inter,system-ui,sans-serif;letter-spacing:0;fill:#8cabbc}
+.planning-board .ratio-length-diagonal{fill:#c1d8e3}
+.planning-board .golden-label{font:11px Inter,system-ui,sans-serif;letter-spacing:.3px;fill:#9db9c8}
+.planning-board .method-count{font-size:18px;letter-spacing:1.5px}
+.method-cycle .golden-label,.method-cycle .ratio-length{display:none}
+
+.timeline-future{color:#6b8796}.timeline-future::before{width:4px;height:4px;top:-2px;background:#526f7e}
+.timeline-future.is-current{color:#b4ccd8}
+@media(max-width:767px){.scene-planning .planning-board{width:min(260px,88%)}}
