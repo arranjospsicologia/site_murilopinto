@@ -31,7 +31,7 @@ const html=`<!doctype html>
   <link rel="stylesheet" href="presentation.css?v=5">
   <script src="scene-design.js?v=5" defer></script>
   <script src="presentation.js?v=5" defer></script>
-  <script src="surf-story.js" defer></script>
+  <script src="surf-story.js?v=5" defer></script>
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
