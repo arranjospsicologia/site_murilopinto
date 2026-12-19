@@ -22,3 +22,10 @@ assert(Number(water(0).match(/V(-?[\d.]+)/)[1])>1);
 assert(Number(water(1).match(/V(-?[\d.]+)/)[1])<0);
 console.log('Apresentação: 10.001 quadros; entradas/saídas sem sobreposição entre cenas.');
 console.log('Água: 10.001 recortes finitos, contínuos, reversíveis e com revelação completa.');
+
+const {shore}=context.window.MuriloPresentation;
+for(let i=0;i<=10000;i++){
+ const phase=i/10000,wet=water(phase),dry=shore(phase);
+ assert.equal(wet.slice(wet.indexOf('V'),wet.lastIndexOf('V')),dry.slice(dry.indexOf('V'),dry.lastIndexOf('V')),'As duas áreas devem compartilhar exatamente a borda da onda, sem lacuna');
+}
+console.log('Formação/carreira: 10.001 recortes complementares sem lacuna entre as cenas.');

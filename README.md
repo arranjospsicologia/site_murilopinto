@@ -14,7 +14,7 @@ Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.githu
 
 `dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
 
-O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens surgem através de um recorte SVG com borda de água. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as habilidades entram alternadamente enquanto os divisores se desenham. Nas experiências, o nome da empresa permanece como âncora entre os detalhes. A rolagem tem uma breve acomodação visual no conteúdo; o surfista continua ligado diretamente à posição real da página.
+O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens surgem através de um recorte SVG com borda de água. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as dez habilidades compartilham uma tela com divisores discretos. Nas experiências, título da seção, empresa, cargo, período e tags permanecem como contexto dos relatos. A rolagem tem uma breve acomodação visual no conteúdo; o surfista continua ligado diretamente à posição real da página.
 
 A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
@@ -53,9 +53,9 @@ Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 
 
 ## Percursos por seção
 
-- Habilidades: uma única cena com os dez nomes, que entram no centro e se reorganizam em espiral, com rotação e ampliação suave. O conjunto fica completo ao final.
-- Formação antes da carreira, com linha do tempo contínua entre 2010, 2013 e os períodos nas empresas. O contorno simplificado da Austrália é desenhado durante a entrada da pós-graduação.
-- Metodologia: composição de planejamento, cinco pontos e um círculo que se completa ao longo das etapas, terminando com uma seta de retorno.
+- Habilidades: dez nomes na mesma tela, em duas colunas e na ordem original, com divisores discretos e entrada do conjunto.
+- Formação antes da carreira, com linha do tempo contínua. A passagem acontece por recortes complementares em onda; o título de experiências permanece e empresa, cargo, período e tags acompanham todos os trechos do respectivo relato. O contorno da Austrália aparece na pós-graduação.
+- Metodologia: a mesma construção de planejamento acompanha todas as etapas, com cinco pontos ativos e círculo de progresso. Retângulo, pentágono regular e espiral são calculados pela proporção áurea.
 - Portfólio do cabeçalho removido; mantidos Hero e menu, além da chamada no contato final.
 - Onda sincronizada às seções: surge à esquerda em Habilidades, alcança o surfista em Experiência e o personagem termina além da borda direita. O surfista continua uma função da rolagem real.
 
