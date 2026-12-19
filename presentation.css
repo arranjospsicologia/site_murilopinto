@@ -247,6 +247,4 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .planning-board .method-count{font-size:18px;letter-spacing:1.5px}
 .method-cycle .golden-label,.method-cycle .ratio-length{display:none}
 
-.timeline-future{color:#6b8796}.timeline-future::before{width:4px;height:4px;top:-2px;background:#526f7e}
-.timeline-future.is-current{color:#b4ccd8}
 @media(max-width:767px){.scene-planning .planning-board{width:min(260px,88%)}}

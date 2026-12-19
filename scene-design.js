@@ -37,11 +37,6 @@ window.MuriloSceneDesign={
     const box=document.createElement('div');box.className='career-timeline';box.setAttribute('aria-hidden','true');
     const track=document.createElement('div');track.className='timeline-track';
     events.forEach((event,i)=>{const n=document.createElement('div');n.className='timeline-event';n.style.left=`${i*230}px`;const year=document.createElement('span');year.textContent=event.year;const name=document.createElement('small');name.textContent=event.name;n.append(year,name);track.append(n)});
-    const lastYear=Number(events.at(-1).year.match(/\d{4}/g).at(-1));
-    for(let i=1;i<=4;i++){
-      const tick=document.createElement('div');tick.className='timeline-event timeline-future';tick.style.left=((events.length-1+i)*230)+'px';
-      const year=document.createElement('span');year.textContent=lastYear+i;tick.append(year);track.append(tick);
-    }
     track.style.width=((events.length+4)*230+800)+'px';
     box.append(track);return{box,track,events,end,nodes:[...track.children]};
   },

@@ -54,7 +54,7 @@ Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 
 ## Percursos por seção
 
 - Habilidades: dez nomes na mesma tela, em duas colunas e na ordem original, com divisores discretos e entrada do conjunto.
-- Formação antes da carreira, com linha do tempo contínua, que segue por marcas futuras após 2026. A passagem acontece por recortes complementares em onda; o título de experiências permanece e empresa, cargo, período e tags acompanham todos os trechos do respectivo relato. O contorno da Austrália aparece na pós-graduação.
+- Formação antes da carreira, com linha do tempo contínua, que continua avançando após 2026 apenas pelo traço, sem exibir anos futuros. A passagem acontece por recortes complementares em onda; o título de experiências permanece e empresa, cargo, período e tags acompanham todos os trechos do respectivo relato. O contorno da Austrália aparece na pós-graduação.
 - Metodologia: a mesma construção de planejamento acompanha todas as etapas, com cinco pontos ativos e círculo de progresso. A razão áurea aparece na relação diagonal/lado do próprio pentágono regular inscrito no círculo.
 - Portfólio do cabeçalho removido; mantidos Hero e menu, além da chamada no contato final.
 - Onda sincronizada às seções: surge à esquerda em Habilidades, alcança o surfista em Experiência e o personagem termina além da borda direita. O surfista continua uma função da rolagem real.
