@@ -122,6 +122,7 @@ window.MuriloPresentation={
         p.inner.querySelectorAll('.scene-title,.scene-paragraph,.about-quote h2,.academic-title').forEach(lines);
         p.targets=[...p.inner.children].filter(n=>n!==p.visual&&n!==p.mark);
         p.inks=[...p.inner.querySelectorAll('.line-ink')];
+        p.map=p.inner.querySelector('.australia-map');
         p.items=[...p.inner.querySelectorAll('.overview-skill,.work-heading>*,.academic-institution,.hero-title>span')];
       });
       cycle=design.cycle();stage.append(cycle);active=-1;
@@ -151,7 +152,7 @@ window.MuriloPresentation={
         const outgoing=i===index,incoming=i===index+1,visible=outgoing||incoming&&change>0;
         p.panel.style.visibility=visible?'visible':'hidden';
         const selected=i===(change>.5?index+1:index);p.panel.inert=!selected;p.panel.setAttribute('aria-hidden',String(!selected));p.panel.style.pointerEvents=selected?'auto':'none';
-        if(!visible)return;
+        if(!visible){p.map?.classList.remove('is-drawing');return;}
         const other=panels[outgoing?i+1:i-1],career=['identity','work','tags'],shared=p.heading&&other?.heading===p.heading&&(other?.kind===p.kind||career.includes(p.kind)&&career.includes(other?.kind));
         const tidal=other&&['writing','work'].includes(p.chapter.id)&&['writing','work'].includes(other.chapter.id)&&p.chapter!==other.chapter;
         p.panel.classList.toggle('is-tidal',Boolean(tidal));
@@ -177,7 +178,7 @@ window.MuriloPresentation={
           ink.style.transform=`translate3d(${x}px,${yy}px,0) rotate(${rotation}deg)`;
           ink.style.opacity=outgoing?1-f:f;
         });
-        p.inner.querySelectorAll('.australia-map path').forEach(path=>path.style.strokeDashoffset=1-a);
+        if(p.map&&selected&&a>.55)p.map.classList.add('is-drawing');
         p.items.forEach((node,j)=>{const t=outgoing?a:smooth(Math.max(0,(a-Math.min(j*.055,.25))/(1-Math.min(j*.055,.25))));node.style.opacity=t;node.style.transform=p.kind==='skills'?`translateX(${(1-t)*(j%2?24:-24)}px)`:`translateY(${(1-t)*10}px)`;if(p.kind==='hero')node.style.transform=`translate3d(${(1-t)*(j%2?36:-36)}px,${(1-t)*(j===2?16:0)}px,0)`;node.style.setProperty('--rule',t);});
         if(p.visual){
           const same=other?.imageKey===p.imageKey;

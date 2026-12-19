@@ -233,3 +233,9 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
  .scene-method .scene-visual{height:100%}
  .scene-method .scene-title{font-size:24px}
 }
+
+/* Traçado completo disparado ao entrar na pós-graduação. */
+.australia-map.is-drawing path{animation:map-outline 950ms cubic-bezier(.4,0,.2,1) both}
+.australia-map.is-drawing .map-tasmania{animation-duration:240ms;animation-delay:780ms}
+@keyframes map-outline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.australia-map path{animation:none!important;stroke-dashoffset:0}}

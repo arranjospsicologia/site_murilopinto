@@ -7,7 +7,7 @@ window.MuriloSceneDesign={
   },
   australia(){
     const box=document.createElement('div');box.className='australia-map';
-    box.innerHTML='<svg viewBox="0 0 180 155" role="img" aria-label="Contorno da Austrália"><path pathLength="1" d="M18 72L26 59 38 56 44 42 57 44 65 32 77 34 84 19 92 25 96 16 104 21 109 44 119 50 129 38 133 21 139 12 143 39 151 54 153 67 165 82 159 99 148 118 136 125 124 121 114 113 107 116 100 104 85 105 71 110 60 103 47 106 36 114 25 112 23 101 17 96 20 84Z M135 137L146 135 145 145 138 150Z"/></svg><span>Austrália</span>';
+    box.innerHTML='<svg viewBox="0 0 180 155" role="img" aria-label="Contorno da Austrália"><path pathLength="1" d="M136 125L124 121 114 113 107 116 100 104 85 105 71 110 60 103 47 106 36 114 25 112 23 101 17 96 20 84 18 72 26 59 38 56 44 42 57 44 65 32 77 34 84 19 92 25 96 16 104 21 109 44 119 50 129 38 133 21 139 12 143 39 151 54 153 67 165 82 159 99 148 118Z"/><path class="map-tasmania" pathLength="1" d="M138 150L135 137 146 135 145 145Z"/></svg>';
     return box;
   },
   goldenGeometry(){
