@@ -25,6 +25,8 @@ jobs:
           node --check surf-story.js
           node --check presentation.js
           node --check scene-design.js
+          node --check touch-presentation.js
+          node scripts/verificar-toque.cjs
           node scripts/verificar-cenas.cjs
           node scripts/verificar-apresentacao.cjs
           node scripts/verificar-surfista.cjs

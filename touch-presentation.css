@@ -1,0 +1,128 @@
+/* Quadros locais no fluxo nativo: a UI do navegador não reconstrói a leitura. */
+.native-stage{display:none}
+.native-scroll.cinematic body{overflow-x:clip}
+.native-scroll.cinematic main>section,.native-scroll.cinematic .contact-footer{position:relative;z-index:2;overflow:visible}
+.native-scroll.cinematic main>section>.native-stage,.native-scroll.cinematic .contact-footer>.native-stage{display:block!important}
+.native-scroll.cinematic .native-stage{position:sticky;top:var(--header-height);width:100%;height:var(--native-frame-height);overflow:hidden;isolation:isolate;contain:paint}
+.native-scroll.cinematic .presentation-stage{top:var(--header-height);bottom:auto;height:var(--native-frame-height);visibility:hidden;pointer-events:none;z-index:-1}
+.native-scroll.cinematic .native-stage .scroll-panel{position:absolute;inset:0;visibility:hidden;opacity:1;pointer-events:none;clip-path:none}
+.native-scroll.cinematic .native-stage .is-native-active{visibility:visible;pointer-events:auto}
+.native-scroll .native-stage .scene-inner{transform:none}
+.native-scroll .native-stage .water-frame{clip-path:none;will-change:auto}
+.native-scroll .native-stage .water-frame img{transform:none;will-change:auto}
+.native-scroll .native-stage .line-ink{opacity:1;transform:none;clip-path:none;will-change:auto}
+.native-scroll .native-stage .tide-rule{--draw:1}
+.native-scroll .native-stage .overview-skill{opacity:1}
+.native-scroll .native-stage .native-copy-arrival .scene-title,.native-scroll .native-stage .native-copy-arrival .scene-paragraph,.native-scroll .native-stage .native-copy-arrival .hero-title{animation:native-copy-arrival 400ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes native-copy-arrival{from{opacity:.86;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
+.native-scroll .skills-overview.is-entering .overview-skill{animation:native-skill-arrival 1100ms cubic-bezier(.18,.7,.25,1) var(--skill-delay) both}
+@keyframes native-skill-arrival{from{opacity:.65;transform:translateX(var(--skill-drift))}to{opacity:1;transform:none}}
+.native-scroll .native-photo-arrival .water-frame::after{content:'';position:absolute;inset:-12% -10% -10%;background:#0a0a0a;border-radius:0 0 50% 45% / 0 0 14% 12%;pointer-events:none;animation:native-water-arrival 700ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes native-water-arrival{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-115%,0)}}
+.native-scroll [data-method="1"].native-photo-arrival .water-frame::after{animation-name:native-direction-arrival}
+@keyframes native-direction-arrival{from{transform:translateX(0) rotate(-8deg) scale(1.2)}to{transform:translateX(-130%) rotate(-8deg) scale(1.2)}}
+.native-scroll [data-method="4"].native-photo-arrival .water-frame::after{animation-name:native-horizon-arrival}
+@keyframes native-horizon-arrival{from{transform:translateY(0)}to{transform:translateY(115%)}}
+.native-scroll .process-guides path{stroke-dashoffset:0}
+.native-scroll .method-cycle{visibility:visible;opacity:1;z-index:3;pointer-events:none}
+.native-scroll .scene-hero .hero-title{font-size:min(15vw,192px,calc((var(--native-view-height) - var(--header-height) - var(--bottom-reserve) - 180px)/2.55))}
+.native-scroll .scene-contact .scene-inner{display:flex;flex-direction:column;gap:16px}
+@media(max-width:767px){
+ .native-scroll .scroll-panel{--inset:24px;padding-inline:max(24px,env(safe-area-inset-left))}
+ .native-scroll .scene-title{font-size:34px}
+ .native-scroll .scene-paragraph{font-size:16px;line-height:1.65}
+ .native-scroll .scene-composed .scene-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:minmax(100px,auto) auto minmax(0,1fr) 10px;gap:16px 18px}
+ .native-scroll .scene-composed .scene-title{grid-area:2/1/3/3;font-size:clamp(25px,6.5vw,34px)}
+ .native-scroll .scene-composed .scene-paragraph{grid-area:3/1/4/3;font-size:16px;line-height:1.65}
+ .native-scroll .scene-composed .scene-visual{grid-area:1/2/2/3;height:clamp(104px,calc(var(--native-view-height)*.21),180px)}
+ .native-scroll .scene-about .scene-title{font-size:clamp(54px,15vw,74px)}
+ .native-scroll .scene-hero .hero-title{font-size:15vw}
+ .native-scroll .scene-hero .scene-visual{grid-area:auto;top:0;right:-24px;width:78%;height:63%}
+ .native-scroll .scene-quote .about-quote h2{font-size:clamp(23px,5.8vw,34px);line-height:1.08}
+ .native-scroll .scene-quote .scene-inner{gap:28px}
+ .native-scroll .scene-skills .scene-title{font-size:clamp(52px,14vw,76px)}
+ .native-scroll .scene-skills .scene-inner{grid-template-rows:18px auto minmax(0,1fr);gap:20px}
+ .native-scroll .overview-skill{font-size:clamp(14px,3.4vw,20px);line-height:1.3;padding:8px 0}
+ .native-scroll .scene-career .scene-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:14px}
+ .native-scroll .scene-course .scene-title,.native-scroll .scene-career .scene-title{font-size:clamp(36px,8vw,48px)}
+ .native-scroll .career-company{font-size:22px}.native-scroll .career-role{font-size:15px;line-height:1.25}
+ .native-scroll .scene-career .scene-paragraph{font-size:14px;line-height:1.55}
+ .native-scroll .scene-inner .academic-title{font-size:20px}
+ .native-scroll .scene-course .scene-inner{gap:18px}
+ .native-scroll .scene-course:has(.australia-map) .academic-item{padding-bottom:75px}
+ .native-scroll .scene-planning .scene-inner{grid-template-columns:1fr;grid-template-rows:20px auto 1fr 12px;gap:22px}
+ .native-scroll .scene-planning .scene-title{grid-area:2/1;font-size:68px}
+ .native-scroll .scene-planning .planning-diagram-space{grid-area:3/1;width:min(260px,88%);justify-self:center}
+ .native-scroll .scene-planning .tide-rule{grid-area:4/1}
+ .native-scroll .scene-method{--method-photo-height:clamp(160px,min(calc(100vw - 48px),calc(var(--native-view-height) - var(--header-height) - var(--bottom-reserve) - 390px)),400px);--method-caption-height:64px}
+ .native-scroll .scene-method .scene-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:18px}
+ .native-scroll .scene-method .scene-title{grid-area:1/1;font-size:clamp(22px,5.9vw,28px);line-height:1.18}
+ .native-scroll .scene-method .scene-paragraph{grid-area:2/1;font-size:clamp(14px,3.8vw,16px);line-height:1.6}
+ .native-scroll .scene-method .scene-visual{grid-area:3/1;height:calc(var(--method-photo-height) + var(--method-caption-height));gap:0}
+ .native-scroll .scene-method .method-diagram-space{width:64px;height:64px}
+ .native-scroll .scene-contact .scene-title{font-size:clamp(54px,9vw,128px)}
+ .native-scroll .scene-contact .footer-email{font-size:14px}
+ .native-scroll .scene-contact .footer-actions{align-self:stretch}
+ .native-scroll .scene-contact .back-top{align-self:flex-start;justify-self:auto}
+ .native-scroll .scene-contact .tide-rule{display:block}
+ .native-scroll.native-short .scroll-panel{--inset:18px}
+ .native-scroll.native-short .scene-paragraph,.native-scroll.native-short .scene-composed .scene-paragraph{font-size:14px;line-height:1.55}
+ .native-scroll.native-short .scene-composed .scene-inner{grid-template-rows:100px auto minmax(0,1fr) 10px;gap:12px 16px}
+ .native-scroll.native-short .scene-composed .scene-visual{height:100px}
+ .native-scroll.native-short .scene-about .scene-title{font-size:54px}
+ .native-scroll.native-short .scene-quote .about-quote h2{font-size:20px;line-height:1.15}
+ .native-scroll.native-short .scene-skills .scene-inner{gap:16px}
+ .native-scroll.native-short .overview-skill{font-size:14px;padding:6px 0}
+ .native-scroll.native-short .scene-career .scene-inner{gap:10px 24px}
+ .native-scroll.native-short .career-company{font-size:20px}.native-scroll.native-short .career-role{font-size:13px}
+ .native-scroll.native-short .scene-inner .academic-title{font-size:17px}
+ .native-scroll.native-short .scene-course:has(.australia-map) .academic-item{padding-bottom:60px}
+ .native-scroll.native-short .scene-planning .scene-inner{gap:12px}
+ .native-scroll.native-short .scene-planning .scene-title{font-size:54px}
+ .native-scroll.native-short .scene-method{--method-photo-height:min(calc((100vw - 48px)*.65),calc((var(--native-view-height) - var(--header-height) - var(--bottom-reserve))*.38));--method-caption-height:48px}
+ .native-scroll.native-short .scene-method .scene-inner{grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+ .native-scroll.native-short .scene-method .scene-title{font-size:22px;line-height:1.15}
+ .native-scroll.native-short .scene-method .scene-visual{height:calc(var(--method-photo-height) + var(--method-caption-height))}
+ .native-scroll.native-short .scene-method .method-diagram-space{width:48px;height:48px}
+ .native-scroll.native-short .scene-method .scene-visual figcaption{padding-right:62px}
+}
+.native-scroll.native-landscape .scene-contact .scene-inner{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.native-scroll.native-landscape .scene-contact .scene-kicker{grid-area:1/1}
+.native-scroll.native-landscape .scene-contact .scene-title{grid-area:2/1;font-size:70px}
+.native-scroll.native-landscape .scene-contact .footer-email{grid-area:3/1;font-size:14px}
+.native-scroll.native-landscape .scene-contact .footer-actions{grid-area:2/2/4/3;align-self:center}
+.native-scroll.native-landscape .scene-contact .back-top{grid-area:4/1;justify-self:start}
+.native-scroll.native-landscape .scene-contact .tide-rule{display:none}
+@media(prefers-reduced-motion:reduce){.native-stage *,.native-stage *::after{animation:none!important;transition:none!important}.native-stage .water-frame::after{display:none}}
+/* O telefone na horizontal mantém contexto, texto e foto em duas colunas. */
+.native-scroll.native-short .scroll-panel{--inset:18px}
+.native-scroll.native-landscape.native-short .scene-skills .scene-inner{gap:10px;grid-template-rows:18px auto minmax(0,1fr)}
+.native-scroll.native-landscape.native-short .scene-skills .scene-title{font-size:42px}
+.native-scroll.native-landscape.native-short .overview-skill{font-size:14px;line-height:1.2;padding:3px 0}
+.native-scroll.native-landscape.native-short .scene-career .scene-inner{height:calc(100% - 44px);margin-bottom:44px;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);gap:10px 24px}
+.native-scroll.native-landscape.native-short .scene-career .scene-kicker{display:none}
+.native-scroll.native-landscape.native-short .scene-career .scene-title{grid-area:1/1/2/3;font-size:32px}
+.native-scroll.native-landscape.native-short .career-context{grid-area:2/1;gap:4px}
+.native-scroll.native-landscape.native-short .career-details{grid-area:2/2}
+.native-scroll.native-landscape.native-short .career-company{font-size:20px}
+.native-scroll.native-landscape.native-short .career-role{font-size:13px}
+.native-scroll.native-landscape.native-short .career-meta{font-size:10px;line-height:1.4}
+.native-scroll.native-landscape.native-short .career-tags{margin-top:2px;gap:4px}
+.native-scroll.native-landscape.native-short .career-tags .tag{font-size:9px;padding:2px 6px;line-height:1.4}
+.native-scroll.native-landscape.native-short .scene-career .scene-paragraph{font-size:13px;line-height:1.5}
+.native-scroll.native-landscape.native-short .career-timeline{height:40px;bottom:2px}
+.native-scroll.native-landscape.native-short .timeline-event span{font-size:16px}
+.native-scroll.native-landscape.native-short .timeline-event small{font-size:7px}
+.native-scroll.native-landscape.native-short .scene-planning .scene-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:18px 1fr 10px;gap:12px 24px}
+.native-scroll.native-landscape.native-short .scene-planning .scene-title{grid-area:2/1;font-size:54px}
+.native-scroll.native-landscape.native-short .scene-planning .planning-diagram-space{grid-area:1/2/4/3;width:min(200px,100%);justify-self:end;align-self:center}
+.native-scroll.native-landscape.native-short .scene-planning .tide-rule{grid-area:3/1}
+.native-scroll.native-landscape.native-short .scene-about .scene-inner{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:18px auto minmax(0,1fr) 10px;gap:12px 24px}
+.native-scroll.native-landscape.native-short .scene-about .scene-title{grid-area:2/1;font-size:44px}
+.native-scroll.native-landscape.native-short .scene-about .scene-kicker{grid-area:1/1}
+.native-scroll.native-landscape.native-short .scene-about .scene-paragraph{grid-area:3/1}
+.native-scroll.native-landscape.native-short .scene-about .scene-visual{grid-area:1/2/5/3;height:100%}
+.native-scroll .method-cycle{will-change:auto}
+
+.native-scroll .native-stage .overview-skill{will-change:auto}
+.native-scroll .method-cycle.planning-board path,.native-scroll .method-cycle.planning-board circle{vector-effect:non-scaling-stroke;stroke-width:.8px}

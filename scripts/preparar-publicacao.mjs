@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const destination=path.join(root,'dist');
 fs.mkdirSync(destination,{recursive:true});
-for(const file of ['index.html','styles.css','script.js','surf-story.js','presentation.js','presentation.css','scene-design.js','.nojekyll']){
+for(const file of ['index.html','styles.css','script.js','surf-story.js','presentation.js','presentation.css','scene-design.js','touch-presentation.js','touch-presentation.css','.nojekyll']){
   fs.copyFileSync(path.join(root,file),path.join(destination,file));
 }
 for(const directory of ['fontes','fotos']){

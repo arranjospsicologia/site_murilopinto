@@ -40,7 +40,7 @@
     if(menuLock)return;
     headerHeight=header.getBoundingClientRect().height;root.style.setProperty('--header-height',`${headerHeight}px`);
     stageHeight=parseFloat(getComputedStyle(root).getPropertyValue('--story-height'));normalBottom=parseFloat(getComputedStyle(document.body).paddingBottom);width=stage.clientWidth;
-    const available=window.visualViewport?.height||innerHeight,normalSpace=available-headerHeight-normalBottom;
+    const available=presentation?.isNative?presentation.viewportHeight():window.visualViewport?.height||innerHeight,normalSpace=available-headerHeight-normalBottom;
     if(normalSpace<320)compact=true;else if(normalSpace>=352)compact=false;root.classList.toggle('story-compact',compact);
     if(!reduced)presentation?.measure();
     maxScroll=Math.max(1,document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight);
@@ -93,14 +93,14 @@
     dialog.querySelectorAll('a:not([href^="#"])').forEach(link=>link.addEventListener('click',()=>closeMenu(false)));
     document.querySelectorAll('.motion-toggle').forEach(button=>button.addEventListener('click',()=>{preference=reduced?'system':'reduce';try{localStorage.setItem('murilo-motion',preference);}catch{}setMotion();}));
     systemMotion.addEventListener('change',setMotion);window.addEventListener('scroll',()=>schedule(),{passive:true});
-    window.addEventListener('resize',()=>{if(matchMedia('(min-width:1200px) and (min-height:650px)').matches&&dialog.open)closeMenu();schedule(true);});
+    window.addEventListener('resize',()=>{if(presentation?.isNative&&!presentation.shouldMeasure()){schedule();return;}if(matchMedia('(min-width:1200px) and (min-height:650px)').matches&&dialog.open)closeMenu();schedule(true);});
     window.addEventListener('pageshow',()=>schedule(true));
     window.addEventListener('popstate',()=>{pendingNavigation++;const target=document.getElementById(location.hash.slice(1));if(target)navigate(target,location.hash);else schedule(true);});
     // Uma ação do visitante interrompe a transferência de foco da navegação anterior.
     window.addEventListener('wheel',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('touchstart',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('keydown',event=>{if(['Tab','Home','End','PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(event.key))pendingNavigation++;});
-    window.visualViewport?.addEventListener('resize',()=>schedule(true));
+    window.visualViewport?.addEventListener('resize',()=>schedule(!presentation?.isNative));
     document.querySelectorAll('img').forEach(img=>img.addEventListener('load',()=>schedule(true),{once:true}));document.fonts?.ready.then(()=>{schedule(true);const target=document.getElementById(location.hash.slice(1));if(target&&pendingNavigation===0&&performance.getEntriesByType('navigation')[0]?.type==='navigate')navigate(target,location.hash);});
     if('ResizeObserver' in window){const ro=new ResizeObserver(()=>schedule(true));ro.observe(header);ro.observe(document.querySelector('main'));ro.observe(document.querySelector('footer'));}
     document.addEventListener('focusin',event=>{

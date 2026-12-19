@@ -14,7 +14,7 @@ Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.githu
 
 `dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
 
-O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens usam recortes SVG associados ao conteúdo: foco no diagnóstico, direção na estratégia, convergência no conceito, construção no desenvolvimento e horizonte na entrega. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as dez habilidades compartilham uma tela com divisores discretos. Nas experiências, título da seção, empresa, cargo, período e tags permanecem como contexto dos relatos. A rolagem dispara transições de conteúdo que se completam em 720 ms, inclusive com a rolagem parada, e podem ser revertidas durante o movimento. O surfista continua ligado diretamente à posição real da página.
+No desktop, o conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens usam recortes SVG associados ao conteúdo: foco no diagnóstico, direção na estratégia, convergência no conceito, construção no desenvolvimento e horizonte na entrega. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as dez habilidades compartilham uma tela com divisores discretos. Nas experiências, título da seção, empresa, cargo, período e tags permanecem como contexto dos relatos. A rolagem dispara transições de conteúdo que se completam em 720 ms, inclusive com a rolagem parada, e podem ser revertidas durante o movimento. O surfista continua ligado diretamente à posição real da página.
 
 A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
@@ -29,6 +29,7 @@ Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.
 - `index.html`: seis seções originais, rodapé de contato, navegação e SVG do surfista.
 - `styles.css`: fontes, layout responsivo, cores e efeitos CSS.
 - `script.js`: menu modal, navegação, foco, entradas, geometria e atualização por rolagem.
+- `touch-presentation.js` e `touch-presentation.css`: quadros sticky por seção, paginação local e geometria estável em dispositivos de toque.
 - `surf-story.js`: poses e desenho da cena; toda a sequência depende apenas do progresso da página.
 - `assets/fotos/`: versões JPEG de 720 e 1400 px derivadas das fotos com grain do Drive.
 - `assets/fontes/`: Bebas Neue e Inter locais.
@@ -75,3 +76,13 @@ Referência de acessibilidade: [W3C — animação decorrente de interações](h
 Na metodologia móvel, título e descrição aparecem antes da fotografia em toda a largura. A altura da imagem se adapta à tela e o diagrama fica junto à legenda. A paginação também mede a distância até a foto para manter o texto fora da área da imagem; em telas curtas, preserva a foto enquanto a descrição continua.
 
 O desenho do método é um único SVG persistente: sai da posição de abertura, diminui e se reposiciona junto às etapas, retornando ao enquadramento amplo ao voltar. A posição, escala e traçado são acomodados sem recriar o desenho. As transições vizinhas se completam mesmo após cruzar o limite da seção; reversões partem do ponto atual, sem reiniciar.
+
+## Rolagem em dispositivos de toque
+
+Telefones e tablets com ponteiro primário de toque usam rolagem nativa e quadros sticky locais. A primeira composição de cada seção já está disponível antes de ela entrar na tela. O conteúdo acompanha diretamente a posição da rolagem; não há fila de transições de desktop. Entradas discretas não escondem totalmente o texto e não reiniciam ao retornar. As fotos conservam a apresentação editorial e o surfista continua vinculado à rolagem real.
+
+A altura de composição usa 100svh, medida na inicialização e preservada quando a barra do navegador abre ou fecha. Largura e orientação recompõem a paginação, com restauração da seção em leitura. No Hero/Sobre, a fotografia de outra composição não fica por baixo da cena.
+
+Execute `node scripts/verificar-toque.cjs` para os testes de reversão e de estabilidade da geometria. Para conferir o percurso de toque num computador, use `/?touch=1#inicio`; em aparelhos de toque ele é selecionado automaticamente. A simulação de mudanças de altura no Chromium não equivale a um teste no Safari físico.
+
+Validação desta alteração: Chromium em 320 × 568, 390 × 844 e 844 × 390; alturas 844 → 760 → 820 sem reconstruir as cenas; navegação e reversão Hero/Sobre; fotos e descrições completas das cinco etapas; diagrama único; movimento reduzido; desktop preservado. Safari em iPhone físico ainda precisa de validação.
