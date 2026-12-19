@@ -147,7 +147,7 @@ window.MuriloPresentation={
     function paint(y){
       if(reduced)return;
       let index=0;while(index<panels.length-1&&y>=panels[index+1].start)index++;
-      const phase=Math.max(0,Math.min(1,(y-panels[index].start)/panels[index].length)),threshold=panels[index].kind==='skills'?.90:.52,change=smooth((phase-threshold)/(1-threshold));
+      const phase=Math.max(0,Math.min(1,(y-panels[index].start)/panels[index].length)),threshold=panels[index].kind==='skills'?.90:.52,change=index===panels.length-1?0:smooth((phase-threshold)/(1-threshold));
       panels.forEach((p,i)=>{
         const outgoing=i===index,incoming=i===index+1,visible=outgoing||incoming&&change>0;
         p.panel.style.visibility=visible?'visible':'hidden';
