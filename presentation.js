@@ -11,7 +11,7 @@ window.MuriloPresentation={
     const chapters=[...document.querySelectorAll('main>section,footer')],design=window.MuriloSceneDesign;
     let timeline,cycle,methodRanges=[],maxTravel=1;
     const svgNS='http://www.w3.org/2000/svg';
-    let handoff=null;
+    let handoff=null,diagramState=null,diagramPending=false,diagramClock=0;
     let panels=[],starts=[],stride=800,reduced=false,key='',active=-1,raf=0,position=scrollY,target=scrollY,clock=0,paused=false;
     const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
     const clone=node=>{const c=node.cloneNode(true);[c,...c.querySelectorAll('*')].forEach(n=>{n.removeAttribute('id');n.removeAttribute('data-unit');n.removeAttribute('data-water')});return c};
@@ -111,7 +111,7 @@ window.MuriloPresentation={
           if(/AUSTRÁLIA/.test(course.textContent))entry.inner.insertBefore(design.australia(),entry.mark);
         }
         if(id==='education'){
-          add(chapter,[title(chapter.querySelector('.section-title').textContent),design.planning()],'planning');
+          add(chapter,[title(chapter.querySelector('.section-title').textContent),design.planningSpace()],'planning');
           for(const method of chapter.querySelectorAll('.method-step'))text(chapter,method.querySelector('.method-title').textContent,method.querySelector('.method-description').textContent,'method',method.querySelector('img'),method.querySelector('figcaption').textContent);
         }
         if(id==='contato')add(chapter,[title('Contato'),clone(chapter.querySelector('.footer-actions')),clone(chapter.querySelector('.footer-email')),clone(chapter.querySelector('.back-top'))],'contact');
@@ -135,7 +135,7 @@ window.MuriloPresentation={
         p.skillList=p.inner.querySelector('.skills-overview');
         p.items=[...p.inner.querySelectorAll('.work-heading>*,.academic-institution,.hero-title>span')];
       });
-      cycle=design.cycle();stage.append(cycle);active=-1;
+      cycle=cycle||design.cycle();stage.append(cycle);Object.assign(cycle.style,{left:'0px',top:'0px',width:'280px',height:'280px',transformOrigin:'0 0'});active=-1;
     }
     function measure(){
       if(reduced)return;
@@ -147,7 +147,7 @@ window.MuriloPresentation={
         panels.filter(p=>p.chapter===chapter).forEach(p=>{p.start=count*stride;p.length=p.duration*stride;count+=p.duration;amount+=p.duration;});
         chapter.style.setProperty('--chapter-distance',amount*stride+'px');
       });
-      const stageRect=stage.getBoundingClientRect();panels.forEach(p=>{const space=p.inner.querySelector('.method-diagram-space');if(space){const r=space.getBoundingClientRect();p.diagramRect={left:r.left-stageRect.left,top:r.top-stageRect.top,width:r.width,height:r.height};}});
+      const stageRect=stage.getBoundingClientRect();panels.forEach(p=>{const space=p.inner.querySelector('.method-diagram-space,.planning-diagram-space');if(space){const r=space.getBoundingClientRect();p.diagramRect={left:r.left-stageRect.left,top:r.top-stageRect.top,width:r.width,height:r.height};}});
       maxTravel=panels.at(-1).start;
       const events=panels.filter(p=>p.event).map(p=>({...p.event,start:p.start}));
       if(timeline)timeline.box.remove();timeline=design.timeline(events,starts.find(s=>s.chapter.id==='education').y);stage.append(timeline.box);
@@ -156,14 +156,11 @@ window.MuriloPresentation={
     }
     function paint(y,time=performance.now()){
       if(reduced)return;
-      let index=0;while(index<panels.length-1&&y>=panels[index+1].start)index++;
-      const phase=Math.max(0,Math.min(1,(y-panels[index].start)/panels[index].length)),threshold=panels[index].kind==='skills'?.90:.68;
-      const destination=index<panels.length-1&&phase>(1+threshold)/2?1:0;
-      if(!handoff||handoff.index!==index)handoff={index,from:destination,to:destination,value:destination,start:time};
-      if(handoff.to!==destination)handoff={index,from:handoff.value,to:destination,value:handoff.value,start:time};
-      const elapsed=smooth(Math.max(0,Math.min(1,(time-handoff.start)/720)));
-      handoff.value=handoff.from+(handoff.to-handoff.from)*elapsed;
-      const change=handoff.value;
+      let raw=0;while(raw<panels.length-1&&y>=panels[raw+1].start)raw++;
+      const phase=Math.max(0,Math.min(1,(y-panels[raw].start)/panels[raw].length)),threshold=panels[raw].kind==='skills'?.90:.68;
+      const requested=raw+(raw<panels.length-1&&phase>(1+threshold)/2?1:0);
+      handoff=design.advanceHandoff(handoff,requested,time);
+      const index=handoff.index,change=handoff.value;
       panels.forEach((p,i)=>{
         const outgoing=i===index,incoming=i===index+1,visible=outgoing||incoming&&change>0;
         p.panel.style.visibility=visible?'visible':'hidden';
@@ -212,20 +209,37 @@ window.MuriloPresentation={
       });active=change>.5?Math.min(index+1,panels.length-1):index;
       const current=panels[active],inCareer=['writing','work'].includes(current.chapter.id);
       timeline.box.style.opacity=inCareer?'1':'0';if(inCareer)design.paintTimeline(timeline,y);
-      const inMethod=current.chapter.id==='education';cycle.style.opacity=inMethod&&current.kind==='method'?'1':'0';
-      if(current.diagramRect)Object.assign(cycle.style,{left:current.diagramRect.left+'px',top:current.diagramRect.top+'px',width:current.diagramRect.width+'px',height:current.diagramRect.height+'px'});
-      if(inMethod){let step=0;while(step<4&&y>=methodRanges[step+1].start)step++;
+      const from=panels[index],to=panels[index+1],a=from?.diagramRect,b=to?.diagramRect;
+      const alpha=a&&b?1:a?1-change:b?change:0;
+      if(a||b){
+        const mix=(x,z)=>x+(z-x)*change,rect=a&&b?Object.fromEntries(Object.keys(a).map(k=>[k,mix(a[k],b[k])])):a||b;
+        const overview=a&&b?mix(from.kind==='planning'?1:0,to.kind==='planning'?1:0):(a?from:to).kind==='planning'?1:0;
+        let step=0;while(step<4&&y>=methodRanges[step+1].start)step++;
         const range=methodRanges[step],progress=(step+design.clamp((y-range.start)/((step===4?range.finish:range.end)-range.start)))/5;
-        cycle.querySelector('.cycle-progress').style.strokeDashoffset=1-progress;
-        const displayed=current.kind==='method'?current.methodIndex:step;
-        cycle.querySelector('.method-count').textContent=String(displayed+1).padStart(2,'0')+' / 05';cycle.querySelectorAll('.method-node').forEach((n,i)=>{n.classList.toggle('is-current',i===displayed);n.classList.toggle('is-done',i<displayed);});cycle.querySelector('.cycle-arrow').style.opacity=progress>.97?1:0;
+        const goal={...rect,opacity:alpha,overview,progress};
+        if(!diagramState)diagramState={...goal,opacity:0};
+        diagramState=design.followDiagram(diagramState,goal,diagramClock?time-diagramClock:16);
+        diagramPending=Object.keys(goal).some(k=>goal[k]!==diagramState[k]);
+        const displayed=current.methodIndex??(current.kind==='planning'?0:to?.methodIndex??from?.methodIndex??0);
+        cycle.querySelector('.method-count').textContent=String(displayed+1).padStart(2,'0')+' / 05';
+        cycle.querySelectorAll('.method-node').forEach((n,i)=>{n.classList.toggle('is-current',i===displayed);n.classList.toggle('is-done',i<displayed);});
+      }else if(diagramState){
+        const goal={...diagramState,opacity:0};diagramState=design.followDiagram(diagramState,goal,diagramClock?time-diagramClock:16);diagramPending=diagramState.opacity!==0;
+      }
+      diagramClock=time;
+      if(diagramState){
+        const d=diagramState;cycle.style.opacity=d.opacity;cycle.style.transform='translate3d('+d.left+'px,'+d.top+'px,0) scale('+d.width/280+','+d.height/280+')';
+        cycle.style.setProperty('--diagram-overview',d.overview);cycle.style.setProperty('--diagram-scale',d.width/280);
+        cycle.querySelector('.cycle-progress').style.strokeDashoffset=1-d.progress;
+        cycle.querySelector('.cycle-arrow').style.opacity=d.progress>.97?1:0;
       }
     }
+
     function tick(time){
       raf=0;if(paused||reduced)return;
       const dt=clock?Math.min(48,time-clock):16;clock=time;position+=(target-position)*(1-Math.exp(-dt/85));
       if(Math.abs(target-position)<.08)position=target;
-      paint(position,time);if(position!==target||handoff&&handoff.value!==handoff.to)raf=requestAnimationFrame(tick);else clock=0;
+      paint(position,time);if(position!==target||handoff&&handoff.value!==handoff.to||diagramPending)raf=requestAnimationFrame(tick);else clock=0;
     }
     return {
       measure,

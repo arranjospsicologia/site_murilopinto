@@ -245,7 +245,7 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .planning-board .ratio-length-diagonal{fill:#c1d8e3}
 .planning-board .golden-label{font:11px Inter,system-ui,sans-serif;letter-spacing:.3px;fill:#9db9c8}
 .planning-board .method-count{font-size:18px;letter-spacing:1.5px}
-.method-cycle .golden-label,.method-cycle .ratio-length{display:none}
+.method-cycle .golden-label,.method-cycle .ratio-length{opacity:var(--diagram-overview,0)}
 
 @media(max-width:767px){.scene-planning .planning-board{width:min(260px,88%)}}
 
@@ -319,8 +319,8 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
  .scene-method .scene-visual figcaption{min-height:var(--method-caption-height);padding-right:78px;font-size:9px;line-height:14px;letter-spacing:1.5px;align-items:center}
  .scene-method .method-verb{display:inline;font-size:9px;letter-spacing:1.2px}
  .scene-method .method-diagram-space{position:absolute;grid-area:auto;right:0;bottom:0;width:64px;height:64px}
- .method-cycle .method-node text,.method-cycle .method-count{display:none}
- .method-cycle svg path,.method-cycle svg circle{vector-effect:non-scaling-stroke;stroke-width:.8px}
+ .method-cycle .method-node text,.method-cycle .method-count{opacity:var(--diagram-overview,0)}
+ .method-cycle.planning-board path,.method-cycle.planning-board circle{vector-effect:none;stroke-width:calc(.8px / var(--diagram-scale,1))}
 }
 @media(max-width:767px) and (max-height:620px){
  .scene-method{--method-photo-height:min(calc((100vw - 48px)*.65),calc((100dvh - var(--header-height) - var(--bottom-reserve))*.38));--method-caption-height:48px}
@@ -329,4 +329,15 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
  .scene-method .scene-paragraph{font-size:14px;line-height:1.55}
  .scene-method .method-diagram-space{width:48px;height:48px}
  .scene-method .scene-visual figcaption{padding-right:62px}
+}
+
+.planning-diagram-space{aspect-ratio:1;pointer-events:none}
+.method-cycle{will-change:transform,opacity;justify-self:auto}
+
+@media(min-width:540px) and (max-width:767px) and (max-height:500px){
+ .scene-planning .scene-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:18px 1fr 10px;gap:12px 24px}
+ .scene-planning .scene-title{grid-area:2/1;font-size:54px}
+ .scene-planning .scene-kicker{grid-area:1/1}
+ .scene-planning .planning-diagram-space{grid-area:1/2/4/3;width:min(200px,100%);justify-self:end;align-self:center}
+ .scene-planning .tide-rule{grid-area:3/1}
 }

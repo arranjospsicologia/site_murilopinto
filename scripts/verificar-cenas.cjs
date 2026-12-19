@@ -43,3 +43,29 @@ for(const capacity of [7,18,24,60]){
  assert.deepEqual(pages,sentence,'A paginação deve preservar todas as palavras, na mesma ordem');
 }
 console.log('Método: cinco gestos distintos em 50.005 quadros contínuos; paginação preserva frases e conteúdo.');
+
+// A passagem de um limite de rolagem não reinicia a transição visual.
+let transition=design.advanceHandoff(null,4,0);
+transition=design.advanceHandoff(transition,5,10);
+transition=design.advanceHandoff(transition,5,370);
+assert(Math.abs(transition.index+transition.value-4.5)<1e-12);
+const beforeReverse=design.advanceHandoff(transition,5,400),reversed=design.advanceHandoff(transition,4,400);
+assert.equal(beforeReverse.index+beforeReverse.value,reversed.index+reversed.value,'A reversão começa na pose já alcançada');
+transition=design.advanceHandoff(reversed,4,1200);assert.equal(transition.index+transition.value,4);
+transition=design.advanceHandoff(transition,5,1300);
+transition=design.advanceHandoff(transition,5,2100);assert.equal(transition.index+transition.value,5,'A entrada conclui mesmo sem nova rolagem');
+transition=design.advanceHandoff(transition,4,2200);
+transition=design.advanceHandoff(transition,4,3000);assert.equal(transition.index+transition.value,4,'A volta também conclui');
+// O diagrama preserva posição, escala e opacidade quando o destino muda.
+const overview={left:60,top:120,width:400,height:400,opacity:1,overview:1,progress:0};
+const compact={left:300,top:700,width:64,height:64,opacity:1,overview:0,progress:.2};
+let moving={...overview};
+for(let i=0;i<20;i++)moving=design.followDiagram(moving,compact,16);
+const exact={...moving},returning=design.followDiagram(moving,overview,0);assert.deepEqual(JSON.parse(JSON.stringify(returning)),exact,'Sem salto ao inverter');
+for(let i=0;i<160;i++){
+ const next=design.followDiagram(moving,overview,16);
+ for(const key of Object.keys(next)){assert(Number.isFinite(next[key]));assert(next[key]>=Math.min(moving[key],overview[key])-1e-10&&next[key]<=Math.max(moving[key],overview[key])+1e-10,'Não deve haver overshoot');}
+ assert.equal(next.opacity,1,'O diagrama não pode desaparecer entre título e etapas');moving=next;
+}
+assert.deepEqual(JSON.parse(JSON.stringify(moving)),overview,'O reposicionamento termina integralmente');
+console.log('Continuidade: transições completas nos dois sentidos e diagrama persistente sem saltos nas reversões.');

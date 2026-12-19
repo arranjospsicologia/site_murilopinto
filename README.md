@@ -73,3 +73,5 @@ Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 
 Referência de acessibilidade: [W3C — animação decorrente de interações](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
 
 Na metodologia móvel, título e descrição aparecem antes da fotografia em toda a largura. A altura da imagem se adapta à tela e o diagrama fica junto à legenda. A paginação também mede a distância até a foto para manter o texto fora da área da imagem; em telas curtas, preserva a foto enquanto a descrição continua.
+
+O desenho do método é um único SVG persistente: sai da posição de abertura, diminui e se reposiciona junto às etapas, retornando ao enquadramento amplo ao voltar. A posição, escala e traçado são acomodados sem recriar o desenho. As transições vizinhas se completam mesmo após cruzar o limite da seção; reversões partem do ponto atual, sem reiniciar.

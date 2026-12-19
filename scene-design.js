@@ -28,6 +28,28 @@ window.MuriloSceneDesign={
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('pathLength','1');
     path.setAttribute('d',step===1?'M18 82L82 18M72 18H82V28':'M38.2 0V100M61.8 0V100M0 38.2H100M0 61.8H100');svg.append(path);return svg;
   },
+  advanceHandoff(previous,requested,time){
+    const resting=index=>({index,from:0,to:0,value:0,start:time});
+    if(!previous)return resting(requested);
+    let state={...previous},t=this.clamp((time-state.start)/720);t=t*t*(3-2*t);
+    state.value=state.from+(state.to-state.from)*t;
+    if(state.value===1&&state.to===1)state=resting(state.index+1);
+    if(requested===state.index-1&&state.value===0)state={index:requested,from:1,to:0,value:1,start:time};
+    if(requested===state.index-1&&state.value>0)requested=state.index;
+    if(requested===state.index+2)requested=state.index+1;
+    if(requested!==state.index&&requested!==state.index+1)return resting(requested);
+    const goal=requested===state.index+1?1:0;
+    if(state.to!==goal)state={...state,from:state.value,to:goal,start:time};
+    return state;
+  },
+  followDiagram(previous,goal,elapsed){
+    const amount=1-Math.exp(-this.clamp(elapsed,0,48)/105),next={};
+    for(const key of Object.keys(goal)){
+      const tolerance=['left','top','width','height'].includes(key)?.04:.0004;
+      next[key]=Math.abs(previous[key]-goal[key])<=tolerance?goal[key]:previous[key]+(goal[key]-previous[key])*amount;
+    }return next;
+  },
+  planningSpace(){const box=document.createElement('div');box.className='planning-board planning-diagram-space';box.setAttribute('aria-hidden','true');return box;},
   australia(){
     const box=document.createElement('div');box.className='australia-map';
     box.innerHTML='<svg viewBox="0 0 180 155" role="img" aria-label="Contorno da Austrália"><path pathLength="1" d="M136 125L124 121 114 113 107 116 100 104 85 105 71 110 60 103 47 106 36 114 25 112 23 101 17 96 20 84 18 72 26 59 38 56 44 42 57 44 65 32 77 34 84 19 92 25 96 16 104 21 109 44 119 50 129 38 133 21 139 12 143 39 151 54 153 67 165 82 159 99 148 118Z"/><path class="map-tasmania" pathLength="1" d="M138 150L135 137 146 135 145 145Z"/></svg>';
