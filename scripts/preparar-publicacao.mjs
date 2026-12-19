@@ -1,0 +1,15 @@
+// Monta somente os arquivos públicos do site, sem estudos ou originais do Drive.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const destination=path.join(root,'dist');
+fs.mkdirSync(destination,{recursive:true});
+for(const file of ['index.html','styles.css','script.js','surf-story.js','.nojekyll']){
+  fs.copyFileSync(path.join(root,file),path.join(destination,file));
+}
+for(const directory of ['fontes','fotos']){
+  fs.cpSync(path.join(root,'assets',directory),path.join(destination,'assets',directory),{recursive:true});
+}
+console.log('Publicação estática preparada em dist/.');

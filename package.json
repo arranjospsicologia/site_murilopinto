@@ -1,0 +1,13 @@
+{
+  "name": "murilo-pinto-pereira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio estático de Murilo Pinto Pereira",
+  "scripts": {
+    "start": "node serve.mjs",
+    "generate": "node scripts/gerar-pagina.mjs",
+    "test": "node scripts/verificar-surfista.cjs",
+    "check": "node scripts/verificar-projeto.mjs",
+    "build": "node scripts/preparar-publicacao.mjs"
+  }
+}

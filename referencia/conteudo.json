@@ -1,0 +1,269 @@
+{
+  "source": "https://murilopintopereira.lovable.app/",
+  "capturedDate": "2026-12-19",
+  "timeZone": "America/Sao_Paulo",
+  "method": "Literais do build público, conferidos no DOM renderizado em 1280×720 e 390×844.",
+  "metadata": {
+    "title": "Murilo Pinto Pereira — Designer Gráfico",
+    "description": "Murilo Pinto Pereira | Designer Gráfico Portfolio - Visual Storyteller",
+    "author": "Murilo Pinto Pereira",
+    "socialDescription": "Visual Storyteller & Documentary Photographer",
+    "htmlLanguage": "en"
+  },
+  "menu": [
+    {
+      "id": "about",
+      "label": "Sobre mim"
+    },
+    {
+      "id": "skills",
+      "label": "Habilidades"
+    },
+    {
+      "id": "work",
+      "label": "Experiência"
+    },
+    {
+      "id": "writing",
+      "label": "Formação"
+    },
+    {
+      "id": "education",
+      "label": "Metodologia"
+    },
+    {
+      "id": "education",
+      "label": "Portfólio",
+      "href": "https://www.behance.net/murilopereira"
+    }
+  ],
+  "mobileMenu": {
+    "closed": "Menu",
+    "open": "Close"
+  },
+  "contacts": [
+    {
+      "label": "\n",
+      "href": "mailto:bruce@banner.com"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:murilo.pintopereira@gmail.com"
+    },
+    {
+      "label": "Whatsapp",
+      "href": "https://wa.me/5551997738316"
+    }
+  ],
+  "hero": [
+    "MURILO",
+    "PINTO PEREIRA",
+    "DESIGNER "
+  ],
+  "about": {
+    "id": "about",
+    "blocks": [
+      "Sobre Murilo",
+      "Designer Gráfico Sênior e Diretor de Arte com 15 anos de experiência em identidade visual, marketing digital e design orientado à performance, campanhas digitais e otimização de conversão, desenvolvendo soluções visuais estratégicas para aquisição de clientes, posicionamento de marca e crescimento de negócios. Vivência em liderança de squads criativos, gestão de projetos e colaboração com times multidisciplinares, acompanhando métricas, testes e otimização contínua de resultados.",
+      "\"ACREDITO NO DESIGN COMO UMA FERRAMENTA DE TRANSFORMAÇÃO CULTURAL E SOCIAL, CAPAZ DE GERAR ENGAJAMENTO, PROVOCAR NOVAS PERSPECTIVAS E IMPULSIONAR MUDANÇAS DE PENSAMENTO.\"",
+      "DESIGNER & DIRETOR DE ARTE"
+    ]
+  },
+  "skills": {
+    "id": "skills",
+    "eyebrow": "EXPERIÊNCIA",
+    "title": "HABILIDADES",
+    "items": [
+      "Branding",
+      " Key Visual",
+      "Identidade Visual",
+      "Marketing de Performance",
+      "Direção de Arte",
+      "UI & UX Design",
+      "Design System",
+      "Design de Embalagens",
+      "Design para Redes Sociais",
+      "Motion Design"
+    ]
+  },
+  "work": {
+    "id": "work",
+    "eyebrow": "CARREIRA",
+    "title": "EXPERIÊNCIAS\nPROFISSIONAIS",
+    "items": [
+      {
+        "title": "Designer Gráfico Sênior",
+        "company": "Duo Studio Interativo",
+        "location": "Florianópolis",
+        "period": "2024 — 2026",
+        "description": "Designer responsável pelo desenvolvimento de campanhas de marketing digital orientadas à performance para as contas Mercedes-Benz | Bamaq e GWM | Bamaq, criando estratégias integradas de tráfego pago, landing pages, e-mail marketing e otimização de funis de conversão. As campanhas alcançaram ROAS de 346%, gerando R$ 4 milhões em vendas em 30 dias para Mercedes-Benz, além de 42 veículos vendidos para GWM em setembro de 2025, totalizando mais de R$ 10 milhões em faturamento.",
+        "skills": [
+          "Direção de arte",
+          "Identidade Visual",
+          "Key Visuals",
+          "Marketing Digital",
+          "Conversion Rate Optimization"
+        ]
+      },
+      {
+        "title": "Designer Gráfico Sênior",
+        "company": "Zucchetti Brasil",
+        "location": "Florianópolis",
+        "period": "2022 — 2023",
+        "description": "Como Designer responsável pelo Squad de Performance do time de Marketing, atuei na criação e desenvolvimento de campanhas digitais orientadas à conversão, traduzindo objetivos de negócio em soluções visuais estratégicas para gerar engajamento, performance e resultados mensuráveis.",
+        "skills": [
+          "Direção de arte",
+          "Identidade Visual",
+          "Key Visuals",
+          "Marketing Digital",
+          "Conversion Rate Optimization"
+        ]
+      },
+      {
+        "title": "Designer Gráfico Sênior",
+        "company": "BoletoFlex",
+        "location": "Florianópolis",
+        "period": "2021 — 2022",
+        "description": "Liderei a criação de uma nova identidade visual e o reposicionamento estratégico da marca, alinhando sua comunicação ao perfil do público majoritariamente feminino, entre 25 e 45 anos. A partir de estudos de mercado e comportamento, desenvolvemos um conceito visual inspirado na estética do novo funk carioca, incorporando stickers, elementos gráficos expressivos e uma paleta de cores saturadas para transmitir energia, proximidade e contemporaneidade. \n\n\nO resultado foi uma marca mais ousada e conectada culturalmente, reforçando o posicionamento da Boletoflex como uma fintech acessível e moderna, especializada na implementação de pagamentos via boleto e Pix parcelado para e-commerce.\n\n\nContribuindo diretamente para elevar seu faturamento médio mensal a R$ 1 milhão.",
+        "skills": [
+          "Rebranding",
+          "Identidade Visual",
+          "Direção de arte",
+          "Key Visuals",
+          "Design System"
+        ]
+      },
+      {
+        "title": "Designer Gráfico Pleno",
+        "company": "Gad Design",
+        "location": "Porto Alegre",
+        "period": "2016 — 2020",
+        "description": "Atuei como Designer na GAD Design, um dos principais núcleos de design do Brasil, sendo responsável pelo atendimento das contas de endomarketing da Gerdau e participando do desenvolvimento de diversos projetos de logotipos e identidades visuais.",
+        "skills": [
+          "Brang",
+          "Branding",
+          "Identidade Visual",
+          "Logotipo",
+          "Desing System"
+        ]
+      }
+    ]
+  },
+  "academic": {
+    "id": "writing",
+    "eyebrow": "FORMAÇÃO",
+    "title": "FORMAÇÃO\nACADÊMICA",
+    "items": [
+      {
+        "title": "GRADUAÇÃO\nPUBLICIDADE E PROPAGANDA",
+        "institution": "PUCRS",
+        "year": "2010",
+        "link": "#"
+      },
+      {
+        "title": "PÓS - GRADUAÇÃO\nVISUAL ARTS",
+        "institution": "RAFFLES COLLEGE OF DESIGN (AUSTRÁLIA)",
+        "year": "2013",
+        "link": "#"
+      }
+    ]
+  },
+  "methodology": {
+    "id": "education",
+    "blocksInDomOrder": [
+      "ETAPAS DO PROCESSO",
+      "METODOLOGIA",
+      "Imersão e Diagnóstico da Marca",
+      "Realizo uma reunião inicial para compreender a essência do cliente, seus objetivos, público-alvo, mercado de atuação, diferenciais e expectativas. Essa etapa é fundamental para garantir que todas as decisões de design estejam alinhadas à estratégia e aos objetivos do negócio.",
+      "ETAPA 01",
+      "Pesquisa e Estratégia",
+      "Analiso o mercado, os concorrentes e as principais referências visuais para identificar oportunidades de posicionamento e diferenciação. A partir desse estudo, defino os direcionamentos estratégicos que irão orientar o desenvolvimento do projeto e garantir maior coerência com os objetivos da marca.",
+      "ETAPA 02",
+      "ETAPA 03",
+      "Conceito Criativo",
+      "Transformo os insights obtidos na pesquisa em um conceito criativo que traduz a personalidade, os valores e o posicionamento da marca. Esse conceito serve como base para orientar todas as decisões visuais e garantir coerência ao longo de todo o projeto.",
+      "ETAPA 04",
+      "Desenvolvimento",
+      "Criação da identidade visual e dos Key Visuals, estabelecendo a narrativa estética e os principais códigos visuais da marca. Explorando formas, cores, ilustrações, tipografia, proporções e simbolismos para construir uma identidade única, memorável e funcional, com consistência em diferentes aplicações e pontos de contato.\n",
+      "ETAPA 05",
+      "Entrega dos Arquivos Finais",
+      "Ao término do projeto, disponibilizo todos os arquivos desenvolvidos em seus formatos abertos e com alta resolução."
+    ]
+  },
+  "images": [
+    {
+      "file": "about-image.png",
+      "assetId": "086bf010-fac7-4a96-aac5-d19cc69b6bf5",
+      "alt": "Sobre Murilo",
+      "width": 1200,
+      "height": 800,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/086bf010-fac7-4a96-aac5-d19cc69b6bf5/about-image.png"
+    },
+    {
+      "file": "methodology-1-2.png",
+      "assetId": "5da971e3-6510-4a99-b8fc-b1cc524b0b30",
+      "alt": "Imersão e Diagnóstico da Marca",
+      "width": 800,
+      "height": 600,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/5da971e3-6510-4a99-b8fc-b1cc524b0b30/methodology-1-2.png"
+    },
+    {
+      "file": "methodology-2-3.png",
+      "assetId": "c9b0ec9c-623d-4bae-8446-8423f4068c73",
+      "alt": "Pesquisa e Estratégia",
+      "width": 800,
+      "height": 600,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/c9b0ec9c-623d-4bae-8446-8423f4068c73/methodology-2-3.png"
+    },
+    {
+      "file": "methodology-3-3.png",
+      "assetId": "220715eb-70b5-485b-8810-d5d67a6e8a13",
+      "alt": "Desenvolvimento",
+      "width": 800,
+      "height": 600,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/220715eb-70b5-485b-8810-d5d67a6e8a13/methodology-3-3.png"
+    },
+    {
+      "file": "methodology-4-2.png",
+      "assetId": "2e68277b-7ae4-4a83-9f57-2b3937b05ece",
+      "alt": "Desenvolvimento",
+      "width": 800,
+      "height": 600,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/2e68277b-7ae4-4a83-9f57-2b3937b05ece/methodology-4-2.png"
+    },
+    {
+      "file": "methodology-5-2.png",
+      "assetId": "14d24921-3982-4bb1-a2c3-63aa1fb98de3",
+      "alt": "Entrega dos Arquivos Finais",
+      "width": 800,
+      "height": 600,
+      "url": "https://murilopintopereira.lovable.app/__l5e/assets-v1/14d24921-3982-4bb1-a2c3-63aa1fb98de3/methodology-5-2.png"
+    }
+  ],
+  "hostingBadge": {
+    "visible": "Edit with Lovable",
+    "accessibility": [
+      "Edit with Lovable",
+      "Dismiss"
+    ],
+    "textFont": "system-ui",
+    "sizePx": 12
+  },
+  "sourceOnlyNotRenderedOnHome": {
+    "alternateSkillsEyebrow": "OUTROS SERVIÇOS",
+    "alternateSkills": [
+      "Criação do Manual de Identidade visual",
+      "Motion Design",
+      "Criação de Site | Loja Virtual",
+      "Edição de Vídeos",
+      "Marketing de Performance",
+      "Design para Redes Sociais"
+    ],
+    "notFound": [
+      "404",
+      "Oops! Page not found",
+      "Return to Home"
+    ],
+    "note": "Textos presentes no build; não integram a página inicial observada. A rota 404 não foi visitada."
+  }
+}

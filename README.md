@@ -1,0 +1,48 @@
+# Murilo Pinto Pereira
+
+Recriação estática do portfólio, com HTML, CSS, JavaScript puro e imagens locais. Não requer instalação de dependências, framework, build ou conexão com o Lovable. Fontes e imagens são servidas a partir desta pasta.
+
+Implementa entradas discretas de conteúdo, cortinas de água nas fotografias, surfista ligado à rolagem, menus responsivos e acesso imediato a portfólio, e-mail e WhatsApp.
+
+## GitHub Pages
+
+Repositório: [arranjospsicologia/site_murilopinto](https://github.com/arranjospsicologia/site_murilopinto).
+
+Endereço de publicação: [arranjospsicologia.github.io/site_murilopinto/](https://arranjospsicologia.github.io/site_murilopinto/).
+
+Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.github/workflows/pages.yml` verifica os textos e a animação, prepara `dist/` e publica automaticamente a cada envio para `main`. Também pode ser iniciado em **Actions → Publicar no GitHub Pages → Run workflow**.
+
+`dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
+
+As entradas do conteúdo completam a animação após o disparo e aparecem uma única vez. O surfista e a onda seguem diretamente a posição da rolagem, podendo parar no salto e reverter ao subir. A opção “Reduzir animações”, no menu, é persistida no navegador; a preferência de movimento reduzido do dispositivo também é respeitada.
+
+## Abrir
+
+Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.js instalado, execute `npm start` nesta pasta e acesse [127.0.0.1:3000](http://127.0.0.1:3000). Encerre o servidor com Ctrl+C. Não é necessário executar `npm install`.
+
+## Editar
+
+- `index.html`: seis seções originais, rodapé de contato, navegação e SVG do surfista.
+- `styles.css`: fontes, layout responsivo, cores e efeitos CSS.
+- `script.js`: menu modal, navegação, foco, entradas, geometria e atualização por rolagem.
+- `surf-story.js`: poses e desenho da cena; toda a sequência depende apenas do progresso da página.
+- `assets/fotos/`: versões JPEG de 720 e 1400 px derivadas das fotos com grain do Drive.
+- `assets/fontes/`: Bebas Neue e Inter locais.
+- `referencia/conteudo.json`: registro dos textos públicos, utilizado pelo gerador e pelos testes.
+- `scripts/gerar-pagina.mjs`: gera o HTML a partir do conteúdo registrado. Se editar o HTML manualmente, atualize também este gerador antes de executá-lo novamente.
+- `scripts/otimizar-fotos.ps1`: recria as imagens derivadas no Windows com System.Drawing.
+- `scripts/preparar-publicacao.mjs`: prepara a pasta `dist/` com os arquivos de produção.
+
+As fontes utilizadas continuam sendo Bebas Neue e Inter. Na pasta local, `referencia/drive/` preserva os 24 arquivos recebidos, incluindo Rubik e PNGs originais. Os documentos `PLANO_EQUIPE_ANIMACOES.md` e `RELATORIO_IMPLEMENTACAO.md` também permanecem locais.
+
+## Publicar como site estático
+
+Execute `npm run build` e envie o conteúdo de `dist/` à hospedagem, preservando a estrutura. No GitHub Pages, o workflow faz isso automaticamente. O ZIP de entrega existente na pasta local também contém somente os arquivos de produção.
+
+Os textos profissionais, a ordem das seções e a identidade tipográfica seguem a referência. Foram acrescentados o CTA inicial, o menu modal, o rodapé e a faixa animada. As fotos usam os materiais atualizados do Drive. O título de abertura se ajusta à altura disponível para deixar o CTA acessível. Os contatos são os do site original: [e-mail](mailto:murilo.pintopereira@gmail.com), [WhatsApp](https://wa.me/5551997738316) e [Behance](https://www.behance.net/murilopereira).
+
+## Verificação
+
+Execute `npm test` para continuidade e reversibilidade da cena; `npm run check` para preservação dos textos, recursos e âncoras. Com o servidor ativo, `node scripts/verificar-projeto.mjs --http` verifica também as rotas de produção.
+
+Verificação visual em navegador Chromium integrado, com larguras de 320, 390, 768, 844, 1280 e 1440 px. Não houve teste em aparelhos físicos ou Safari. Os resultados completos estão no relatório local de implementação.

@@ -1,0 +1,11 @@
+/dist/
+/node_modules/
+/referencia/*
+!/referencia/conteudo.json
+/imagens/
+/propostas/
+/*.zip
+/PLANO_*.md
+/RELATORIO_IMPLEMENTACAO.md
+.DS_Store
+Thumbs.db
