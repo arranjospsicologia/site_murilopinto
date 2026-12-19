@@ -62,11 +62,11 @@
   function schedule(dirty=false){if(dirty)geometryDirty=true;if(!frame)frame=requestAnimationFrame(()=>{try{update();}catch(error){failOpen(error);}});}
   function failOpen(error){observer?.disconnect();units.forEach(unit=>unit.classList.remove('is-prepared','water-prepared'));root.classList.remove('story-ready','cinematic');console.error('Não foi possível ativar os efeitos.',error);}
   function openMenu(){
-    if(dialog.open)return;pendingNavigation++;menuLock={y:scrollY(),styles:bodyStyle()};
+    if(dialog.open)return;pendingNavigation++;presentation?.pause(true);menuLock={y:scrollY(),styles:bodyStyle()};
     Object.assign(document.body.style,{position:'fixed',top:`-${menuLock.y}px`,width:'100%',overflow:'hidden'});dialog.showModal();menuButton.setAttribute('aria-expanded','true');
   }
   function closeMenu(restoreFocus=true){
-    if(!menuLock)return;const lock=menuLock;dialog.close();Object.assign(document.body.style,lock.styles);window.scrollTo({top:lock.y,behavior:'instant'});menuLock=null;menuButton.setAttribute('aria-expanded','false');if(restoreFocus)menuButton.focus({preventScroll:true});schedule(true);
+    if(!menuLock)return;const lock=menuLock;dialog.close();Object.assign(document.body.style,lock.styles);window.scrollTo({top:lock.y,behavior:'instant'});menuLock=null;presentation?.pause(false);menuButton.setAttribute('aria-expanded','false');if(restoreFocus)menuButton.focus({preventScroll:true});schedule(true);
   }
   function navigate(target,hash){
     closeMenu(false);measure();revealDestination(target);

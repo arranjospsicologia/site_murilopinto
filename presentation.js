@@ -1,108 +1,161 @@
-/* Cenas fixas: o scroll controla a montagem, nunca desloca a página visual. */
+/* Maré: composição editorial e gestos distintos; surfista continua independente. */
 window.MuriloPresentation={
-opacity(change,stagger,outgoing){const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};return outgoing?1-smooth((change-stagger*.25)/(.5-stagger*.25)):smooth((change-.5-stagger*.25)/(.5-stagger*.25));},
-create(){
-  const root=document.documentElement;root.classList.add('cinematic');
-  const stage=document.createElement('div');stage.className='presentation-stage';stage.setAttribute('aria-label','Apresentação de Murilo');
-  document.body.append(stage);
-  const chapters=[...document.querySelectorAll('main>section,footer')];
-  let panels=[],starts=[],stride=800,reduced=false,key='',active=-1;
-  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-  const clone=node=>{const c=node.cloneNode(true);c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.removeAttribute('id');c.querySelectorAll('[data-unit],[data-water]').forEach(n=>{n.removeAttribute('data-unit');n.removeAttribute('data-water')});return c};
-  const title=text=>{const h=document.createElement('h2');h.className='scene-title display';h.textContent=text;return h};
-  function add(chapter,nodes,kind='text'){
-    const panel=document.createElement('article');panel.className=`scroll-panel scene-${kind}`;
-    panel.setAttribute('aria-hidden','true');panel.inert=true;
-    const inner=document.createElement('div');inner.className='scene-inner';
-    const label=document.createElement('p');label.className='scene-kicker eyebrow';label.textContent=chapter.id==='inicio'?'':chapter.querySelector('.section-label')?.textContent.trim()||'Contato';
-    inner.append(label,...nodes);panel.append(inner);stage.append(panel);
-    panels.push({panel,inner,chapter});return inner;
-  }
-  function text(chapter,heading,value){
-    // Paginação pelo espaço real disponível: nenhum parágrafo fica cortado.
-    let words=value.trim().split(/\s+/);
-    while(words.length){
-      const p=document.createElement('p');p.className='scene-paragraph';
-      const inner=add(chapter,[title(heading),p]);
-      let low=1,high=words.length,best=1;
-      while(low<=high){const mid=(low+high)>>1;p.textContent=words.slice(0,mid).join(' ');if(inner.scrollHeight<=stage.clientHeight-48){best=mid;low=mid+1}else high=mid-1;}
-      p.textContent=words.splice(0,best).join(' ');
+  opacity(change,stagger,outgoing){const s=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};return outgoing?1-s((change-stagger*.2)/(.5-stagger*.2)):s((change-.5-stagger*.2)/(.5-stagger*.2));},
+  water(reveal){const y=1.08-1.16*reveal,a=.075*Math.sin(Math.PI*reveal);return `M0 1.1V${y}C.18 ${y-a} .32 ${y+a} .52 ${y}S.84 ${y-a} 1 ${y}V1.1Z`;},
+  create(){
+    const root=document.documentElement;root.classList.add('cinematic');
+    const stage=document.createElement('div');stage.className='presentation-stage';stage.setAttribute('aria-label','Apresentação de Murilo');document.body.append(stage);
+    const chapters=[...document.querySelectorAll('main>section,footer')];
+    const svgNS='http://www.w3.org/2000/svg';
+    let panels=[],starts=[],stride=800,reduced=false,key='',active=-1,raf=0,position=scrollY,target=scrollY,clock=0,paused=false;
+    const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    const clone=node=>{const c=node.cloneNode(true);[c,...c.querySelectorAll('*')].forEach(n=>{n.removeAttribute('id');n.removeAttribute('data-unit');n.removeAttribute('data-water')});return c};
+    const title=text=>{const h=document.createElement('h2');h.className='scene-title display';h.textContent=text;return h};
+    const indexFor=c=>Math.max(0,chapters.indexOf(c));
+    function add(chapter,nodes,kind='text',image=null,caption=''){
+      const panel=document.createElement('article');panel.className=`scroll-panel scene-${kind}${image?' scene-composed':''}`;panel.setAttribute('aria-hidden','true');panel.inert=true;
+      const inner=document.createElement('div');inner.className='scene-inner';
+      const label=document.createElement('p');label.className='scene-kicker eyebrow';
+      const source=chapter.querySelector('.section-label')?.textContent.trim()||'Contato';
+      const heading=nodes.find(n=>n.matches('h1,h2'))?.textContent.trim();
+      label.textContent=chapter.id==='inicio'?'':`${String(indexFor(chapter)).padStart(2,'0')} / ${source.toLowerCase()===heading?.toLowerCase()?'':source}`;
+      inner.append(label,...nodes);panel.append(inner);stage.append(panel);
+      let visual,waterPath,img;
+      if(image){
+        visual=document.createElement('figure');visual.className='scene-visual';
+        const frame=document.createElement('div');frame.className='water-frame';img=clone(image);img.loading='eager';frame.append(img);
+        const defs=document.createElementNS(svgNS,'svg');defs.classList.add('water-defs');defs.setAttribute('aria-hidden','true');
+        const clip=document.createElementNS(svgNS,'clipPath');clip.id=`tide-${panels.length}`;clip.setAttribute('clipPathUnits','objectBoundingBox');waterPath=document.createElementNS(svgNS,'path');clip.append(waterPath);defs.append(clip);frame.style.clipPath=`url(#${clip.id})`;visual.append(defs,frame);
+        if(kind==='hero'){const hint=document.createElement('p');hint.className='scene-hint';hint.textContent='Role para explorar';inner.append(hint);}
+        if(caption){const c=document.createElement('figcaption');c.textContent=caption;visual.append(c);}
+        inner.append(visual);
+      }
+      const mark=document.createElement('div');mark.className='tide-rule';mark.setAttribute('aria-hidden','true');
+      mark.innerHTML='<svg viewBox="0 0 120 12"><path pathLength="1" d="M0 8C24 8 28 1 50 3S90 11 120 4"/></svg>';inner.append(mark);
+      const p={panel,inner,chapter,kind,heading,imageKey:image?.getAttribute('src'),visual,waterPath,img,mark};panels.push(p);return p;
     }
-  }
-  function build(){
-    stage.replaceChildren();panels=[];
-    for(const chapter of chapters){
-      const id=chapter.id;
-      if(id==='work'||id==='education')add(chapter,[title(chapter.querySelector('.section-title').textContent)]);
-      if(id==='inicio'){add(chapter,[clone(chapter.querySelector('.hero-title')),clone(chapter.querySelector('.portfolio-cta'))],'hero');}
-      if(id==='about'){
-        add(chapter,[title('Sobre Murilo'),clone(chapter.querySelector('.photo-frame'))],'photo');
-        text(chapter,'Sobre Murilo',chapter.querySelector('.about-intro').textContent);
-        add(chapter,[clone(chapter.querySelector('.about-quote'))],'quote');
+    function text(chapter,heading,value,kind='text',image=null,caption=''){
+      const words=value.trim().split(/\s+/);
+      while(words.length){
+        const p=document.createElement('p');p.className='scene-paragraph';const entry=add(chapter,[title(heading),p],kind,image,caption);
+        const style=getComputedStyle(entry.panel),limit=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+        let low=1,high=words.length,best=1;
+        while(low<=high){const mid=(low+high)>>1;p.textContent=words.slice(0,mid).join(' ');if(entry.inner.scrollHeight<=limit){best=mid;low=mid+1}else high=mid-1;}
+        p.textContent=words.splice(0,best).join(' ');
       }
-      if(id==='skills'){
-        const items=[...chapter.querySelectorAll('.skill')];
-        const count=stage.clientHeight<500?4:6;
-        for(let i=0;i<items.length;i+=count){const list=document.createElement('ul');list.className='skills-grid';list.append(...items.slice(i,i+count).map(clone));add(chapter,[title('Habilidades'),list]);}
-      }
-      if(id==='work')for(const job of chapter.querySelectorAll('.work-item')){
-        const name=job.querySelector('.work-company').textContent;
-        add(chapter,[title(name),clone(job.querySelector('.work-identification'))],'job');
-        for(const p of job.querySelectorAll('.work-description'))text(chapter,name,p.textContent);
-        add(chapter,[title(name),clone(job.querySelector('.tags'))],'job');
-      }
-      if(id==='writing')for(const course of chapter.querySelectorAll('.academic-item'))add(chapter,[title('Formação acadêmica'),clone(course)],'course');
-      if(id==='education')for(const method of chapter.querySelectorAll('.method-step')){
-        add(chapter,[title(method.querySelector('.method-title').textContent),clone(method.querySelector('figure'))],'photo');
-        text(chapter,method.querySelector('.method-title').textContent,method.querySelector('.method-description').textContent);
-      }
-      if(id==='contato')add(chapter,[title('Contato'),clone(chapter.querySelector('.footer-actions')),clone(chapter.querySelector('.footer-email')),clone(chapter.querySelector('.back-top'))],'contact');
     }
-    panels.forEach(({inner})=>{
-      inner.querySelectorAll('img').forEach(img=>{img.loading='eager'});
-      const photo=inner.querySelector('.photo-frame');
-      if(photo){const overflow=inner.scrollHeight-(stage.clientHeight-48);if(overflow>0){photo.style.height=`${Math.max(40,photo.getBoundingClientRect().height-overflow-2)}px`;photo.style.aspectRatio='auto';}}
-    });
-    active=-1;
+    function lines(node){
+      const value=node.textContent,words=value.trim().split(/\s+/);if(words.length<2)return;
+      node.replaceChildren();const spans=words.map(word=>{const s=document.createElement('span');s.textContent=word;s.className='measure-word';node.append(s,document.createTextNode(' '));return s});
+      const widest=Math.max(...spans.map(s=>s.getBoundingClientRect().width));
+      if(widest>node.clientWidth&&node.matches('h2,h3'))node.style.fontSize=Math.max(18,parseFloat(getComputedStyle(node).fontSize)*node.clientWidth/widest*.98)+'px';
+      const groups=[];let top=-Infinity;
+      spans.forEach(s=>{const y=s.offsetTop;if(Math.abs(y-top)>3){groups.push([]);top=y;}groups.at(-1).push(s.textContent)});
+      node.replaceChildren();groups.forEach((group,i)=>{const line=document.createElement('span');line.className='motion-line';const ink=document.createElement('span');ink.className='line-ink';ink.textContent=group.join(' ');line.append(ink);node.append(line,document.createTextNode(' '));});
+      node.setAttribute('aria-label',value.trim());node.querySelectorAll('.motion-line').forEach(n=>n.setAttribute('aria-hidden','true'));
+    }
+    function build(){
+      stage.replaceChildren();panels=[];
+      for(const chapter of chapters){
+        const id=chapter.id;
+        if(id==='inicio')add(chapter,[clone(chapter.querySelector('.hero-title')),clone(chapter.querySelector('.portfolio-cta'))],'hero',document.querySelector('#education .method-step:nth-child(4) img'));
+        if(id==='about'){
+          text(chapter,'Sobre Murilo',chapter.querySelector('.about-intro').textContent,'about',chapter.querySelector('img'));
+          add(chapter,[clone(chapter.querySelector('.about-quote'))],'quote');
+        }
+        if(id==='skills'){
+          const items=[...chapter.querySelectorAll('.skill')],count=stage.clientHeight<450?3:6;
+          for(let i=0;i<items.length;i+=count){const list=document.createElement('ul');list.className='skills-grid';list.append(...items.slice(i,i+count).map(clone));add(chapter,[title('Habilidades'),list],'skills');}
+        }
+        if(id==='work'){
+          add(chapter,[title(chapter.querySelector('.section-title').textContent)],'chapter');
+          for(const job of chapter.querySelectorAll('.work-item')){
+            const name=job.querySelector('.work-company').textContent;
+            add(chapter,[title(name),clone(job.querySelector('.work-identification'))],'identity');
+            for(const p of job.querySelectorAll('.work-description'))text(chapter,name,p.textContent,'work');
+            add(chapter,[title(name),clone(job.querySelector('.tags'))],'tags');
+          }
+        }
+        if(id==='writing')for(const course of chapter.querySelectorAll('.academic-item'))add(chapter,[title('Formação acadêmica'),clone(course)],'course');
+        if(id==='education'){
+          add(chapter,[title(chapter.querySelector('.section-title').textContent)],'chapter');
+          for(const method of chapter.querySelectorAll('.method-step'))text(chapter,method.querySelector('.method-title').textContent,method.querySelector('.method-description').textContent,'method',method.querySelector('img'),method.querySelector('figcaption').textContent);
+        }
+        if(id==='contato')add(chapter,[title('Contato'),clone(chapter.querySelector('.footer-actions')),clone(chapter.querySelector('.footer-email')),clone(chapter.querySelector('.back-top'))],'contact');
+      }
+      panels.forEach(p=>{
+        if(p.kind==='quote'){
+          const quote=p.inner.querySelector('.about-quote h2'),style=getComputedStyle(p.panel),limit=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+          let size=parseFloat(getComputedStyle(quote).fontSize);
+          while(p.inner.scrollHeight>limit&&size>18){size--;quote.style.fontSize=size+'px';}
+        }
+        p.inner.querySelectorAll('.scene-title,.scene-paragraph,.about-quote h2,.academic-title').forEach(lines);
+        p.targets=[...p.inner.children].filter(n=>n!==p.visual&&n!==p.mark);
+        p.inks=[...p.inner.querySelectorAll('.line-ink')];
+        p.items=[...p.inner.querySelectorAll('.skill,.tag,.work-heading>*,.academic-institution,.hero-title>span')];
+      });active=-1;
+    }
+    function measure(){
+      if(reduced)return;
+      const next=[innerWidth,innerHeight,getComputedStyle(root).getPropertyValue('--header-height'),document.fonts?.status].join(':');
+      if(next!==key){key=next;build();}
+      stride=Math.max(650,innerHeight*1.05);starts=[];let count=0;
+      chapters.forEach(chapter=>{const amount=panels.filter(p=>p.chapter===chapter).length;starts.push({chapter,index:count,y:count*stride});chapter.style.setProperty('--chapter-distance',`${amount*stride}px`);count+=amount;});
+      chapters.at(-1).style.setProperty('--chapter-distance',`${stride+innerHeight-parseFloat(getComputedStyle(document.body).paddingBottom)}px`);
+    }
+    function paint(y){
+      if(reduced)return;
+      const q=Math.max(0,Math.min(panels.length-1,y/stride)),index=Math.floor(q),phase=q-index,change=smooth((phase-.52)/.48);
+      panels.forEach((p,i)=>{
+        const outgoing=i===index,incoming=i===index+1,visible=outgoing||incoming&&change>0;
+        p.panel.style.visibility=visible?'visible':'hidden';
+        const selected=i===(change>.5?index+1:index);p.panel.inert=!selected;p.panel.setAttribute('aria-hidden',String(!selected));p.panel.style.pointerEvents=selected?'auto':'none';
+        if(!visible)return;
+        const other=panels[outgoing?i+1:i-1],career=['identity','work','tags'],shared=p.heading&&other?.heading===p.heading&&(other?.kind===p.kind||career.includes(p.kind)&&career.includes(other?.kind));
+        const a=window.MuriloPresentation.opacity(change,0,outgoing),entry=incoming?(1-a):0,exit=outgoing?(1-a):0;
+        p.targets.forEach(node=>{
+          const persistent=shared&&(node.matches('.scene-title')||node.matches('.scene-kicker'));
+          node.style.opacity=persistent?(outgoing?1:0):a;
+          node.style.transform='none';
+        });
+        p.inks.forEach((ink,j)=>{
+          const heading=ink.closest('h1,h2,h3'),hold=shared&&ink.closest('.scene-title');
+          if(hold){ink.style.transform='none';ink.style.opacity='1';return;}
+          const delay=Math.min((j%9)*.025,.16),f=outgoing?smooth(Math.min(1,exit*(1+delay))):smooth(Math.max(0,(a-delay)/(1-delay)));
+          const amount=outgoing?f:1-f;
+          let x=0,yy=0,rotation=0;
+          if(p.kind==='quote'){yy=amount*(outgoing?-14:34);rotation=amount*(outgoing?-.35:.6);}
+          else if(p.kind==='course'){yy=amount*(outgoing?-18:26);}
+          else if(heading){x=amount*(outgoing?-24:42);yy=amount*(outgoing?-7:4);}
+          else{x=amount*(outgoing?8:0);yy=amount*(outgoing?-5:15);}
+          ink.style.transform=`translate3d(${x}px,${yy}px,0) rotate(${rotation}deg)`;
+          ink.style.opacity=outgoing?1-f:f;
+        });
+        p.items.forEach((node,j)=>{const t=outgoing?a:smooth(Math.max(0,(a-Math.min(j*.055,.25))/(1-Math.min(j*.055,.25))));node.style.opacity=t;node.style.transform=p.kind==='skills'?`translateX(${(1-t)*(j%2?24:-24)}px)`:`translateY(${(1-t)*10}px)`;if(p.kind==='hero')node.style.transform=`translate3d(${(1-t)*(j%2?36:-36)}px,${(1-t)*(j===2?16:0)}px,0)`;node.style.setProperty('--rule',t);});
+        if(p.visual){
+          const same=other?.imageKey===p.imageKey;
+          const v=same?(outgoing?1:0):outgoing?1-smooth(change):smooth(change);
+          p.waterPath.setAttribute('d',window.MuriloPresentation.water(v));
+          p.visual.style.opacity=p.kind==='hero'?.58:1;
+          p.img.style.transform=`scale(${1.035+(1-v)*.045}) translateY(${(1-v)*8}px)`;
+        }
+        p.mark.style.opacity=a;p.mark.style.setProperty('--draw',a);
+      });active=change>.5?Math.min(index+1,panels.length-1):index;
+    }
+    function tick(time){
+      raf=0;if(paused||reduced)return;
+      const dt=clock?Math.min(48,time-clock):16;clock=time;position+=(target-position)*(1-Math.exp(-dt/85));
+      if(Math.abs(target-position)<.08)position=target;
+      paint(position);if(position!==target)raf=requestAnimationFrame(tick);else clock=0;
+    }
+    return {
+      measure,
+      render(y){if(reduced)return;target=y;if(Math.abs(position-y)>stride*1.25){position=y;paint(y);}else if(!raf)raf=requestAnimationFrame(tick);},
+      pause(value){paused=value;if(!value&&!raf)raf=requestAnimationFrame(tick);},
+      setReduced(value){reduced=value;root.classList.toggle('cinematic',!value);if(value){cancelAnimationFrame(raf);raf=0;chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));}else key='';},
+      anchorY(target){const c=target.closest('main>section,footer')||chapters[0];return starts.find(s=>s.chapter===c)?.y||0;},
+      focusTarget(){return panels[active]?.inner.querySelector('h1,h2,h3')},
+      section(y){let id='inicio';for(const s of starts)if(s.y<=y+1)id=s.chapter.id;return id;}
+    };
   }
-  function measure(){
-    if(reduced)return;
-    const next=[innerWidth,innerHeight,getComputedStyle(root).getPropertyValue('--header-height'),document.fonts?.status].join(':');
-    if(next!==key){key=next;build();}
-    stride=Math.max(600,innerHeight*.95);starts=[];let count=0;
-    chapters.forEach(chapter=>{
-      const amount=panels.filter(p=>p.chapter===chapter).length;
-      starts.push({chapter,index:count,y:count*stride});
-      chapter.style.setProperty('--chapter-distance',`${amount*stride}px`);count+=amount;
-    });
-    // A última cena fica no fim do percurso, sem uma tela vazia depois dela.
-    const last=chapters.at(-1);last.style.setProperty('--chapter-distance',`${stride+innerHeight-parseFloat(getComputedStyle(document.body).paddingBottom)}px`);
-  }
-  function render(y){
-    if(reduced)return;
-    const q=Math.max(0,Math.min(panels.length-1,y/stride)),index=Math.floor(q),phase=q-index;
-    const change=smooth((phase-.70)/.30);
-    panels.forEach(({panel,inner},i)=>{
-      const outgoing=i===index,incoming=i===index+1;
-      const visible=outgoing||incoming&&change>0;
-      panel.style.visibility=visible?'visible':'hidden';
-      const selected=i===(change>.5?index+1:index);
-      panel.inert=!selected;panel.setAttribute('aria-hidden',String(!selected));
-      if(!visible)return;
-      [...inner.children,...inner.querySelectorAll('.skill,.work-heading>*,.tag,.academic-item>*')].forEach((node,j)=>{
-        const stagger=Math.min(j*.045,.16);
-        const a=window.MuriloPresentation.opacity(change,stagger,outgoing);
-        node.style.opacity=a;
-        node.style.transform=`translateX(${(1-a)*(outgoing?-18:24)}px) scale(${.99+a*.01})`;
-      });
-      panel.style.pointerEvents=selected?'auto':'none';
-    });active=change>.5?Math.min(index+1,panels.length-1):index;
-  }
-  return {
-    measure,render,
-    setReduced(value){reduced=value;root.classList.toggle('cinematic',!value);if(value)chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));else key='';},
-    anchorY(target){const c=target.closest('main>section,footer')||chapters[0];return starts.find(s=>s.chapter===c)?.y||0;},
-    focusTarget(){return panels[active]?.inner.querySelector('h1,h2,h3')},
-    section(y){let id='inicio';for(const s of starts)if(s.y<=y+1)id=s.chapter.id;return id;}
-  };
-}};
+};

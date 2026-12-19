@@ -14,7 +14,9 @@ Em **Settings → Pages → Source**, use **GitHub Actions**. O workflow `.githu
 
 `dist/` inclui somente o HTML, CSS, JavaScript, fotos derivadas e fontes utilizadas. Originais do Drive, propostas e registros de trabalho ficam fora do Git e da publicação. Todos os caminhos do site são relativos, compatíveis com o subdiretório `/site_murilopinto/`.
 
-O conteúdo usa cenas fixas na tela. A rolagem conduz a entrada, a permanência de leitura e a saída de cada cena, com sobreposição suave e movimentos horizontais curtos; os textos não sobem como uma folha contínua. A altura disponível determina a divisão dos parágrafos em cenas para evitar cortes. Voltar a rolagem reverte a sequência. O surfista continua ligado diretamente à posição da página.
+O conteúdo usa cenas fixas com composição editorial: texto e fotografia compartilham o quadro no Sobre e na Metodologia. As imagens surgem através de um recorte SVG com borda de água. Títulos se revelam por linhas, parágrafos por movimentos menores, a citação muda sua inclinação suavemente e as habilidades entram alternadamente enquanto os divisores se desenham. Nas experiências, o nome da empresa permanece como âncora entre os detalhes. A rolagem tem uma breve acomodação visual no conteúdo; o surfista continua ligado diretamente à posição real da página.
+
+A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
 A fonte de títulos e textos é Rubik, no arquivo variável fornecido por Murilo. A opção “Reduzir animações” oferece a leitura convencional e é persistida no navegador; a preferência do dispositivo também é respeitada.
 

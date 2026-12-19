@@ -10,4 +10,15 @@ for(let i=0;i<=10000;i++){
   }
 }
 assert.equal(opacity(0,0,true),1);assert.equal(opacity(1,0,false),1);
+const {water}=context.window.MuriloPresentation;
+let previous=Infinity;
+for(let i=0;i<=10000;i++){
+  const p=i/10000,path=water(p),edge=Number(path.match(/V(-?[\d.]+)/)[1]);
+  assert(!/NaN|Infinity|undefined/.test(path));
+  assert(edge<=previous,'A água deve revelar a imagem continuamente');previous=edge;
+  assert.equal(water(p),path,'A mesma posição deve produzir a mesma forma');
+}
+assert(Number(water(0).match(/V(-?[\d.]+)/)[1])>1);
+assert(Number(water(1).match(/V(-?[\d.]+)/)[1])<0);
 console.log('Apresentação: 10.001 quadros; entradas/saídas sem sobreposição entre cenas.');
+console.log('Água: 10.001 recortes finitos, contínuos, reversíveis e com revelação completa.');
