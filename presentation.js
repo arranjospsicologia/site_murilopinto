@@ -123,7 +123,8 @@ window.MuriloPresentation={
         p.targets=[...p.inner.children].filter(n=>n!==p.visual&&n!==p.mark);
         p.inks=[...p.inner.querySelectorAll('.line-ink')];
         p.map=p.inner.querySelector('.australia-map');
-        p.items=[...p.inner.querySelectorAll('.overview-skill,.work-heading>*,.academic-institution,.hero-title>span')];
+        p.skillList=p.inner.querySelector('.skills-overview');
+        p.items=[...p.inner.querySelectorAll('.work-heading>*,.academic-institution,.hero-title>span')];
       });
       cycle=design.cycle();stage.append(cycle);active=-1;
     }
@@ -152,7 +153,8 @@ window.MuriloPresentation={
         const outgoing=i===index,incoming=i===index+1,visible=outgoing||incoming&&change>0;
         p.panel.style.visibility=visible?'visible':'hidden';
         const selected=i===(change>.5?index+1:index);p.panel.inert=!selected;p.panel.setAttribute('aria-hidden',String(!selected));p.panel.style.pointerEvents=selected?'auto':'none';
-        if(!visible){p.map?.classList.remove('is-drawing');return;}
+        if(!visible){p.map?.classList.remove('is-drawing');p.skillList?.classList.remove('is-entering');return;}
+        if(p.skillList&&selected)p.skillList.classList.add('is-entering');
         const other=panels[outgoing?i+1:i-1],career=['identity','work','tags'],shared=p.heading&&other?.heading===p.heading&&(other?.kind===p.kind||career.includes(p.kind)&&career.includes(other?.kind));
         const tidal=other&&['writing','work'].includes(p.chapter.id)&&['writing','work'].includes(other.chapter.id)&&p.chapter!==other.chapter;
         p.panel.classList.toggle('is-tidal',Boolean(tidal));
@@ -162,7 +164,7 @@ window.MuriloPresentation={
         p.targets.forEach(node=>{
           const persistent=!tidal&&((shared&&(node.matches('.scene-title')||node.matches('.scene-kicker')))||(p.jobName&&p.jobName===other?.jobName&&node.matches('.career-context')));
           const sectionLabel=tidal&&node.matches('.scene-title,.scene-kicker');
-          node.style.opacity=sectionLabel?window.MuriloPresentation.opacity(change,0,outgoing):persistent?(outgoing?1:0):a;
+          node.style.opacity=node===p.skillList&&incoming?1:sectionLabel?window.MuriloPresentation.opacity(change,0,outgoing):persistent?(outgoing?1:0):a;
           node.style.transform='none';
         });
         p.inks.forEach((ink,j)=>{

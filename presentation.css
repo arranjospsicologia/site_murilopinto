@@ -248,3 +248,9 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .method-cycle .golden-label,.method-cycle .ratio-length{display:none}
 
 @media(max-width:767px){.scene-planning .planning-board{width:min(260px,88%)}}
+
+/* Entrada simultânea, com revelações individuais longas e defasagens breves. */
+.overview-skill{opacity:0;will-change:transform,opacity}
+.skills-overview.is-entering .overview-skill{animation:skill-arrival 1450ms cubic-bezier(.18,.7,.25,1) var(--skill-delay) both}
+@keyframes skill-arrival{from{opacity:0;transform:translateX(var(--skill-drift))}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.overview-skill{animation:none!important;opacity:1;transform:none}}

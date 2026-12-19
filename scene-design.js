@@ -3,7 +3,7 @@ window.MuriloSceneDesign={
   clamp:(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
   skills(items){
     const box=document.createElement('ul');box.className='skills-overview';box.setAttribute('aria-label','Habilidades');
-    items.forEach(name=>{const item=document.createElement('li');item.className='overview-skill';item.textContent=name.trim();box.append(item);});return box;
+    items.forEach((name,i)=>{const item=document.createElement('li');item.className='overview-skill';item.style.setProperty('--skill-delay',(i*35)+'ms');item.style.setProperty('--skill-drift',(i%2?8:-8)+'px');item.textContent=name.trim();box.append(item);});return box;
   },
   australia(){
     const box=document.createElement('div');box.className='australia-map';
