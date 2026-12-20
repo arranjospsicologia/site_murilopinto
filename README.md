@@ -29,7 +29,7 @@ Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.
 - `index.html`: seis seções originais, rodapé de contato, navegação e SVG do surfista.
 - `styles.css`: fontes, layout responsivo, cores e efeitos CSS.
 - `script.js`: menu modal, navegação, foco, entradas, geometria e atualização por rolagem.
-- `touch-presentation.js` e `touch-presentation.css`: quadros sticky por seção, paginação local e geometria estável em dispositivos de toque.
+- `touch-presentation.js` e `touch-presentation.css`: palco sticky estável, transições em onda, entradas nativas e paginação em dispositivos de toque.
 - `surf-story.js`: poses e desenho da cena; toda a sequência depende apenas do progresso da página.
 - `assets/fotos/`: versões JPEG de 720 e 1400 px derivadas das fotos com grain do Drive.
 - `assets/fontes/`: Bebas Neue e Inter locais.
@@ -79,7 +79,7 @@ O desenho do método é um único SVG persistente: sai da posição de abertura,
 
 ## Rolagem em dispositivos de toque
 
-Telefones e tablets com ponteiro primário de toque usam rolagem nativa e quadros sticky locais. A primeira composição de cada seção já está disponível antes de ela entrar na tela. O conteúdo acompanha diretamente a posição da rolagem; não há fila de transições de desktop. Entradas discretas não escondem totalmente o texto e não reiniciam ao retornar. As fotos conservam a apresentação editorial e o surfista continua vinculado à rolagem real.
+Telefones e tablets com ponteiro primário de toque usam rolagem nativa e um palco sticky de altura estável. A rolagem seleciona o quadro mais recente; a troca em onda se completa em 820 ms, inclusive quando a rolagem para. Entradas de texto e imagem são disparadas apenas ao chegar ao quadro e se repetem na volta. Não há fila de cenas intermediárias nas passadas rápidas. As fotos conservam a apresentação editorial e o surfista continua vinculado à rolagem real.
 
 A altura de composição usa 100svh, medida na inicialização e preservada quando a barra do navegador abre ou fecha. Largura e orientação recompõem a paginação, com restauração da seção em leitura. No Hero/Sobre, a fotografia de outra composição não fica por baixo da cena.
 
@@ -106,3 +106,13 @@ A fotografia volta ao primeiro plano, com opacidade integral, sem máscara de fu
 A referência enviada orienta a hierarquia no telefone em pé: rótulo SOBRE MURILO em Inter 14 px, pequeno traço, texto integral e fotografia abaixo, à esquerda. A foto ocupa até 75% da largura do conteúdo e preserva a proporção original. Em telas curtas, o corpo e a foto se ajustam juntos para evitar paginação do parágrafo e sobreposição; na horizontal, o campo mais largo permite texto e foto em colunas. O desktop conserva sua apresentação.
 
 Conferidos no Chromium: 390 × 844 com corpo de 18 px e foto 250,5 × 187,875 px; 390 × 667 com corpo de 15 px; 320 × 568 com corpo de 13 px e foto 174 × 130,5 px; orientação horizontal 844 × 390 com corpo de 14,75 px. Texto integral e foto inteira, sem erros de execução; Safari físico permanece pendente.
+
+### Transições no toque — versão 20
+
+A área animada permanece no campo de visão enquanto os quadros trocam por recortes complementares em onda. Entradas não começam mais uma tela antes de aparecer; cada retorno dispara a composição novamente. Títulos, parágrafos e habilidades usam variações horizontais e entradas graduais. As fotos da metodologia recebem gestos de foco, direção, convergência, construção e horizonte; a fotografia inteira de Sobre é preservada. O desenho do método é único e continua mudando de posição e tamanho.
+
+Movimentos de conteúdo usam a [Web Animations API documentada pelo WebKit](https://webkit.org/blog/10266/web-animations-in-safari-13-1/), sem depender de CSS scroll timelines. As máscaras de troca usam polígonos CSS com versão prefixada para WebKit. A altura continua estável ao abrir/fechar as barras do Safari, e Contato permanece acessível ao recolher as barras.
+
+A preferência do aparelho é o padrão. O botão Ativar animações permite uma escolha explícita somente neste site, persistida no navegador; Reduzir animações oferece a leitura convencional. O usuário não precisa mudar as configurações do iPhone.
+
+Verificação: 10.000 mudanças rápidas de cena, reversões durante a onda, cobertura complementar da tela, conclusão com scroll parado, âncoras fracionárias e cinco etapas do círculo. Chromium em 320 × 568, 390 × 844 e 844 × 390; altura 844 → 928 sem reconstrução e contato alcançado no fim real da página. Conteúdo integral, foto inteira, modo reduzido, atalhos e desktop conferidos. Safari em iPhone físico ainda precisa de validação.

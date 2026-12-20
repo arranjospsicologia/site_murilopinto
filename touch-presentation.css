@@ -1,30 +1,24 @@
-/* Quadros locais no fluxo nativo: a UI do navegador não reconstrói a leitura. */
+/* A rolagem permanece nativa; um palco sticky mantém as cenas na tela. */
 .native-stage{display:none}
+.native-sequence{display:contents}
 .native-scroll.cinematic body{overflow-x:clip}
-.native-scroll.cinematic main>section,.native-scroll.cinematic .contact-footer{position:relative;z-index:2;overflow:visible}
-.native-scroll.cinematic main>section>.native-stage,.native-scroll.cinematic .contact-footer>.native-stage{display:block!important}
-.native-scroll.cinematic .native-stage{position:sticky;top:var(--header-height);width:100%;height:var(--native-frame-height);overflow:hidden;isolation:isolate;contain:paint}
+.native-scroll.cinematic .native-sequence{display:block;position:relative;z-index:2;width:100%}
+.native-scroll.cinematic .native-sequence>main>.native-stage{display:block!important;position:sticky;top:var(--header-height);width:100%;height:var(--native-frame-height);overflow:hidden;isolation:isolate;contain:paint}
+.native-scroll.cinematic .native-sequence>main{position:relative;height:var(--native-main-height);pointer-events:auto}
+.native-scroll.cinematic .native-sequence main>section,.native-scroll.cinematic .native-sequence>.contact-footer{position:absolute;inset-inline:0;top:var(--native-start);height:var(--chapter-distance);min-height:0;margin:0;padding:0!important;background:transparent;border:0;pointer-events:none}
 .native-scroll.cinematic .presentation-stage{top:var(--header-height);bottom:auto;height:var(--native-frame-height);visibility:hidden;pointer-events:none;z-index:-1}
-.native-scroll.cinematic .native-stage .scroll-panel{position:absolute;inset:0;visibility:hidden;opacity:1;pointer-events:none;clip-path:none}
+.native-scroll.cinematic .native-stage .scroll-panel{position:absolute;inset:0;visibility:hidden;opacity:1;pointer-events:none;clip-path:none;-webkit-clip-path:none}
 .native-scroll.cinematic .native-stage .is-native-active{visibility:visible;pointer-events:auto}
 .native-scroll .native-stage .scene-inner{transform:none}
 .native-scroll .native-stage .water-frame{clip-path:none;will-change:auto}
+.native-scroll .native-stage .water-frame::after{display:none}
 .native-scroll .native-stage .water-frame img{transform:none;will-change:auto}
 .native-scroll .native-stage .line-ink{opacity:1;transform:none;clip-path:none;will-change:auto}
 .native-scroll .native-stage .tide-rule{--draw:1}
-.native-scroll .native-stage .overview-skill{opacity:1}
-.native-scroll .native-stage .native-copy-arrival .scene-title,.native-scroll .native-stage .native-copy-arrival .scene-paragraph,.native-scroll .native-stage .native-copy-arrival .hero-title{animation:native-copy-arrival 400ms cubic-bezier(.2,.7,.3,1) both}
-@keyframes native-copy-arrival{from{opacity:.86;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
-.native-scroll .skills-overview.is-entering .overview-skill{animation:native-skill-arrival 1100ms cubic-bezier(.18,.7,.25,1) var(--skill-delay) both}
-@keyframes native-skill-arrival{from{opacity:.65;transform:translateX(var(--skill-drift))}to{opacity:1;transform:none}}
-.native-scroll .native-photo-arrival .water-frame::after{content:'';position:absolute;inset:-12% -10% -10%;background:#0a0a0a;border-radius:0 0 50% 45% / 0 0 14% 12%;pointer-events:none;animation:native-water-arrival 700ms cubic-bezier(.2,.7,.3,1) both}
-@keyframes native-water-arrival{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-115%,0)}}
-.native-scroll [data-method="1"].native-photo-arrival .water-frame::after{animation-name:native-direction-arrival}
-@keyframes native-direction-arrival{from{transform:translateX(0) rotate(-8deg) scale(1.2)}to{transform:translateX(-130%) rotate(-8deg) scale(1.2)}}
-.native-scroll [data-method="4"].native-photo-arrival .water-frame::after{animation-name:native-horizon-arrival}
-@keyframes native-horizon-arrival{from{transform:translateY(0)}to{transform:translateY(115%)}}
+.native-scroll .native-stage .overview-skill{opacity:1;will-change:auto}
 .native-scroll .process-guides path{stroke-dashoffset:0}
-.native-scroll .method-cycle{visibility:visible;opacity:1;z-index:3;pointer-events:none}
+.native-scroll .method-cycle{visibility:visible;z-index:3;pointer-events:none;will-change:auto}
+.native-scroll .method-cycle.planning-board .cycle-progress{stroke-dasharray:none;stroke-dashoffset:0;stroke:#c3deeb;fill:none}
 .native-scroll .scene-hero .hero-title{font-size:min(15vw,192px,calc((var(--native-view-height) - var(--header-height) - var(--bottom-reserve) - 180px)/2.55))}
 .native-scroll .scene-contact .scene-inner{display:flex;flex-direction:column;gap:16px}
 @media(max-width:767px){
@@ -127,15 +121,6 @@
 .native-scroll .native-stage .overview-skill{will-change:auto}
 .native-scroll .method-cycle.planning-board path,.native-scroll .method-cycle.planning-board circle{vector-effect:non-scaling-stroke;stroke-width:.8px}
 
-/* Formação e carreira dividem o mesmo palco ancorado, inclusive na troca de seção. */
-.native-career{display:contents}
-.native-scroll.cinematic .native-career{display:block;position:relative;z-index:2}
-.native-scroll.cinematic .native-career>.native-stage{display:block!important}
-.native-scroll.cinematic .native-career>section{position:absolute;inset-inline:0;top:0;height:var(--chapter-distance);min-height:0;margin:0;padding:0!important;background:transparent;border:0}
-.native-scroll.cinematic .native-career>#work{top:var(--career-work-offset)}
-.native-scroll.cinematic .native-career>section>*{display:none!important}
-.native-scroll .method-cycle.planning-board .cycle-progress{stroke-dasharray:none;stroke-dashoffset:0;stroke:#c3deeb;fill:none}
-
 /* Referência móvel: rótulo discreto, texto integral e fotografia abaixo. */
 .native-scroll.cinematic .scroll-panel.scene-about .scene-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:34px minmax(0,1fr) var(--about-photo-height,188px);gap:16px;height:100%}
 .native-scroll.cinematic .scroll-panel.scene-about .scene-kicker{display:none}
@@ -165,3 +150,7 @@
 .native-scroll.native-landscape.cinematic .scroll-panel.scene-about .scene-title{grid-area:1/1/2/3}
 .native-scroll.native-landscape.cinematic .scroll-panel.scene-about .scene-paragraph{grid-area:2/1}
 .native-scroll.native-landscape.cinematic .scroll-panel.scene-about .scene-visual{grid-area:2/2;width:100%;align-self:end}
+/* Preferência explícita do visitante, mantendo a configuração do aparelho como padrão. */
+.motion-full:not(.story-compact) .scroll-story{height:var(--bottom-reserve)}
+.motion-full:not(.story-compact) .story-stage{display:block}
+.motion-full:not(.story-compact) .story-track{height:2px}

@@ -26,8 +26,8 @@
     const enclosing=target.closest('[data-unit],[data-water]');if(enclosing)reveal(enclosing,true);
   }
   function setMotion(){
-    reduced=systemMotion.matches||preference==='reduce';root.classList.toggle('motion-reduced',reduced);presentation?.setReduced(reduced);
-    document.querySelectorAll('.motion-toggle').forEach(button=>{button.setAttribute('aria-pressed',String(reduced));button.textContent=reduced?'Animações reduzidas':'Reduzir animações';button.disabled=systemMotion.matches;button.title=systemMotion.matches?'Preferência de movimento do seu dispositivo':'';});
+    reduced=window.MuriloTouch?.motionReduced?.(preference,systemMotion.matches)??(preference==='reduce'||systemMotion.matches);root.classList.toggle('motion-reduced',reduced);root.classList.toggle('motion-full',preference==='full'&&!reduced);presentation?.setReduced(reduced);
+    document.querySelectorAll('.motion-toggle').forEach(button=>{button.removeAttribute('aria-pressed');button.textContent=reduced?'Ativar animações':'Reduzir animações';button.disabled=false;button.title=reduced?'Ativar os movimentos neste site':'Reduzir os movimentos neste site';});
     if(reduced)units.forEach(unit=>reveal(unit,true));schedule(true);
   }
   function rebuildObserver(){
@@ -51,7 +51,7 @@
     rebuildObserver();geometryDirty=false;
   }
   function update(){
-    frame=0;if(menuLock)return;if(geometryDirty)measure();
+    frame=0;if(menuLock)return;if(geometryDirty)measure();if(presentation?.isNative)maxScroll=Math.max(1,document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight);
     const y=scrollY(),p=Math.max(0,Math.min(1,y/maxScroll)),jumped=Math.abs(y-previousY)>innerHeight*.65;
     positions.forEach(({unit,top,bottom})=>{if(!shown.has(unit)&&top<=y+trigger)reveal(unit,jumped||bottom<y+headerHeight||reduced);});
     let active='inicio';for(const s of sectionPositions){if(s.top<=y+headerHeight+100)active=s.id;}
@@ -91,7 +91,7 @@
     dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right)closeMenu();}});
     document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;const target=document.getElementById(link.hash.slice(1));if(!target)return;event.preventDefault();navigate(target,link.hash);});
     dialog.querySelectorAll('a:not([href^="#"])').forEach(link=>link.addEventListener('click',()=>closeMenu(false)));
-    document.querySelectorAll('.motion-toggle').forEach(button=>button.addEventListener('click',()=>{preference=reduced?'system':'reduce';try{localStorage.setItem('murilo-motion',preference);}catch{}setMotion();}));
+    document.querySelectorAll('.motion-toggle').forEach(button=>button.addEventListener('click',()=>{preference=reduced?'full':'reduce';try{localStorage.setItem('murilo-motion',preference);}catch{}setMotion();}));
     systemMotion.addEventListener('change',setMotion);window.addEventListener('scroll',()=>schedule(),{passive:true});
     window.addEventListener('resize',()=>{if(presentation?.isNative&&!presentation.shouldMeasure()){schedule();return;}if(matchMedia('(min-width:1200px) and (min-height:650px)').matches&&dialog.open)closeMenu();schedule(true);});
     window.addEventListener('pageshow',()=>schedule(true));
