@@ -94,7 +94,7 @@
         p.panel.classList.remove('is-native-active');p.panel.setAttribute('role','group');p.panel.setAttribute('aria-roledescription','slide');p.panel.setAttribute('aria-label',(i+1)+' de '+panels.length+' — '+labelFor(p));
         p.visual?.querySelector('.water-defs')?.remove();p.visual?.querySelector('.water-frame')?.style.removeProperty('clip-path');
         if(p.visual)p.visual.style.setProperty('--visual-progress','1');
-        if(p.kind==='hero'){const hint=p.inner.querySelector('.scene-hint');if(hint)hint.textContent='Deslize para o lado →';}
+        if(p.kind==='hero'){const hint=p.inner.querySelector('.scene-hint');if(hint)hint.innerHTML='<span>Deslize para o lado</span><svg class="hero-carousel-arrow" viewBox="0 0 72 24" aria-hidden="true" focusable="false"><path d="M2 12H68M59 3L68 12L59 21"/></svg>';}
         host.append(p.panel);
         const layers=[];
         const addLayers=(selector,role)=>p.inner.querySelectorAll(selector).forEach((node,rank)=>layers.push({node,role,rank}));

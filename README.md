@@ -97,6 +97,8 @@ Os efeitos são funções da posição fracionária do carrossel, sem fila ou es
 
 Conferidos o meio exato da passagem Hero/Sobre e título/etapas da metodologia numa ferramenta local de inspeção, retorno ao repouso, foto inteira, gesto curto, avanço, navegação com efeitos reduzidos e composição em tela curta no Chromium. Testes numéricos cobrem continuidade, simetria, limites e ausência de apagamento de conteúdo. Safari em aparelho físico continua pendente.
 
+Na versão 23, o Hero do carrossel ganhou uma seta linear de 72 × 24 px em cinza escuro (#53585d), alinhada à direita da indicação “Deslize para o lado”. O SVG é decorativo, sem novo botão ou animação contínua. Encaixe conferido em 320 e 390 px; a apresentação desktop permanece igual.
+
 ## Histórico dos ajustes de toque
 
 Os registros abaixo descrevem versões anteriores, substituídas pelo carrossel da versão 21.

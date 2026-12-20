@@ -29,6 +29,8 @@
 .native-scroll .method-cycle{visibility:visible;z-index:3;pointer-events:none;will-change:auto}
 .native-scroll .method-cycle.planning-board .cycle-progress{stroke-dasharray:none;stroke-dashoffset:0;stroke:#c3deeb;fill:none}
 .native-scroll .scene-hero .hero-title{font-size:min(15vw,192px,calc((var(--native-view-height) - var(--header-height) - var(--bottom-reserve) - 180px)/2.55))}
+.native-carousel .scene-hero .scene-hint{display:flex;align-items:center;gap:16px;width:100%;min-height:24px}
+.native-carousel .hero-carousel-arrow{display:block;flex:0 0 72px;width:72px;height:24px;margin-left:auto;fill:none;stroke:#53585d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .native-scroll .scene-contact .scene-inner{display:flex;flex-direction:column;gap:16px}
 .native-carousel.cinematic .header-start{gap:8px}
 .native-carousel.cinematic .carousel-count{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 7px;border:1px solid #293840;border-radius:999px;color:#a3bdca;font:400 10px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:none}
