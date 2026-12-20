@@ -26,30 +26,32 @@ assert.equal(touch.releaseIndex(5,5.03,1.5,17),6,'Impulso curto e rápido també
 assert.equal(touch.releaseIndex(0,0,-2,17),0);assert.equal(touch.releaseIndex(16,16,2,17),16);
 console.log('Carrossel: posição contínua, 10.000 solturas, limites, retorno, cancelamento e impulso conferidos.');
 
-// Um gesto interrompido e retomado não pode apagar conteúdo, acumular estado ou saltar.
-for(const role of ['title','body','skill','photo','context','detail'])for(const rank of [0,5,11]){
- const rest=touch.dragMotion(0,role,rank);assert(rest.x===0&&rest.y===0);assert.equal(rest.opacity,1);assert.equal(rest.scale,1);assert.equal(rest.light,0);
- let prior=null;
- for(let i=0;i<=10000;i++){
-  const d=i/5000-1,m=touch.dragMotion(d,role,rank),reverse=touch.dragMotion(-d,role,rank);
-  Object.values(m).forEach(n=>assert(Number.isFinite(n)));assert(m.opacity>=.45&&m.opacity<=1);assert(m.scale>=.965&&m.scale<=1);
-  assert(Math.abs(m.x+reverse.x)<1e-10);assert.equal(m.opacity,reverse.opacity);assert.equal(m.scale,reverse.scale);
-  if(prior){assert(Math.abs(m.x-prior.x)<.025);assert(Math.abs(m.opacity-prior.opacity)<.001);}prior=m;
+// Entradas são disparadas pela chegada, independentes de novos eventos de rolagem.
+for(const kind of ['hero','about','quote','skills','course','career','planning','method','contact'])for(const role of ['title','body','skill','photo','context','detail'])for(const direction of [-1,1]){
+ for(let rank=0;rank<30;rank++){
+  const plan=touch.entryPlan(kind,role,rank,direction);assert(plan.duration>=900&&plan.duration<=1450);assert(plan.delay>=0);
+  assert(plan.frames[0].opacity>0&&plan.frames[0].opacity<.5,'O quadro pendente deve mostrar a composição sem aparecer pronto nem ficar preto.');
+  assert.deepEqual(plan.frames.at(-1),{opacity:1,transform:'none'});assert(!/NaN|Infinity/.test(JSON.stringify(plan)));
  }
 }
-for(const width of [320,390,844]){
- let previous=null;
- for(let i=0;i<=10000;i++){
-  const t=i/10000,wash=touch.dragWater(t,width,727);
-  for(const key of ['edge','echo','band'])assert(!/NaN|Infinity|undefined/.test(wash[key]));
-  assert(wash.opacity>=0&&wash.opacity<=1);assert(wash.spread>=0&&wash.spread<=18+width*.055);
-  assert.equal(wash.x,(1-t)*width);if(previous)assert(Math.abs(wash.x-previous.x)<.1);previous=wash;
- }
- assert.equal(touch.dragWater(0,width,727).opacity,0);assert(touch.dragWater(1,width,727).opacity<1e-10);
+const skills=Array.from({length:10},(_,rank)=>touch.entryPlan('skills','skill',rank));
+skills.forEach((p,i)=>{if(i)assert(p.delay>skills[i-1].delay);});assert(skills[9].delay+skills[9].duration>2000);
+let reduce=false,created=[];
+const makeNode=()=>({style:{},animate(frames,options){const effect={frames,options,cancel(){this.oncancel?.();},finish(){this.onfinish?.();}};created.push(effect);return effect;}});
+const layers=[{node:makeNode(),role:'title',rank:0},{node:makeNode(),role:'body',rank:1},{node:makeNode(),role:'photo',rank:0}];
+const entry=touch.createEntrance('about',layers,()=>reduce);
+entry.prepare();assert.equal(entry.state,'pending');assert.equal(created.length,0);assert(layers.every(l=>Number(l.node.style.opacity)<1));
+entry.play();assert.equal(entry.state,'arriving');assert.equal(created.length,3);assert(created.every(a=>a.options.fill==='both'));
+created[0].finish();assert.equal(entry.state,'arriving');created[1].finish();created[2].finish();assert.equal(entry.state,'ready');
+assert(layers.every(l=>l.node.style.opacity==='1'&&l.node.style.transform==='none'));
+entry.prepare(-1);created=[];entry.play(-1);assert.equal(entry.direction,-1);assert.equal(entry.state,'arriving');
+const interrupted=[...created];entry.prepare(1);interrupted.forEach(a=>a.finish());assert.equal(entry.state,'pending','Uma conclusão antiga não pode alterar o quadro preparado para a volta.');
+created=[];entry.play();assert.equal(created.length,3);reduce=true;entry.finish();assert.equal(entry.state,'ready');assert(layers.every(l=>l.node.style.opacity==='1'));
+entry.prepare();entry.play();assert.equal(entry.state,'ready');assert.equal(created.length,3,'Movimento reduzido não cria novas animações.');
+for(const node of [{style:{}},{style:{},animate(){throw Error('unsupported');}}]){
+ const fallback=touch.createEntrance('hero',[{node,role:'title',rank:0}]);fallback.prepare();fallback.play();assert.equal(fallback.state,'ready');assert.equal(node.style.opacity,'1');
 }
-assert.notEqual(touch.dragMotion(.5,'title').x,touch.dragMotion(.5,'photo').x);
-assert.notEqual(touch.dragMotion(.5,'skill',1).x,touch.dragMotion(.5,'skill',8).x);
-console.log('Transições: camadas e contorno de água contínuos e reversíveis; conteúdo integral ao pousar, sem apagamento durante o gesto.');
+console.log('Conteúdo: entrada completa ao chegar, habilidades graduais, retorno, interrupção, movimento reduzido e fallback legível conferidos.');
 
 // A barra móvel do Safari não pode repaginar nem reconstruir o percurso.
 let width=390,height=844,angle=0,header=61,probes=0;

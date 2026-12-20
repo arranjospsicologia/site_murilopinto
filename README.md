@@ -89,7 +89,17 @@ Execute `node scripts/verificar-toque.cjs` para conferir posições contínuas, 
 
 Conferência visual no Chromium: 320 × 568, 390 × 667, 390 × 844 e 844 × 390; avanço e retorno por arraste; arraste curto; rolagem horizontal nativa; menu; modo reduzido; contato; rotação mantendo o contexto; mudança somente de altura sem reconstrução; desktop preservado. Sem erros de execução observados. Safari em iPhone físico permanece pendente de validação.
 
-### Efeitos durante o arraste — versão 22
+### Entradas do conteúdo — versão 24
+
+O arraste mantém a passagem simples do carrossel. Ao encaixar um quadro, seu conteúdo faz uma entrada própria que se completa mesmo sem novos gestos: títulos se compõem por linhas, parágrafos têm revelação gradual, habilidades entram individualmente com 65 ms de intervalo e fotos ganham opacidade e um pequeno movimento de aproximação. Empresa, cargo, período e tags entram juntos. A entrada se repete na volta; um gesto curto na mesma tela não reinicia a apresentação.
+
+Quadros ainda não visitados mantêm uma prévia discreta da composição, preparada antes de entrar no campo de visão. Não há faixa de água, reflexo sobreposto, inclinação ou movimento de camadas vinculado ao dedo. Surfista, linha do tempo e o único diagrama do método continuam acompanhando a posição do carrossel. A seta cinza do Hero foi preservada.
+
+Entradas usam Web Animations API com duração de 900–1450 ms e retornam à opacidade integral e posição original. Interrupção, retorno rápido, mudança de orientação, preferência de movimento reduzido e ausência da API preservam a leitura. No modo reduzido todo o conteúdo fica integralmente visível. Os testes verificam o ciclo de preparação, chegada, conclusão, retorno e cancelamento; uma inspeção local em 450 ms confirmou a gradação real entre linhas e habilidades no Chromium. Conferidos também repouso integral, foto inteira, revisita, menu e composição de 320 × 568 e 390 × 844. Safari físico ainda precisa de validação.
+
+### Histórico: efeitos durante o arraste — versões 22–23
+
+Os efeitos entre telas descritos abaixo foram removidos na versão 24. A seta do Hero foi mantida.
 
 A passagem horizontal agora recebe um contorno duplo de água com uma faixa azul translúcida, desenhado por um único SVG. Títulos, linhas de texto e habilidades percorrem distâncias diferentes; cada linha recebe uma pequena defasagem espacial. Empresa, função e tags se movem como um conjunto. Fotografias têm deslocamento próprio, leve recuo e reflexo que percorre a superfície. A imagem inteira de Sobre retorna ao enquadramento original em cada chegada.
 
