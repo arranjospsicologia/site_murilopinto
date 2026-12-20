@@ -30,7 +30,8 @@ console.log('Carrossel: posição contínua, 10.000 solturas, limites, retorno, 
 for(const kind of ['hero','about','quote','skills','course','career','planning','method','contact'])for(const role of ['title','body','skill','photo','context','detail'])for(const direction of [-1,1]){
  for(let rank=0;rank<30;rank++){
   const plan=touch.entryPlan(kind,role,rank,direction);assert(plan.duration>=900&&plan.duration<=1450);assert(plan.delay>=0&&plan.duration+plan.delay<=2035);
-  assert(plan.frames[0].opacity>=.4&&plan.frames[0].opacity<=.55,'A prévia mantém leitura sem um apagamento profundo.');
+  assert(plan.frames[0].opacity>=.08&&plan.frames[0].opacity<=.22,'A entrada precisa ter contraste perceptível em vez de começar quase pronta.');
+  assert.equal(plan.easing,'cubic-bezier(.25,.1,.25,1)');
   assert(plan.frames.every(frame=>frame.transform==='none'),'A entrada não deve deslocar nem ampliar texto ou foto.');
   assert.deepEqual(plan.frames.at(-1),{opacity:1,transform:'none'});assert(!/NaN|Infinity/.test(JSON.stringify(plan)));
  }
@@ -55,20 +56,20 @@ for(const node of [{style:{}},{style:{},animate(){throw Error('unsupported');}}]
 }
 console.log('Conteúdo: entrada completa ao chegar, habilidades graduais, retorno, interrupção, movimento reduzido e fallback legível conferidos.');
 
-// O primeiro trecho do arraste deve iniciar a entrada, mesmo antes de soltar ou encaixar.
+// A entrada deve começar com conteúdo suficiente visível, ainda antes de soltar ou encaixar.
 reduce=false;created=[];
 const cards=Array.from({length:4},()=>({entrance:touch.createEntrance('about',[{node:makeNode(),role:'body',rank:0}]),starts:0}));
 cards.forEach(p=>p.entrance.prepare());
 const enter=(p,d)=>{p.starts++;p.entrance.play(d);};
 touch.updateEntrances(cards,0,1,enter);assert.equal(cards[0].starts,1);
-touch.updateEntrances(cards,.07,1,enter);assert.equal(cards[1].starts,0);
-touch.updateEntrances(cards,.08,1,enter);assert.equal(cards[1].starts,1);assert.equal(cards[1].entrance.state,'arriving');
-touch.updateEntrances(cards,.08,0,enter);touch.updateEntrances(cards,.7,1,enter);touch.updateEntrances(cards,1,1,enter);
+touch.updateEntrances(cards,.08,1,enter);touch.updateEntrances(cards,.29,1,enter);assert.equal(cards[1].starts,0,'A entrada não deve acabar enquanto o quadro está quase inteiro fora de vista.');
+touch.updateEntrances(cards,.3,1,enter);assert.equal(cards[1].starts,1);assert.equal(cards[1].entrance.state,'arriving');
+touch.updateEntrances(cards,.3,0,enter);touch.updateEntrances(cards,.7,1,enter);touch.updateEntrances(cards,1,1,enter);
 assert.equal(cards[1].starts,1,'Encaixar a tela não pode reiniciar a entrada já disparada.');
 assert.equal(cards[0].entrance.state,'pending');
-touch.updateEntrances(cards,.92,-1,enter);assert.equal(cards[0].starts,2);assert.equal(cards[0].entrance.direction,-1);
+touch.updateEntrances(cards,.7,-1,enter);assert.equal(cards[0].starts,2);assert.equal(cards[0].entrance.direction,-1);
 touch.updateEntrances(cards,3,1,enter);assert.equal(cards[2].starts,0,'Atalhos não devem enfileirar telas intermediárias.');assert.equal(cards[3].starts,1);
-console.log('Disparo: entrada nos primeiros 8% visíveis, com dedo ainda em movimento; encaixe sem reinício e retorno sem fila.');
+console.log('Disparo: entrada a 30% visível, com dedo ainda em movimento; contraste perceptível, encaixe sem reinício e retorno sem fila.');
 
 // A barra móvel do Safari não pode repaginar nem reconstruir o percurso.
 let width=390,height=844,angle=0,header=61,probes=0;

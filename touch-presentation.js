@@ -5,15 +5,15 @@
   const motionReduced=(preference,system)=>preference==='reduce'||preference!=='full'&&system;
   function metrics(width,height,header,bottom){return{width,height,header,bottom,frame:Math.max(180,height-header-bottom),short:height<=620,landscape:width>height};}
   const positionAt=(left,width,count)=>clamp(left/Math.max(1,width),0,Math.max(0,count-1));
-  // O gesto move somente o carrossel; o conteúdo começa a entrar nos primeiros 8% visíveis.
+  // O gesto move somente o carrossel; a revelação começa com 30% do novo quadro visível.
   function entryPlan(kind,role,rank=0,direction=1){
-    let opacity=.4,duration=1150,delay=0;
+    let opacity=.08,duration=1150,delay=0;
     if(role==='title')duration=1100;
     if(role==='skill'){duration=1450;delay=Math.min(Math.max(0,rank),9)*65;}
-    if(role==='photo'){opacity=.5;duration=1350;}
-    if(role==='context'){opacity=.5;duration=1050;}
-    if(role==='detail'){opacity=.55;duration=900;delay=60;}
-    return{duration,delay,frames:[{opacity,transform:'none'},{opacity:1,transform:'none'}]};
+    if(role==='photo'){opacity=.12;duration=1350;}
+    if(role==='context'){opacity=.15;duration=1050;}
+    if(role==='detail'){opacity=.22;duration=900;delay=60;}
+    return{duration,delay,easing:'cubic-bezier(.25,.1,.25,1)',frames:[{opacity,transform:'none'},{opacity:1,transform:'none'}]};
   }
   function updateEntrances(panels,position,direction,onEnter){
     panels.forEach((p,i)=>{
@@ -21,7 +21,7 @@
       if(visible<=1e-6&&p.entrance.state!=='pending')p.entrance.prepare(direction||1);
       else if(p.entrance.state==='pending'){
         if(visible>0&&direction&&p.entrance.direction!==direction)p.entrance.prepare(direction);
-        if(visible>=.08-1e-6)onEnter(p,direction||1);
+        if(visible>=.3-1e-6)onEnter(p,direction||1);
       }
     });
   }
@@ -42,7 +42,7 @@
       setState('arriving');rest();const token=epoch;
       for(const {node,role,rank}of layers){
         const plan=entryPlan(kind,role,rank,direction);let effect;
-        try{effect=node.animate(plan.frames,{duration:plan.duration,delay:plan.delay,easing:'cubic-bezier(.2,.7,.25,1)',fill:'both'});}catch{continue;}
+        try{effect=node.animate(plan.frames,{duration:plan.duration,delay:plan.delay,easing:plan.easing,fill:'both'});}catch{continue;}
         effects.add(effect);
         const done=()=>{effects.delete(effect);if(token===epoch&&!effects.size)setState('ready');};
         effect.onfinish=()=>{done();effect.cancel();};effect.oncancel=done;

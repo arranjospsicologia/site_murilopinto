@@ -89,7 +89,13 @@ Execute `node scripts/verificar-toque.cjs` para conferir posições contínuas, 
 
 Conferência visual no Chromium: 320 × 568, 390 × 667, 390 × 844 e 844 × 390; avanço e retorno por arraste; arraste curto; rolagem horizontal nativa; menu; modo reduzido; contato; rotação mantendo o contexto; mudança somente de altura sem reconstrução; desktop preservado. Sem erros de execução observados. Safari em iPhone físico permanece pendente de validação.
 
-### Início das entradas durante o gesto — versão 25
+### Revelação perceptível durante a entrada — versão 26
+
+A revelação começa quando 30% da próxima tela já está visível, ainda durante o arraste e antes do encaixe. O disparo com apenas 8% podia consumir a animação enquanto o conteúdo estava quase todo fora de vista. O contraste inicial passou de 40–55% para 8–22%, e a curva de opacidade distribui melhor a mudança ao longo do tempo. Durações, composição do carrossel e textos em blocos sem deslocamento foram preservados.
+
+Inspeção no Chromium, em composição de 390 × 844: o quadro continuou preparado em 20% do gesto e já estava animando em 35%, antes de soltar. Aos 200 ms, parágrafo em 29,8% de opacidade; aos 600 ms, 83,7%; no fim, 100%. Nenhuma translação nas linhas, e o encaixe manteve o mesmo contador de entrada. O modo de movimento reduzido continua sendo respeitado; o botão “Ativar animações” indica quando os efeitos estão desativados. Safari em iPhone físico não foi testado.
+
+### Histórico: início das entradas durante o gesto — versão 25
 
 O conteúdo começa a aparecer assim que os primeiros 8% do novo quadro ficam visíveis, ainda durante o arraste, sem aguardar soltar o dedo ou encaixar a tela. O encaixe não reinicia a animação. Um gesto mantido parado permite que a entrada termine; ao sair completamente do campo de visão, o quadro é preparado para uma nova visita. Atalhos não enfileiram entradas de quadros intermediários.
 
