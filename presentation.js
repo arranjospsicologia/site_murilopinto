@@ -49,11 +49,20 @@ window.MuriloPresentation={
       while(words.length){
         const p=document.createElement('p');p.className='scene-paragraph';const entry=add(chapter,[title(heading),p],kind,image,caption);
         if(kind==='method'){const space=document.createElement('div');space.className='method-diagram-space';entry.inner.insertBefore(space,entry.mark);}
+        if(native&&kind==='about'){
+          const ratio=Number(image.getAttribute('height'))/Number(image.getAttribute('width'))||.75;
+          entry.inner.style.setProperty('--about-photo-height',entry.visual.getBoundingClientRect().width*ratio+'px');
+        }
         lines(entry.inner.querySelector('.scene-title'));
         const style=getComputedStyle(entry.panel),limit=Math.min(entry.inner.clientHeight,stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
         if(native&&kind==='about'){
           let size=parseFloat(getComputedStyle(p).fontSize);
-          do{p.style.fontSize=size+'px';p.textContent=words.join(' ');lines(p);if(entry.inner.scrollHeight<=limit+1)break;size-=.25;}while(size>=13);
+          const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;
+          const fits=()=>{
+            const body=p.getBoundingClientRect(),photo=entry.visual.getBoundingClientRect(),heading=entry.inner.querySelector('.scene-title').getBoundingClientRect(),rule=entry.mark.getBoundingClientRect();
+            return entry.inner.scrollHeight<=limit+1&&body.top>=Math.max(photo.bottom,heading.bottom)+gap-1&&body.bottom<=rule.top-gap+1;
+          };
+          do{p.style.fontSize=size+'px';p.textContent=words.join(' ');lines(p);if(fits())break;size-=.25;}while(size>=13);
           return;
         }
         const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;

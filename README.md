@@ -91,8 +91,12 @@ Validação desta alteração: Chromium em 320 × 568, 390 × 844 e 844 × 390; 
 
 Formação e Experiência compartilham um único quadro sticky. A transição em onda termina em 720 ms mesmo sem novos eventos de rolagem e pode voltar a partir do ponto atual. Os atalhos do menu mantêm destinos separados para as duas seções. Ao reduzir os movimentos, a estrutura volta ao fluxo convencional.
 
-Sobre Murilo preserva o texto integral em um único quadro, com corpo ajustado à área disponível e fotografia discreta ao fundo. A citação seguinte ocupa mais espaço com a fonte de destaque original.
+Sobre Murilo preserva o texto integral em um único quadro, com corpo ajustado à área disponível e fotografia inteira em espaço próprio, ao lado do título. A citação seguinte ocupa mais espaço com a fonte de destaque original.
 
 No toque, o progresso do método é desenhado como arco geométrico, sem tracejado dependente da escala. Cada etapa corresponde a um quinto do círculo; a divisão de um parágrafo em várias telas não adianta as próximas etapas. O círculo fecha somente no fim da quinta etapa.
 
 Conferidos Chromium 320 × 568, 390 × 667, 390 × 844 e 844 × 390, conteúdo integral, transição e reversão com quadro imóvel, menu, movimento reduzido e altura estável. Safari físico permanece pendente de validação.
+
+### Foto de Sobre Murilo — versão 18
+
+A fotografia volta ao primeiro plano, com opacidade integral, sem máscara de fundo ou zoom. O enquadramento preserva toda a imagem em 4:3. No toque, a altura da foto fica reservada antes de ajustar o corpo do texto; o cálculo também impede que o parágrafo invada a imagem ou o divisor inferior. O texto integral permanece em um quadro. Conferidos 320 × 568, 390 × 667, 390 × 844, orientação horizontal e desktop; Safari físico continua pendente.
