@@ -162,8 +162,8 @@ window.MuriloPresentation={
       cycle=cycle||design.cycle();stage.append(cycle);Object.assign(cycle.style,{left:'0px',top:'0px',width:'280px',height:'280px',transformOrigin:'0 0'});active=-1;
     }
     function measure(){
-      if(reduced)return;
       if(native){const next=native.prepare();if(next!==key){key=next;build();native.mount(panels,cycle);}return;}
+      if(reduced)return;
       const next=[innerWidth,innerHeight,getComputedStyle(root).getPropertyValue('--header-height'),document.fonts?.status].join(':');
       if(next!==key){key=next;build();}
       stride=Math.max(650,innerHeight*1.05);starts=[];let count=0;
@@ -269,11 +269,15 @@ window.MuriloPresentation={
     return {
       measure,
       isNative:Boolean(native),
+      isHorizontal:Boolean(native),
+      position:()=>native?.position()||0,
+      progress:()=>native?.progress()||0,
+      navigate(target){native?.navigate(target);},
       viewportHeight:()=>native?native.viewportHeight():innerHeight,
       shouldMeasure:()=>native?native.shouldMeasure():true,
       render(y){if(native){native.render(y);return;}if(reduced)return;target=y;if(Math.abs(position-y)>stride*1.25){position=y;paint(y);}if(!raf)raf=requestAnimationFrame(tick);},
       pause(value){if(native){native.pause(value);return;}paused=value;if(!value&&!raf)raf=requestAnimationFrame(tick);},
-      setReduced(value){native?.setReduced(value);reduced=value;root.classList.toggle('cinematic',!value);if(value){cancelAnimationFrame(raf);raf=0;chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));}else key='';},
+      setReduced(value){reduced=value;if(native){native.setReduced(value);root.classList.add('cinematic');return;}root.classList.toggle('cinematic',!value);if(value){cancelAnimationFrame(raf);raf=0;chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));}else key='';},
       anchorY(target){if(native)return native.anchorY(target);const c=target.closest('main>section,footer')||chapters[0];return starts.find(s=>s.chapter===c)?.y||0;},
       surfProgress(y){
         if(native)return native.surfProgress(y);

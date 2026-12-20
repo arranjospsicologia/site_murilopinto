@@ -2,7 +2,7 @@
 
 Recriação estática do portfólio, com HTML, CSS, JavaScript puro e imagens locais. Não requer instalação de dependências, framework, build ou conexão com o Lovable. Fontes e imagens são servidas a partir desta pasta.
 
-Implementa entradas discretas de conteúdo, cortinas de água nas fotografias, surfista ligado à rolagem, menus responsivos e acesso imediato a portfólio, e-mail e WhatsApp.
+Implementa cenas editoriais no desktop, carrossel horizontal por arraste nos dispositivos de toque, surfista ligado ao percurso, menus responsivos e acesso imediato a portfólio, e-mail e WhatsApp.
 
 ## GitHub Pages
 
@@ -18,7 +18,7 @@ No desktop, o conteúdo usa cenas fixas com composição editorial: texto e foto
 
 A altura disponível determina a divisão dos parágrafos em cenas. Voltar a rolagem reverte a sequência. As formas da água dependem da posição, sem partículas, vídeo ou textura animada adicional.
 
-A tipografia foi restaurada conforme a referência: Bebas Neue 400 no Hero, nos títulos principais e na citação; Inter 300/400 nos demais textos. A opção “Reduzir animações” oferece a leitura convencional e é persistida no navegador; a preferência do dispositivo também é respeitada.
+A tipografia foi restaurada conforme a referência: Bebas Neue 400 no Hero, nos títulos principais e na citação; Inter 300/400 nos demais textos. A opção “Reduzir animações” oferece leitura convencional no desktop e desativa os efeitos decorativos no carrossel, mantendo a navegação lateral. A escolha é persistida no navegador; a preferência do dispositivo também é respeitada.
 
 ## Abrir
 
@@ -29,7 +29,7 @@ Abra `index.html` diretamente no navegador. Para uma prévia por HTTP, com Node.
 - `index.html`: seis seções originais, rodapé de contato, navegação e SVG do surfista.
 - `styles.css`: fontes, layout responsivo, cores e efeitos CSS.
 - `script.js`: menu modal, navegação, foco, entradas, geometria e atualização por rolagem.
-- `touch-presentation.js` e `touch-presentation.css`: palco sticky estável, transições em onda, entradas nativas e paginação em dispositivos de toque.
+- `touch-presentation.js` e `touch-presentation.css`: carrossel horizontal nativo, encaixe dos quadros, indicadores contínuos e paginação em dispositivos de toque.
 - `surf-story.js`: poses e desenho da cena; toda a sequência depende apenas do progresso da página.
 - `assets/fotos/`: versões JPEG de 720 e 1400 px derivadas das fotos com grain do Drive.
 - `assets/fontes/`: Bebas Neue e Inter locais.
@@ -77,7 +77,21 @@ Na metodologia móvel, título e descrição aparecem antes da fotografia em tod
 
 O desenho do método é um único SVG persistente: sai da posição de abertura, diminui e se reposiciona junto às etapas, retornando ao enquadramento amplo ao voltar. A posição, escala e traçado são acomodados sem recriar o desenho. As transições vizinhas se completam mesmo após cruzar o limite da seção; reversões partem do ponto atual, sem reiniciar.
 
-## Rolagem em dispositivos de toque
+## Navegação em dispositivos de toque — versão 21
+
+Telefones e tablets usam um carrossel horizontal: os próprios quadros acompanham o dedo, sem uma transição cronometrada intermediária. Arrastar para a esquerda avança e para a direita volta; o navegador encaixa a tela ao soltar. O documento fica imóvel na vertical. Um contador discreto junto ao menu indica a posição. A navegação usa overflow horizontal e CSS scroll snap, com eventos passivos de toque; não há bloqueio de touchmove ou biblioteca adicional.
+
+O conteúdo permanece visível durante o gesto. Surfista, linha do tempo e diagrama respondem à posição fracionária real, inclusive ao inverter o sentido. O mesmo pentágono sai da abertura, diminui e acompanha as etapas, sem sumir e reaparecer. O círculo completa um quinto por etapa e fecha na quinta. Empresa, cargo, período e tags permanecem nos relatos; texto integral e fotografia inteira de Sobre são preservados.
+
+A composição usa uma altura estável baseada em 100svh: abrir e fechar as barras do navegador não reconstrói as cenas. Largura e orientação recompõem a paginação e restauram o contexto em leitura. O menu leva diretamente às seções. Setas, Home/End e controles acessíveis também permitem navegar. Movimento reduzido conserva o carrossel e remove os detalhes animados.
+
+Execute `node scripts/verificar-toque.cjs` para conferir posições contínuas, reversibilidade, 10.000 solturas do arraste com mouse, limites, cancelamento, geometria estável e progresso do método. Para conferir num computador, use `/?touch=1`; em dispositivos de toque a seleção é automática. O suporte a arraste com mouse dessa prévia não substitui a validação de gestos num aparelho físico.
+
+Conferência visual no Chromium: 320 × 568, 390 × 667, 390 × 844 e 844 × 390; avanço e retorno por arraste; arraste curto; rolagem horizontal nativa; menu; modo reduzido; contato; rotação mantendo o contexto; mudança somente de altura sem reconstrução; desktop preservado. Sem erros de execução observados. Safari em iPhone físico permanece pendente de validação.
+
+## Histórico dos ajustes de toque
+
+Os registros abaixo descrevem versões anteriores, substituídas pelo carrossel da versão 21.
 
 Telefones e tablets com ponteiro primário de toque usam rolagem nativa e um palco sticky de altura estável. A rolagem seleciona o quadro mais recente; a troca em onda se completa em 820 ms, inclusive quando a rolagem para. Entradas de texto e imagem são disparadas apenas ao chegar ao quadro e se repetem na volta. Não há fila de cenas intermediárias nas passadas rápidas. As fotos conservam a apresentação editorial e o surfista continua vinculado à rolagem real.
 

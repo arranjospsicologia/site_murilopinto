@@ -1,14 +1,17 @@
-/* A rolagem permanece nativa; um palco sticky mantém as cenas na tela. */
-.native-stage{display:none}
+/* Carrossel nativo: o arraste move os próprios quadros, sem transição cronometrada. */
+.native-stage,.carousel-overlay,.carousel-tools,.carousel-announcement,.carousel-count{display:none}
 .native-sequence{display:contents}
-.native-scroll.cinematic body{overflow-x:clip}
-.native-scroll.cinematic .native-sequence{display:block;position:relative;z-index:2;width:100%}
-.native-scroll.cinematic .native-sequence>main>.native-stage{display:block!important;position:sticky;top:var(--header-height);width:100%;height:var(--native-frame-height);overflow:hidden;isolation:isolate;contain:paint}
-.native-scroll.cinematic .native-sequence>main{position:relative;height:var(--native-main-height);pointer-events:auto}
-.native-scroll.cinematic .native-sequence main>section,.native-scroll.cinematic .native-sequence>.contact-footer{position:absolute;inset-inline:0;top:var(--native-start);height:var(--chapter-distance);min-height:0;margin:0;padding:0!important;background:transparent;border:0;pointer-events:none}
+.native-scroll.native-carousel.cinematic{height:100%;overflow:hidden;overscroll-behavior-y:none}
+.native-scroll.native-carousel.cinematic body{height:100%;overflow:hidden}
+.native-scroll.native-carousel.cinematic .native-sequence{display:block;position:fixed;z-index:2;top:var(--header-height);inset-inline:0;height:var(--native-frame-height);overflow:hidden}
+.native-scroll.native-carousel.cinematic .native-sequence>main{position:relative;width:100%;height:100%;overflow:hidden}
+.native-scroll.native-carousel.cinematic .native-sequence main>section,.native-scroll.native-carousel.cinematic .native-sequence>.contact-footer{display:none!important}
+.native-scroll.native-carousel.cinematic .native-sequence>main>.native-stage{display:flex!important;position:relative;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom;-webkit-overflow-scrolling:touch;isolation:isolate;z-index:1}
+.native-scroll.native-carousel.cinematic .native-stage::-webkit-scrollbar{display:none}
+.native-scroll.native-carousel.cinematic .native-stage.is-dragging{scroll-snap-type:none;user-select:none;cursor:grabbing}
+.native-scroll.native-carousel.cinematic .native-stage .scroll-panel{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;min-width:0;visibility:visible;opacity:1;pointer-events:auto;clip-path:none;-webkit-clip-path:none;scroll-snap-align:start;scroll-snap-stop:always;contain:paint}
+.native-scroll.native-carousel.cinematic .native-stage:focus-visible{outline:1px solid #6b96a7;outline-offset:-2px}
 .native-scroll.cinematic .presentation-stage{top:var(--header-height);bottom:auto;height:var(--native-frame-height);visibility:hidden;pointer-events:none;z-index:-1}
-.native-scroll.cinematic .native-stage .scroll-panel{position:absolute;inset:0;visibility:hidden;opacity:1;pointer-events:none;clip-path:none;-webkit-clip-path:none}
-.native-scroll.cinematic .native-stage .is-native-active{visibility:visible;pointer-events:auto}
 .native-scroll .native-stage .scene-inner{transform:none}
 .native-scroll .native-stage .water-frame{clip-path:none;will-change:auto}
 .native-scroll .native-stage .water-frame::after{display:none}
@@ -17,10 +20,17 @@
 .native-scroll .native-stage .tide-rule{--draw:1}
 .native-scroll .native-stage .overview-skill{opacity:1;will-change:auto}
 .native-scroll .process-guides path{stroke-dashoffset:0}
+.native-scroll.cinematic .carousel-overlay{display:block;position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
 .native-scroll .method-cycle{visibility:visible;z-index:3;pointer-events:none;will-change:auto}
 .native-scroll .method-cycle.planning-board .cycle-progress{stroke-dasharray:none;stroke-dashoffset:0;stroke:#c3deeb;fill:none}
 .native-scroll .scene-hero .hero-title{font-size:min(15vw,192px,calc((var(--native-view-height) - var(--header-height) - var(--bottom-reserve) - 180px)/2.55))}
 .native-scroll .scene-contact .scene-inner{display:flex;flex-direction:column;gap:16px}
+.native-carousel.cinematic .header-start{gap:8px}
+.native-carousel.cinematic .carousel-count{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 7px;border:1px solid #293840;border-radius:999px;color:#a3bdca;font:400 10px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:none}
+.native-carousel.cinematic .carousel-tools{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+.native-carousel.cinematic .carousel-tools button,.native-carousel.cinematic .carousel-announcement{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+.native-carousel.cinematic .carousel-tools button:focus{width:auto;height:44px;min-width:120px;clip:auto;clip-path:none;bottom:12px;left:12px;padding:10px 16px;background:#a6c5d4;color:#0a0a0a;pointer-events:auto}
+.native-carousel.cinematic .carousel-tools button+button:focus{left:auto;right:12px}
 @media(max-width:767px){
  .native-scroll .scroll-panel{--inset:24px;padding-inline:max(24px,env(safe-area-inset-left))}
  .native-scroll .scene-title{font-size:34px}

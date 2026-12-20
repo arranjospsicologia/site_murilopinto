@@ -42,7 +42,7 @@
     stageHeight=parseFloat(getComputedStyle(root).getPropertyValue('--story-height'));normalBottom=parseFloat(getComputedStyle(document.body).paddingBottom);width=stage.clientWidth;
     const available=presentation?.isNative?presentation.viewportHeight():window.visualViewport?.height||innerHeight,normalSpace=available-headerHeight-normalBottom;
     if(normalSpace<320)compact=true;else if(normalSpace>=352)compact=false;root.classList.toggle('story-compact',compact);
-    if(!reduced)presentation?.measure();
+    if(!reduced||presentation?.isHorizontal)presentation?.measure();
     maxScroll=Math.max(1,document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight);
     const y=scrollY(),occupied=reduced||compact?4+Math.max(0,normalBottom-stageHeight):normalBottom;
     trigger=headerHeight+Math.max(1,innerHeight-headerHeight-occupied)*.8;
@@ -52,10 +52,10 @@
   }
   function update(){
     frame=0;if(menuLock)return;if(geometryDirty)measure();if(presentation?.isNative)maxScroll=Math.max(1,document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight);
-    const y=scrollY(),p=Math.max(0,Math.min(1,y/maxScroll)),jumped=Math.abs(y-previousY)>innerHeight*.65;
+    const y=scrollY(),p=presentation?.isHorizontal?presentation.progress():Math.max(0,Math.min(1,y/maxScroll)),jumped=Math.abs(y-previousY)>innerHeight*.65;
     positions.forEach(({unit,top,bottom})=>{if(!shown.has(unit)&&top<=y+trigger)reveal(unit,jumped||bottom<y+headerHeight||reduced);});
     let active='inicio';for(const s of sectionPositions){if(s.top<=y+headerHeight+100)active=s.id;}
-    if(presentation&&!reduced){presentation.render(y);active=presentation.section(y);}
+    if(presentation&&(!reduced||presentation.isHorizontal)){presentation.render(y);active=presentation.section(y);}
     links.forEach(link=>{const match=link.hash===`#${active}`;link.classList.toggle('is-active',match);if(match)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
     progress.style.transform=`scaleX(${p})`;if(scene&&!reduced&&!compact)scene.render(presentation?presentation.surfProgress(y):p,width,stageHeight,p);previousY=y;
   }
@@ -71,11 +71,11 @@
   function navigate(target,hash){
     closeMenu(false);measure();revealDestination(target);
     const anchor=target.matches('main')?target:target.querySelector('.section-label')||target.querySelector('h1,h2')||target;
-    const desired=presentation&&!reduced?presentation.anchorY(target):Math.max(0,Math.min(maxScroll,anchor.getBoundingClientRect().top+scrollY()-headerHeight-24));
+    const horizontal=presentation?.isHorizontal,desired=presentation&&(!reduced||horizontal)?presentation.anchorY(target):Math.max(0,Math.min(maxScroll,anchor.getBoundingClientRect().top+scrollY()-headerHeight-24));
     if(location.hash!==hash)history.pushState(null,'',hash);const token=++pendingNavigation;
-    window.scrollTo({top:desired,behavior:reduced?'instant':'smooth'});
+    if(horizontal)presentation.navigate(target);else window.scrollTo({top:desired,behavior:reduced?'instant':'smooth'});
     let stable=0,last=-1;
-    function settle(){if(token!==pendingNavigation)return;const current=scrollY();stable=Math.abs(last-current)<.5?stable+1:0;last=current;if(stable>=5){const heading=presentation&&!reduced?presentation.focusTarget(target):target.matches('h1,h2,h3,main')?target:target.querySelector('h1,h2,h3');if(presentation&&!reduced&&!heading){requestAnimationFrame(settle);return;}if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}schedule(true);return;}requestAnimationFrame(settle);}
+    function settle(){if(token!==pendingNavigation)return;const current=horizontal?presentation.position():scrollY();stable=Math.abs(last-current)<(horizontal ? .002 : .5)?stable+1:0;last=current;if(stable>=5){const heading=presentation&&(!reduced||horizontal)?presentation.focusTarget(target):target.matches('h1,h2,h3,main')?target:target.querySelector('h1,h2,h3');if(presentation&&(!reduced||horizontal)&&!heading){requestAnimationFrame(settle);return;}if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}schedule(true);return;}requestAnimationFrame(settle);}
     requestAnimationFrame(settle);
   }
   try{
@@ -93,12 +93,14 @@
     dialog.querySelectorAll('a:not([href^="#"])').forEach(link=>link.addEventListener('click',()=>closeMenu(false)));
     document.querySelectorAll('.motion-toggle').forEach(button=>button.addEventListener('click',()=>{preference=reduced?'full':'reduce';try{localStorage.setItem('murilo-motion',preference);}catch{}setMotion();}));
     systemMotion.addEventListener('change',setMotion);window.addEventListener('scroll',()=>schedule(),{passive:true});
+    window.addEventListener('murilo:carousel',()=>schedule());
     window.addEventListener('resize',()=>{if(presentation?.isNative&&!presentation.shouldMeasure()){schedule();return;}if(matchMedia('(min-width:1200px) and (min-height:650px)').matches&&dialog.open)closeMenu();schedule(true);});
     window.addEventListener('pageshow',()=>schedule(true));
     window.addEventListener('popstate',()=>{pendingNavigation++;const target=document.getElementById(location.hash.slice(1));if(target)navigate(target,location.hash);else schedule(true);});
     // Uma ação do visitante interrompe a transferência de foco da navegação anterior.
     window.addEventListener('wheel',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('touchstart',()=>{pendingNavigation++;},{passive:true});
+    window.addEventListener('pointerdown',()=>{pendingNavigation++;},{passive:true});
     window.addEventListener('keydown',event=>{if(['Tab','Home','End','PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(event.key))pendingNavigation++;});
     window.visualViewport?.addEventListener('resize',()=>schedule(!presentation?.isNative));
     document.querySelectorAll('img').forEach(img=>img.addEventListener('load',()=>schedule(true),{once:true}));document.fonts?.ready.then(()=>{schedule(true);const target=document.getElementById(location.hash.slice(1));if(target&&pendingNavigation===0&&performance.getEntriesByType('navigation')[0]?.type==='navigate')navigate(target,location.hash);});
