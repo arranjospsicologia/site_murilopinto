@@ -51,18 +51,27 @@ window.MuriloPresentation={
         if(kind==='method'){const space=document.createElement('div');space.className='method-diagram-space';entry.inner.insertBefore(space,entry.mark);}
         if(native&&kind==='about'){
           const ratio=Number(image.getAttribute('height'))/Number(image.getAttribute('width'))||.75;
-          entry.inner.style.setProperty('--about-photo-height',entry.visual.getBoundingClientRect().width*ratio+'px');
+          const landscape=root.classList.contains('native-landscape'),width=entry.inner.clientWidth;
+          const photoWidth=landscape?Math.min(width*.3,(entry.inner.clientHeight-50)/ratio):width*.75;
+          entry.inner.style.setProperty('--about-photo-width',photoWidth+'px');entry.inner.style.setProperty('--about-photo-height',photoWidth*ratio+'px');
         }
         lines(entry.inner.querySelector('.scene-title'));
         const style=getComputedStyle(entry.panel),limit=Math.min(entry.inner.clientHeight,stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
         if(native&&kind==='about'){
           let size=parseFloat(getComputedStyle(p).fontSize);
+          const landscape=root.classList.contains('native-landscape'),minimum=root.classList.contains('native-short')?13:15;
           const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;
           const fits=()=>{
-            const body=p.getBoundingClientRect(),photo=entry.visual.getBoundingClientRect(),heading=entry.inner.querySelector('.scene-title').getBoundingClientRect(),rule=entry.mark.getBoundingClientRect();
-            return entry.inner.scrollHeight<=limit+1&&body.top>=Math.max(photo.bottom,heading.bottom)+gap-1&&body.bottom<=rule.top-gap+1;
+            const body=p.getBoundingClientRect(),photo=entry.visual.getBoundingClientRect(),heading=entry.inner.querySelector('.scene-title').getBoundingClientRect(),bounds=entry.inner.getBoundingClientRect();
+            return entry.inner.scrollHeight<=limit+1&&body.top>=heading.bottom+gap-1&&photo.bottom<=bounds.bottom+1&&(landscape?body.bottom<=bounds.bottom+1&&body.right<=photo.left-gap+1:body.bottom<=photo.top-gap+1);
           };
-          do{p.style.fontSize=size+'px';p.textContent=words.join(' ');lines(p);if(fits())break;size-=.25;}while(size>=13);
+          do{p.style.fontSize=size+'px';p.textContent=words.join(' ');lines(p);if(fits())break;size-=.25;}while(size>=minimum);
+          const width=entry.inner.clientWidth,minPhoto=Math.min(entry.visual.getBoundingClientRect().width,width*(landscape?.18:.55)),ratio=Number(image.getAttribute('height'))/Number(image.getAttribute('width'))||.75;
+          let photoWidth=entry.visual.getBoundingClientRect().width;
+          while(!fits()&&photoWidth>minPhoto){
+            photoWidth=Math.max(minPhoto,photoWidth-4);entry.inner.style.setProperty('--about-photo-width',photoWidth+'px');entry.inner.style.setProperty('--about-photo-height',photoWidth*ratio+'px');
+            if(landscape){p.textContent=words.join(' ');lines(p);}
+          }
           return;
         }
         const gap=parseFloat(getComputedStyle(entry.inner).rowGap)||0;

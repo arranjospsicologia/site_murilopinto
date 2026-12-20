@@ -91,7 +91,7 @@ Validação desta alteração: Chromium em 320 × 568, 390 × 844 e 844 × 390; 
 
 Formação e Experiência compartilham um único quadro sticky. A transição em onda termina em 720 ms mesmo sem novos eventos de rolagem e pode voltar a partir do ponto atual. Os atalhos do menu mantêm destinos separados para as duas seções. Ao reduzir os movimentos, a estrutura volta ao fluxo convencional.
 
-Sobre Murilo preserva o texto integral em um único quadro, com corpo ajustado à área disponível e fotografia inteira em espaço próprio, ao lado do título. A citação seguinte ocupa mais espaço com a fonte de destaque original.
+Sobre Murilo preserva o texto integral em um único quadro, com corpo ajustado à área disponível e fotografia inteira abaixo do texto, seguindo a referência móvel. A citação seguinte ocupa mais espaço com a fonte de destaque original.
 
 No toque, o progresso do método é desenhado como arco geométrico, sem tracejado dependente da escala. Cada etapa corresponde a um quinto do círculo; a divisão de um parágrafo em várias telas não adianta as próximas etapas. O círculo fecha somente no fim da quinta etapa.
 
@@ -100,3 +100,9 @@ Conferidos Chromium 320 × 568, 390 × 667, 390 × 844 e 844 × 390, conteúdo i
 ### Foto de Sobre Murilo — versão 18
 
 A fotografia volta ao primeiro plano, com opacidade integral, sem máscara de fundo ou zoom. O enquadramento preserva toda a imagem em 4:3. No toque, a altura da foto fica reservada antes de ajustar o corpo do texto; o cálculo também impede que o parágrafo invada a imagem ou o divisor inferior. O texto integral permanece em um quadro. Conferidos 320 × 568, 390 × 667, 390 × 844, orientação horizontal e desktop; Safari físico continua pendente.
+
+### Composição móvel de Sobre — versão 19
+
+A referência enviada orienta a hierarquia no telefone em pé: rótulo SOBRE MURILO em Inter 14 px, pequeno traço, texto integral e fotografia abaixo, à esquerda. A foto ocupa até 75% da largura do conteúdo e preserva a proporção original. Em telas curtas, o corpo e a foto se ajustam juntos para evitar paginação do parágrafo e sobreposição; na horizontal, o campo mais largo permite texto e foto em colunas. O desktop conserva sua apresentação.
+
+Conferidos no Chromium: 390 × 844 com corpo de 18 px e foto 250,5 × 187,875 px; 390 × 667 com corpo de 15 px; 320 × 568 com corpo de 13 px e foto 174 × 130,5 px; orientação horizontal 844 × 390 com corpo de 14,75 px. Texto integral e foto inteira, sem erros de execução; Safari físico permanece pendente.
