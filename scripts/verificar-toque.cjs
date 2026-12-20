@@ -26,16 +26,18 @@ assert.equal(touch.releaseIndex(5,5.03,1.5,17),6,'Impulso curto e rápido també
 assert.equal(touch.releaseIndex(0,0,-2,17),0);assert.equal(touch.releaseIndex(16,16,2,17),16);
 console.log('Carrossel: posição contínua, 10.000 solturas, limites, retorno, cancelamento e impulso conferidos.');
 
-// Entradas são disparadas pela chegada, independentes de novos eventos de rolagem.
+// Entradas se completam sem novos gestos e não deslocam as linhas do texto.
 for(const kind of ['hero','about','quote','skills','course','career','planning','method','contact'])for(const role of ['title','body','skill','photo','context','detail'])for(const direction of [-1,1]){
  for(let rank=0;rank<30;rank++){
-  const plan=touch.entryPlan(kind,role,rank,direction);assert(plan.duration>=900&&plan.duration<=1450);assert(plan.delay>=0);
-  assert(plan.frames[0].opacity>0&&plan.frames[0].opacity<.5,'O quadro pendente deve mostrar a composição sem aparecer pronto nem ficar preto.');
+  const plan=touch.entryPlan(kind,role,rank,direction);assert(plan.duration>=900&&plan.duration<=1450);assert(plan.delay>=0&&plan.duration+plan.delay<=2035);
+  assert(plan.frames[0].opacity>=.4&&plan.frames[0].opacity<=.55,'A prévia mantém leitura sem um apagamento profundo.');
+  assert(plan.frames.every(frame=>frame.transform==='none'),'A entrada não deve deslocar nem ampliar texto ou foto.');
   assert.deepEqual(plan.frames.at(-1),{opacity:1,transform:'none'});assert(!/NaN|Infinity/.test(JSON.stringify(plan)));
  }
 }
 const skills=Array.from({length:10},(_,rank)=>touch.entryPlan('skills','skill',rank));
-skills.forEach((p,i)=>{if(i)assert(p.delay>skills[i-1].delay);});assert(skills[9].delay+skills[9].duration>2000);
+skills.forEach((p,i)=>{if(i)assert(p.delay>skills[i-1].delay);});assert.equal(skills[0].delay,0);assert.equal(touch.entryPlan('about','body').delay,0);
+assert.deepEqual(touch.entryPlan('about','body',0,1),touch.entryPlan('about','body',12,-1),'O parágrafo deve aparecer coeso, sem alternância por linha ou direção.');
 let reduce=false,created=[];
 const makeNode=()=>({style:{},animate(frames,options){const effect={frames,options,cancel(){this.oncancel?.();},finish(){this.onfinish?.();}};created.push(effect);return effect;}});
 const layers=[{node:makeNode(),role:'title',rank:0},{node:makeNode(),role:'body',rank:1},{node:makeNode(),role:'photo',rank:0}];
@@ -52,6 +54,21 @@ for(const node of [{style:{}},{style:{},animate(){throw Error('unsupported');}}]
  const fallback=touch.createEntrance('hero',[{node,role:'title',rank:0}]);fallback.prepare();fallback.play();assert.equal(fallback.state,'ready');assert.equal(node.style.opacity,'1');
 }
 console.log('Conteúdo: entrada completa ao chegar, habilidades graduais, retorno, interrupção, movimento reduzido e fallback legível conferidos.');
+
+// O primeiro trecho do arraste deve iniciar a entrada, mesmo antes de soltar ou encaixar.
+reduce=false;created=[];
+const cards=Array.from({length:4},()=>({entrance:touch.createEntrance('about',[{node:makeNode(),role:'body',rank:0}]),starts:0}));
+cards.forEach(p=>p.entrance.prepare());
+const enter=(p,d)=>{p.starts++;p.entrance.play(d);};
+touch.updateEntrances(cards,0,1,enter);assert.equal(cards[0].starts,1);
+touch.updateEntrances(cards,.07,1,enter);assert.equal(cards[1].starts,0);
+touch.updateEntrances(cards,.08,1,enter);assert.equal(cards[1].starts,1);assert.equal(cards[1].entrance.state,'arriving');
+touch.updateEntrances(cards,.08,0,enter);touch.updateEntrances(cards,.7,1,enter);touch.updateEntrances(cards,1,1,enter);
+assert.equal(cards[1].starts,1,'Encaixar a tela não pode reiniciar a entrada já disparada.');
+assert.equal(cards[0].entrance.state,'pending');
+touch.updateEntrances(cards,.92,-1,enter);assert.equal(cards[0].starts,2);assert.equal(cards[0].entrance.direction,-1);
+touch.updateEntrances(cards,3,1,enter);assert.equal(cards[2].starts,0,'Atalhos não devem enfileirar telas intermediárias.');assert.equal(cards[3].starts,1);
+console.log('Disparo: entrada nos primeiros 8% visíveis, com dedo ainda em movimento; encaixe sem reinício e retorno sem fila.');
 
 // A barra móvel do Safari não pode repaginar nem reconstruir o percurso.
 let width=390,height=844,angle=0,header=61,probes=0;

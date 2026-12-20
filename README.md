@@ -89,7 +89,15 @@ Execute `node scripts/verificar-toque.cjs` para conferir posições contínuas, 
 
 Conferência visual no Chromium: 320 × 568, 390 × 667, 390 × 844 e 844 × 390; avanço e retorno por arraste; arraste curto; rolagem horizontal nativa; menu; modo reduzido; contato; rotação mantendo o contexto; mudança somente de altura sem reconstrução; desktop preservado. Sem erros de execução observados. Safari em iPhone físico permanece pendente de validação.
 
-### Entradas do conteúdo — versão 24
+### Início das entradas durante o gesto — versão 25
+
+O conteúdo começa a aparecer assim que os primeiros 8% do novo quadro ficam visíveis, ainda durante o arraste, sem aguardar soltar o dedo ou encaixar a tela. O encaixe não reinicia a animação. Um gesto mantido parado permite que a entrada termine; ao sair completamente do campo de visão, o quadro é preparado para uma nova visita. Atalhos não enfileiram entradas de quadros intermediários.
+
+Títulos e parágrafos aparecem em blocos coesos, por opacidade, sem linhas alternando de lado. As fotos também usam apenas opacidade, sem zoom ou deslocamento. O ritmo suave das entradas foi mantido: o ajuste principal é antecipar o disparo, com título, texto, foto e primeira habilidade começando sem atraso adicional. As dez habilidades conservam a sequência gradual de 65 ms. A prévia começa em 40–55% de opacidade para manter a composição perceptível durante o gesto.
+
+Verificação no Chromium com gesto mantido: em 5% o próximo quadro estava preparado; em 10% já estava animando, com parágrafo a 73% de opacidade aos 200 ms e todas as linhas sem transformações. Ao completar o gesto, a entrada continuou com o mesmo contador e terminou em opacidade integral. Testes cobrem disparo antes do encaixe, retorno, ausência de reinício, blocos sem deslocamento e preservação dos atalhos.
+
+### Histórico: entradas do conteúdo — versão 24
 
 O arraste mantém a passagem simples do carrossel. Ao encaixar um quadro, seu conteúdo faz uma entrada própria que se completa mesmo sem novos gestos: títulos se compõem por linhas, parágrafos têm revelação gradual, habilidades entram individualmente com 65 ms de intervalo e fotos ganham opacidade e um pequeno movimento de aproximação. Empresa, cargo, período e tags entram juntos. A entrada se repete na volta; um gesto curto na mesma tela não reinicia a apresentação.
 
