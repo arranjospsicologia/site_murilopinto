@@ -5,6 +5,24 @@
   const motionReduced=(preference,system)=>preference==='reduce'||preference!=='full'&&system;
   function metrics(width,height,header,bottom){return{width,height,header,bottom,frame:Math.max(180,height-header-bottom),short:height<=620,landscape:width>height};}
   const positionAt=(left,width,count)=>clamp(left/Math.max(1,width),0,Math.max(0,count-1));
+  // Funções da posição, não do tempo: parar ou inverter o dedo conserva o mesmo desenho.
+  function dragMotion(delta,role='body',rank=0){
+    const d=clamp(delta,-1,1),a=Math.abs(d),s=a*a*(3-2*a),r=clamp(rank/12);
+    const travel={title:64,body:24,skill:40,photo:-28,context:16,detail:18}[role]??24;
+    const ripple=Math.sin(Math.PI*a)*Math.sin(rank*.65)*3;
+    return{x:-d*travel*(1+r*.35),y:role==='skill'?ripple:role==='title'?0:ripple*.45,
+      opacity:1-s*(role==='photo'?.18:role==='context'?.18:.42+r*.12),
+      scale:role==='photo'?1-.035*s:1,skew:role==='title'?d*1.4:0,light:Math.sin(Math.PI*a)*.24};
+  }
+  function dragWater(progress,width,height){
+    const t=clamp(progress),w=Math.max(1,width),h=Math.max(1,height),pulse=Math.sin(Math.PI*t),x=(1-t)*w,a=Math.min(82,w*.2)*pulse,spread=(18+w*.055)*pulse;
+    const curve=(offset,reverse=false)=>{
+      const q=x+offset;
+      return reverse?`L${q-a*.15} ${h}C${q+a} ${h*.8} ${q+a*1.15} ${h*.6} ${q} ${h*.45}C${q-a*.85} ${h*.3} ${q-a} ${h*.15} ${q+a*.15} 0`:
+        `M${q+a*.15} 0C${q-a} ${h*.15} ${q-a*.85} ${h*.3} ${q} ${h*.45}C${q+a*1.15} ${h*.6} ${q+a} ${h*.8} ${q-a*.15} ${h}`;
+    };
+    return{opacity:Math.pow(Math.max(0,pulse),.8),x,spread,edge:curve(0),echo:curve(spread*.65),band:curve(-spread)+curve(spread,true)+'Z'};
+  }
   function releaseIndex(start,position,velocity,count,cancelled=false){
     const base=Math.round(start),delta=position-start;
     const direction=cancelled?0:Math.abs(delta)>=.18?Math.sign(delta):Math.abs(velocity)>=1.1?Math.sign(velocity):0;
@@ -26,7 +44,7 @@
     const root=document.documentElement;root.classList.add('native-scroll','native-carousel');
     const main=document.querySelector('main'),footer=chapters.at(-1),headerStart=document.querySelector('.header-start');
     const counter=document.createElement('span');counter.className='carousel-count';counter.setAttribute('aria-hidden','true');counter.textContent='01 / —';headerStart.append(counter);
-    let geometry=null,angle=null,panels=[],cycle=null,sequence=null,host=null,overlay=null,timeline=null,bookmark=null,generation=0,paused=false,reduced=false;
+    let geometry=null,angle=null,panels=[],cycle=null,sequence=null,host=null,overlay=null,timeline=null,water=null,bookmark=null,generation=0,paused=false,reduced=false;
     let frame=0,settleTimer=0,committed=-1,touching=false,mouse=null,focusOnSettle=false,pausedPosition=0,suppressClickUntil=0,announcement=null;
     const position=()=>host?positionAt(host.scrollLeft,host.clientWidth,panels.length):0;
     const progress=()=>position()/Math.max(1,panels.length-1);
@@ -78,9 +96,20 @@
         if(p.visual)p.visual.style.setProperty('--visual-progress','1');
         if(p.kind==='hero'){const hint=p.inner.querySelector('.scene-hint');if(hint)hint.textContent='Deslize para o lado →';}
         host.append(p.panel);
+        const layers=[];
+        const addLayers=(selector,role)=>p.inner.querySelectorAll(selector).forEach((node,rank)=>layers.push({node,role,rank}));
+        addLayers('.scene-title .line-ink,.hero-title>span,.about-quote h2 .line-ink','title');
+        addLayers('.scene-paragraph .line-ink','body');addLayers('.overview-skill','skill');
+        addLayers('.career-context,.academic-item','context');
+        addLayers('.scene-kicker,.portfolio-cta,.footer-actions,.footer-email,.back-top,.about-signature','detail');
+        addLayers('.water-frame','photo');
+        p.dragLayers=layers;p.dragDistance=null;
       });
       stage.querySelectorAll('.scene-gate-defs').forEach(n=>n.remove());
       overlay=document.createElement('div');overlay.className='carousel-overlay';overlay.setAttribute('aria-hidden','true');main.append(overlay);overlay.append(cycle);
+      const ns='http://www.w3.org/2000/svg',waterSVG=document.createElementNS(ns,'svg');waterSVG.setAttribute('class','carousel-water');waterSVG.setAttribute('aria-hidden','true');
+      waterSVG.innerHTML='<defs><linearGradient id="carousel-water-light" gradientUnits="userSpaceOnUse"><stop stop-color="#6294ab" stop-opacity="0"/><stop offset=".48" stop-color="#6fa5bc" stop-opacity=".23"/><stop offset=".52" stop-color="#badce8" stop-opacity=".28"/><stop offset="1" stop-color="#53849a" stop-opacity="0"/></linearGradient></defs><path class="carousel-water-band" fill="url(#carousel-water-light)"/><path class="carousel-water-echo"/><path class="carousel-water-edge"/>';
+      overlay.prepend(waterSVG);water={svg:waterSVG,gradient:waterSVG.querySelector('linearGradient'),band:waterSVG.querySelector('.carousel-water-band'),edge:waterSVG.querySelector('.carousel-water-edge'),echo:waterSVG.querySelector('.carousel-water-echo')};
       const old=cycle.querySelector('circle.cycle-progress');if(old){const arc=document.createElementNS('http://www.w3.org/2000/svg','path');arc.setAttribute('class','cycle-progress');old.replaceWith(arc);}
       Object.assign(cycle.style,{opacity:'0',left:'0px',top:'0px',transformOrigin:'0 0'});
       const base=host.getBoundingClientRect();panels.forEach(p=>{const space=p.inner.querySelector('.method-diagram-space,.planning-diagram-space');if(space){const r=space.getBoundingClientRect(),card=p.panel.getBoundingClientRect();p.diagramRect={left:r.left-card.left,top:r.top-base.top,width:r.width,height:r.height};}});
@@ -130,6 +159,15 @@
     function paint(){
       if(!host||!panels.length)return;
       const value=position(),index=Math.round(value),from=Math.floor(value),to=Math.min(panels.length-1,from+1),t=value-from,a=panels[from],b=panels[to],width=host.clientWidth;
+      panels.forEach((p,i)=>{
+        const distance=reduced||Math.abs(i-value)>=1?0:i-value;if(p.dragDistance===distance)return;p.dragDistance=distance;
+        for(const {node,role,rank}of p.dragLayers){const m=dragMotion(distance,role,rank);
+          node.style.transform=distance===0?'none':`translate(${m.x.toFixed(3)}px,${m.y.toFixed(3)}px) skewX(${m.skew.toFixed(3)}deg) scale(${m.scale.toFixed(5)})`;node.style.opacity=m.opacity.toFixed(4);
+          if(role==='photo'){node.style.setProperty('--drag-light',m.light.toFixed(4));node.style.setProperty('--drag-reflection',(-distance*75).toFixed(3)+'%');}
+        }
+      });
+      const wash=dragWater(t,width,geometry.frame);water.svg.style.opacity=reduced?'0':wash.opacity.toFixed(4);
+      if(!reduced&&wash.opacity>.001){water.svg.setAttribute('viewBox',`0 0 ${width} ${geometry.frame}`);water.band.setAttribute('d',wash.band);water.edge.setAttribute('d',wash.edge);water.echo.setAttribute('d',wash.echo);water.gradient.setAttribute('x1',wash.x-wash.spread);water.gradient.setAttribute('x2',wash.x+wash.spread);}
       panels.forEach((p,i)=>{const active=i===index;if(p.active!==active){p.panel.classList.toggle('is-native-active',active);p.panel.setAttribute('aria-hidden',String(!active));p.panel.inert=!active;p.active=active;}});
       counter.textContent=String(index+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');host.dataset.scene=panels[index].chapter.id;host.dataset.index=String(index);host.dataset.position=value.toFixed(4);
       host.dataset.phase=mouse||touching?'dragging':Math.abs(value-index)*width<=1.25?'settled':'moving';
@@ -159,12 +197,12 @@
       viewportHeight:()=>geometry?.height||innerHeight,
       shouldMeasure:()=>!geometry||root.clientWidth!==geometry.width||(screen.orientation?.angle??window.orientation??0)!==angle,
       pause(value){paused=value;if(value){pausedPosition=position();cancelAnimationFrame(frame);clearTimeout(settleTimer);frame=0;touching=false;mouse=null;host?.classList.remove('is-dragging');panels.forEach(stopAnimations);}else if(host){host.scrollLeft=pausedPosition*host.clientWidth;goTo(Math.round(pausedPosition),{instant:true});}},
-      setReduced(value){reduced=value;if(value)panels.forEach(stopAnimations);},
+      setReduced(value){reduced=value;if(value)panels.forEach(stopAnimations);render();},
       navigate(target){const c=chapters.find(c=>c===target||c.contains(target))||chapters[0],p=panels.find(p=>p.chapter===c);if(p)goTo(p.start);},
       anchorY(target){const c=chapters.find(c=>c===target||c.contains(target))||chapters[0];return panels.find(p=>p.chapter===c)?.start||0;},
       focusTarget(target){const c=chapters.find(c=>c===target||c.contains(target))||chapters[0],first=panels.find(p=>p.chapter===c),index=Math.round(position());return panels[index]===first&&Math.abs(position()-index)*host.clientWidth<1.25?first.inner.querySelector('h1,h2,h3'):null;},
       section(){return panels[Math.round(position())]?.chapter.id||'inicio';}
     };
   }
-  return{eligible,motionReduced,metrics,positionAt,releaseIndex,progressArc,methodProgressAt,create};
+  return{eligible,motionReduced,metrics,positionAt,dragMotion,dragWater,releaseIndex,progressArc,methodProgressAt,create};
 });

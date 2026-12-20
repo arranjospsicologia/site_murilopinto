@@ -89,6 +89,14 @@ Execute `node scripts/verificar-toque.cjs` para conferir posições contínuas, 
 
 Conferência visual no Chromium: 320 × 568, 390 × 667, 390 × 844 e 844 × 390; avanço e retorno por arraste; arraste curto; rolagem horizontal nativa; menu; modo reduzido; contato; rotação mantendo o contexto; mudança somente de altura sem reconstrução; desktop preservado. Sem erros de execução observados. Safari em iPhone físico permanece pendente de validação.
 
+### Efeitos durante o arraste — versão 22
+
+A passagem horizontal agora recebe um contorno duplo de água com uma faixa azul translúcida, desenhado por um único SVG. Títulos, linhas de texto e habilidades percorrem distâncias diferentes; cada linha recebe uma pequena defasagem espacial. Empresa, função e tags se movem como um conjunto. Fotografias têm deslocamento próprio, leve recuo e reflexo que percorre a superfície. A imagem inteira de Sobre retorna ao enquadramento original em cada chegada.
+
+Os efeitos são funções da posição fracionária do carrossel, sem fila ou espera pelo fim do gesto. Arraste incompleto, inversão e encaixe usam as mesmas curvas; na posição final todos os textos ficam com opacidade integral e os elementos retornam à posição original. Apenas os dois quadros visíveis recebem transformações. Não há filtros de desfoque, partículas ou dependências adicionais. Movimento reduzido remove as camadas e a faixa de água, conservando o carrossel.
+
+Conferidos o meio exato da passagem Hero/Sobre e título/etapas da metodologia numa ferramenta local de inspeção, retorno ao repouso, foto inteira, gesto curto, avanço, navegação com efeitos reduzidos e composição em tela curta no Chromium. Testes numéricos cobrem continuidade, simetria, limites e ausência de apagamento de conteúdo. Safari em aparelho físico continua pendente.
+
 ## Histórico dos ajustes de toque
 
 Os registros abaixo descrevem versões anteriores, substituídas pelo carrossel da versão 21.

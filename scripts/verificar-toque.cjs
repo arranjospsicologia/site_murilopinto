@@ -26,6 +26,31 @@ assert.equal(touch.releaseIndex(5,5.03,1.5,17),6,'Impulso curto e rápido també
 assert.equal(touch.releaseIndex(0,0,-2,17),0);assert.equal(touch.releaseIndex(16,16,2,17),16);
 console.log('Carrossel: posição contínua, 10.000 solturas, limites, retorno, cancelamento e impulso conferidos.');
 
+// Um gesto interrompido e retomado não pode apagar conteúdo, acumular estado ou saltar.
+for(const role of ['title','body','skill','photo','context','detail'])for(const rank of [0,5,11]){
+ const rest=touch.dragMotion(0,role,rank);assert(rest.x===0&&rest.y===0);assert.equal(rest.opacity,1);assert.equal(rest.scale,1);assert.equal(rest.light,0);
+ let prior=null;
+ for(let i=0;i<=10000;i++){
+  const d=i/5000-1,m=touch.dragMotion(d,role,rank),reverse=touch.dragMotion(-d,role,rank);
+  Object.values(m).forEach(n=>assert(Number.isFinite(n)));assert(m.opacity>=.45&&m.opacity<=1);assert(m.scale>=.965&&m.scale<=1);
+  assert(Math.abs(m.x+reverse.x)<1e-10);assert.equal(m.opacity,reverse.opacity);assert.equal(m.scale,reverse.scale);
+  if(prior){assert(Math.abs(m.x-prior.x)<.025);assert(Math.abs(m.opacity-prior.opacity)<.001);}prior=m;
+ }
+}
+for(const width of [320,390,844]){
+ let previous=null;
+ for(let i=0;i<=10000;i++){
+  const t=i/10000,wash=touch.dragWater(t,width,727);
+  for(const key of ['edge','echo','band'])assert(!/NaN|Infinity|undefined/.test(wash[key]));
+  assert(wash.opacity>=0&&wash.opacity<=1);assert(wash.spread>=0&&wash.spread<=18+width*.055);
+  assert.equal(wash.x,(1-t)*width);if(previous)assert(Math.abs(wash.x-previous.x)<.1);previous=wash;
+ }
+ assert.equal(touch.dragWater(0,width,727).opacity,0);assert(touch.dragWater(1,width,727).opacity<1e-10);
+}
+assert.notEqual(touch.dragMotion(.5,'title').x,touch.dragMotion(.5,'photo').x);
+assert.notEqual(touch.dragMotion(.5,'skill',1).x,touch.dragMotion(.5,'skill',8).x);
+console.log('Transições: camadas e contorno de água contínuos e reversíveis; conteúdo integral ao pousar, sem apagamento durante o gesto.');
+
 // A barra móvel do Safari não pode repaginar nem reconstruir o percurso.
 let width=390,height=844,angle=0,header=61,probes=0;
 const classes=new Set(),properties=new Map();
