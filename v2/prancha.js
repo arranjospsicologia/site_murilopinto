@@ -90,7 +90,7 @@ void main(){
       vec4 a=texture(pintura,vec2(vp.x/${L.toFixed(1)}+.5,vira>0.?vp.y+.5:.5-vp.y));
       a*=cobre*smoothstep(.45,.8,o.z);k=k*(1.-a.a)+a.rgb;
       vec2 q=vec2((vp.x*estica-rNome.x)/rNome.z,(rNome.y-vp.y)/rNome.w);
-      if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 b=texture(nome,q)*(1.-cobre);k=k*(1.-b.a)+b.rgb;}
+      if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 b=texture(nome,q)*(1.-cobre)*(1.-smoothstep(.8,.97,estica));k=k*(1.-b.a)+b.rgb;}
     }
     if(o.y<-.2){
       float z=vp.z-(vp.x>0.?.17*pow(vp.x/2.7,2.6):.07*pow(-vp.x/2.7,2.4));
