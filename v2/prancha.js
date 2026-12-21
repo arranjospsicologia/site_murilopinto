@@ -306,8 +306,9 @@ function vaiPara(id,anima=true){
   if(celular.matches)rolo.scrollTo({left:Math.round(t*vw),behavior:c});else scrollTo({top:t*vh*RITMO,behavior:c});
 }
 function mede(){
-  const antes=total?agora:0,m=celular.matches;
-  vw=$('#palco').clientWidth;vh=$('#palco').clientHeight;monta();
+  const antes=total?agora:0,m=celular.matches,palco=$('#palco');
+  if(!m&&!$('#paradas').style.height)$('#paradas').style.height='300vh';   // faz a barra de rolagem aparecer antes de medir
+  vw=palco.clientWidth;vh=palco.clientHeight;monta();
   tela.width=Math.round(vw*dpr);tela.height=Math.round(vh*dpr);
   $('#paradas').innerHTML=m?paradas.map(()=>'<i></i>').join(''):'';
   $('#paradas').style.height=m?'':`${total*vh*RITMO+vh}px`;
@@ -317,8 +318,10 @@ function mede(){
 const vaga=(()=>{let p='0% 100%,100% 100%';for(let i=48;i>=0;i--)p+=`,${(i/48*100).toFixed(2)}% ${(1.1+.55*Math.sin(i*1.3)+.35*Math.sin(i*2.9+1)).toFixed(2)}%`;return`polygon(${p})`})();
 fundo.style.clipPath=vaga;
 function desenha(ms){
-  // no meio de uma mudança de tamanho, espera a nova medida
-  if(!calmo.matches&&(rolo.clientWidth&&$('#palco').clientWidth!==vw||(pinturaAtual==='celular')!==celular.matches)){requestAnimationFrame(desenha);return}
+  // ao trocar entre computador e celular, espera a nova pintura
+  if(!calmo.matches&&(pinturaAtual==='celular')!==celular.matches){requestAnimationFrame(desenha);return}
+  // a largura também muda sem aviso, por exemplo quando surge a barra de rolagem
+  if($('#palco').clientWidth!==vw){const p=agora;mede();if(celular.matches)rolo.scrollLeft=p*vw}
   const dt=Math.min(50,ms-ultimo||16);ultimo=ms;alvo=le();
   if(calmo.matches){const ps=celular.matches?paradas:[0,1.4,3.6,4.85,6.35,7.6];agora=ps.reduce((a,b)=>Math.abs(b-alvo)<Math.abs(a-alvo)?b:a)}
   else if(celular.matches)agora=alvo;
