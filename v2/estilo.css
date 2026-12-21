@@ -11,8 +11,13 @@ h1,h2{font:400 3rem/.95 Bebas,Impact,sans-serif;text-transform:uppercase}
 .pular{position:fixed;left:16px;top:-80px;z-index:9;background:#fff;color:#000;padding:12px 18px}
 .pular:focus{top:16px}
 
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%;height:auto}
+
 /* Sem JavaScript ou sem WebGL: página comum, em ordem de leitura. */
-#agua,#prancha,#gente,#bitucas,.medida{display:none}
+#agua,#prancha,#gente,#bitucas,.medida,#indice,#passo,.ad,.barras,.gota,.jogadas,.corda,.fita{display:none}
 #palco>*{padding:28px 6vw}
 #topo,.rodape{color:var(--claro)}
 #topo{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -21,12 +26,11 @@ h1,h2{font:400 3rem/.95 Bebas,Impact,sans-serif;text-transform:uppercase}
 .abertura h1{color:var(--claro);font-size:clamp(3.4rem,13vw,9rem)}
 .abertura h1 span{display:block;color:#6fb0d6}
 .botao{display:inline-block;margin-top:20px;background:var(--claro);color:#0a0a0a;padding:13px 22px;text-decoration:none;font-weight:400}
-.praia{background:var(--resina)}
-.praia img{max-width:220px;height:auto}
-.conta{font:400 4rem/1 Bebas,Impact,sans-serif}
-html:not(.vivo) .conta,html:not(.vivo) .portatil{display:none}
-.frase{background:var(--resina);font-size:1.4rem}
-.medidas,#contato{background:#a9c7d8}
+html:not(.vivo) .cola,html:not(.vivo) .frase{background:var(--resina);border-bottom:1px solid #cfc9b8}
+html:not(.vivo) .projeto img{max-width:min(420px,100%);margin:10px 14px 10px 0}
+html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:not(.vivo) .projeto>figure{display:none}
+.completo{margin-top:20px}
+.escrito p+p{margin-top:.8em}
 .quilha{display:inline-block;margin:0 24px 0 0;font:400 2rem Bebas,Impact,sans-serif}
 
 /* A prancha viva. */
@@ -45,8 +49,8 @@ html:not(.vivo) .conta,html:not(.vivo) .portatil{display:none}
 #fundo{top:0;height:125%;left:-10%;width:120%}
 #fundo img{left:0;top:0;width:100%;height:100%}
 #prancha{pointer-events:none}
-#gente{pointer-events:none;overflow:visible;color:var(--claro)}
-#cordinha{fill:none;stroke:var(--claro);stroke-linecap:round}
+#gente{--claro-ceu:0%;pointer-events:none;overflow:visible;color:color-mix(in srgb,#0b2233 var(--claro-ceu),var(--claro))}
+#gente .onda{fill:color-mix(in srgb,#173f5c var(--claro-ceu),#8fb9d0)}
 .vivo #topo{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 26px;font-size:15px;pointer-events:none;color:var(--claro);text-shadow:0 0 10px rgba(4,20,31,.75),0 0 3px rgba(4,20,31,.6)}
 .vivo #topo::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(rgba(4,20,31,.62),rgba(4,20,31,0));z-index:-1}
 .vivo #topo a{pointer-events:auto;padding:6px 0;font-weight:400}
@@ -62,39 +66,220 @@ html:not(.vivo) .conta,html:not(.vivo) .portatil{display:none}
 .vivo .cola{position:absolute;left:0;top:0;transform-origin:0 0;margin:0;background:none;backface-visibility:visible}
 
 .vivo .some{visibility:hidden}
+.vivo .some :is(a,button){visibility:visible;opacity:0;pointer-events:none}   /* continuam no caminho do teclado */
 .vivo .quilha.some{visibility:visible;opacity:0;pointer-events:none}   /* continua no caminho do teclado */
-.vivo .praia{width:1000px;height:720px;color:#064a6e}
-.vivo .praia>*{position:absolute}
-.vivo .praia .selo{left:84px;top:48px;width:262px;max-width:none}
-.vivo .praia .portatil{left:430px;top:40px;width:140px;height:642px;max-width:none;clip-path:inset(1.2% 2.5% 4.2% 2.5% round 12px);filter:drop-shadow(7px 9px 7px rgba(10,20,30,.4))}
+
+/* ---------- Trabalhos ---------- */
+.vivo .completo{display:none}
+.vivo .projeto{width:1000px;height:780px;font-size:17px;line-height:1.45;font-weight:400}
+.vivo .projeto>*{position:absolute}
+.vivo .projeto img{max-width:none}
+.projeto h2{font-size:84px;line-height:.88}
+.projeto .lead{font-size:21px;line-height:1.32;margin-top:14px}
+.projeto .fatos{margin-top:10px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:18px}
+.ler{background:var(--fundo-b,#14212a);color:var(--letra-b,#fff);padding:12px 18px;font-weight:400}
+.ler:hover{text-decoration:underline;text-underline-offset:4px}
+.acoes .be{padding:11px 0;text-underline-offset:4px;text-decoration-thickness:1px}
+.acoes .be:hover{text-decoration-thickness:3px}
+
+/* BoletoFlex: tudo colado por cima, e a ficha é um boleto */
+.vivo #boletoflex{--fundo-b:#3b21a6;color:#24126b}
+.vivo #boletoflex .ad{display:block;height:auto}
+.pos{height:auto;box-shadow:0 0 0 6px #fff,5px 9px 14px rgba(20,10,60,.35);rotate:var(--r)}
+#boletoflex .p1{left:382px;top:52px;width:236px;--r:1deg;z-index:2}
+#boletoflex .p2{left:184px;top:92px;width:214px;--r:-7deg}
+#boletoflex .p3{left:602px;top:92px;width:214px;--r:6deg}
+#boletoflex .ad{z-index:4;rotate:var(--r)}
+#boletoflex .a1{left:96px;top:326px;width:200px;--r:-9deg}
+#boletoflex .a2{left:752px;top:286px;width:136px;--r:12deg}
+#boletoflex .a3{left:560px;top:20px;width:130px;--r:9deg}
+#boletoflex .a4{left:322px;top:300px;width:112px;--r:-12deg}
+.boleto{left:122px;top:404px;width:756px;padding:20px 26px 18px;background:#fff;box-shadow:4px 8px 16px rgba(20,10,60,.28);z-index:3;rotate:-.6deg}
+.boleto h2{font-size:66px;color:#e5188c}
+.boleto .l1{display:flex;gap:26px;align-items:flex-end;padding-bottom:12px;border-bottom:3px solid #24126b}
+.boleto .l1 .fatos{margin:0 90px 0 0;font-size:16px;line-height:1.35}
+.boleto dl{display:flex;border-bottom:1.5px solid #24126b}
+.boleto dl div{padding:7px 18px 6px 0;margin-right:18px;border-right:1.5px solid #24126b;flex:1}
+.boleto dl .valor{flex:1.7;border:0;margin:0}
+.boleto dt{font-size:14px;line-height:1.3}
+.boleto dd{font:400 34px/1 Bebas,Impact,sans-serif}
+.boleto .valor dd{color:#c4107a}
+.boleto .lead{margin-top:10px;font-size:20px}
+.vivo .barras{display:block;position:absolute;right:26px;bottom:20px;width:300px;height:56px;fill:#24126b}
+.boleto .acoes{margin-top:14px}
+
+/* Praia Sem Bituca: tamanho real e as quinze bitucas */
+.vivo #praia-sem-bituca{--fundo-b:#064a6e;color:#064a6e}
+.vivo .selo{left:84px;top:78px;width:268px;height:auto}
+.vivo .portatil{left:430px;top:62px;width:140px;height:654px;clip-path:inset(1.2% 2.5% 4.2% 2.5% round 12px);filter:drop-shadow(7px 9px 7px rgba(10,20,30,.4))}
 .medida{border:solid #064a6e;border-width:2px 0}
-.vivo .medida{display:block;left:384px;top:42px;width:20px;height:617px}
+.vivo .medida{display:block;left:384px;top:66px;width:20px;height:628px}
 .medida::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:#064a6e}
-.medida span{position:absolute;right:28px;top:50%;font:400 40px/1 Bebas;white-space:nowrap}
-.vivo .conta{left:616px;top:40px;font-size:164px;line-height:.92;color:#0a6fa8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.medida span{position:absolute;right:28px;top:41%;font:400 40px/1 Bebas;white-space:nowrap}
+.vivo .conta{left:612px;top:58px;font:400 150px/.92 Bebas,Impact,sans-serif;color:#0a6fa8;font-variant-numeric:tabular-nums;white-space:nowrap}
 .conta b{font-weight:400;display:inline-block;min-width:.4em}
-.conta i{font-style:normal;color:#8fb8cc}
-.vivo .praia .texto{left:620px;top:276px;width:300px;font-size:17px;line-height:1.5;font-weight:400}
-.praia h2{font-size:50px;margin-bottom:12px}
-.ficha{margin-top:12px}
-.vivo #bitucas{display:block;inset:0;width:100%;height:100%;overflow:visible}
+.conta i{font-style:normal;color:#6f9fb8}
+.conta span{display:block;font:400 16px/1.3 Inter,sans-serif;color:#064a6e}
+#praia-sem-bituca .texto{left:616px;top:252px;width:308px}
+#praia-sem-bituca h2{font-size:58px}
+#praia-sem-bituca .lead{font-size:19px;margin-top:10px}
+#praia-sem-bituca .fatos{font-size:16px}
+.vivo #bitucas{display:block;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #bitucas g.b{transition:transform .55s cubic-bezier(.5,-.2,.7,1),opacity .15s linear .42s;cursor:pointer;pointer-events:auto}
 #bitucas g.b.foi{opacity:0;pointer-events:none}
-.vivo #bitucas{pointer-events:none}
 
-.vivo .medidas{width:1500px;height:620px;color:#1d2f3a}
-.vivo .medidas>*{position:absolute;white-space:nowrap}
+/* Reverse: lambe-lambe preso com fita */
+.vivo #reverse{--fundo-b:#10231b;--letra-b:#ffd9b8;color:#10231b}
+#reverse .texto{left:76px;top:62px;width:420px}
+#reverse h2{font-size:150px}
+#reverse .lead{font-size:24px;font-weight:400}
+.preso{background:#fff;padding:9px;box-shadow:5px 9px 15px rgba(30,10,0,.4);rotate:var(--r)}
+.preso img{display:block;width:100%;height:auto}
+#reverse .c1{left:84px;top:478px;width:290px;--r:-3deg}
+#reverse .c2{left:590px;top:64px;width:336px;--r:4deg}
+.vivo .fita{display:block;width:118px;height:32px;background:rgba(240,229,190,.86);z-index:3;rotate:var(--r)}
+#reverse .f1{left:172px;top:464px;--r:-8deg}
+#reverse .f2{left:704px;top:46px;--r:9deg}
+
+/* Casa Albornoz: a gota de azeite */
+.vivo #casa-albornoz{--fundo-b:#3f4a1c;color:#333c17}
+.vivo .gota{display:block;left:40px;top:0;width:420px;height:728px;filter:drop-shadow(5px 9px 9px rgba(80,50,0,.3))}
+#casa-albornoz .solto{left:112px;top:262px;width:262px;height:auto;mask:linear-gradient(transparent 3%,#000 24%)}
+#casa-albornoz .texto{left:500px;top:74px;width:410px}
+#casa-albornoz h2{font-size:92px}
+#casa-albornoz .emb,#casa-albornoz .sac{height:auto;box-shadow:3px 6px 14px rgba(50,40,0,.3)}
+#casa-albornoz .emb{left:500px;top:428px;width:286px}
+#casa-albornoz .sac{left:656px;top:596px;width:272px;z-index:2}
+
+/* Zucchetti: jogada ensaiada */
+.vivo #zucchetti{--fundo-b:#fff;--letra-b:#06406a;color:#fff}
+.vivo .jogadas{display:block;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;z-index:2}
+.jogadas .j{stroke:#ffd21f}
+.jogadas .s{stroke:#ffd21f}
+.jg{background:#0a4a78;border:4px solid #fff}
+.jg img{display:block;width:100%;height:auto}
+.jg figcaption{padding:7px 10px;font-size:16px;line-height:1.2}
+#zucchetti .g1{left:62px;top:84px;width:330px}
+#zucchetti .g2{left:610px;top:84px;width:330px}
+#zucchetti .g3{left:632px;top:428px;width:286px}
+#zucchetti .texto{left:66px;top:416px;width:440px}
+#zucchetti .texto h2{font-size:112px}
+
+/* Orium: o astronauta sai do bico, preso pela cordinha */
+.vivo #orium{--fundo-b:#fff;--letra-b:#101f3b;color:#fff}
+#orium .texto{left:140px;top:62px;width:350px}
+#orium h2{font-size:150px}
+#orium .o1,#orium .o2{height:auto;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#orium .o1{left:528px;top:74px;width:330px}
+#orium .o2{left:206px;top:448px;width:306px}
+.vivo .corda{display:block;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#e9f3f5;stroke-width:5;stroke-linecap:round}
+.corda circle{fill:#04141f;stroke-width:6}
+#orium .astro{left:640px;top:366px;width:370px;height:auto;z-index:2}
+
+/* O que acontece quando a prancha chega em cada trabalho */
+@media (prefers-reduced-motion:no-preference){
+  .vivo .projeto:not(.chegou) :is(.pos,.ad){opacity:0;scale:1.7}
+  .vivo .projeto :is(.pos,.ad){transition:scale .34s cubic-bezier(.3,0,.2,1.25),opacity .12s;transition-delay:var(--d,0s)}
+  #boletoflex{.p2{--d:.05s}.p3{--d:.18s}.p1{--d:.32s}.a1{--d:.5s}.a4{--d:.6s}.a3{--d:.7s}.a2{--d:.8s}}
+  .vivo .preso{transform-origin:50% 0;transition:rotate .9s cubic-bezier(.3,1.9,.5,.8),opacity .15s}
+  .vivo .projeto:not(.chegou) .preso{rotate:calc(var(--r)*-5);opacity:0}
+  .vivo .fita{transform-origin:0 50%;transition:scale .25s .25s ease-out}
+  .vivo .projeto:not(.chegou) .fita{scale:0 1}
+  .vivo .gota{transform-origin:40% 0;transition:clip-path 1.5s cubic-bezier(.5,0,.25,1);clip-path:inset(-20px -20px -20px -20px)}
+  .vivo .projeto:not(.chegou) .gota{clip-path:inset(-20px -20px 100% -20px)}
+  .vivo .solto{transition:opacity .5s .9s,translate .9s .8s cubic-bezier(.2,.7,.2,1)}
+  .vivo .projeto:not(.chegou) .solto{opacity:0;translate:0 -70px}
+  .jogadas path{stroke-dasharray:1.02;transition:stroke-dashoffset .8s ease-in-out .3s,opacity .2s 1s}
+  .jogadas .j+.j{transition-delay:1.05s}
+  .jogadas .s{stroke-dasharray:none}
+  .vivo .projeto:not(.chegou) .jogadas .j{stroke-dashoffset:1.02}
+  .vivo .projeto:not(.chegou) .jogadas .s{opacity:0}
+  .jg{transition:opacity .3s,translate .5s cubic-bezier(.2,.8,.2,1)}
+  .g2{transition-delay:.85s}.g3{transition-delay:1.6s}
+  .vivo .projeto:not(.chegou) .jg{opacity:0;translate:-30px 0}
+  .astro{animation:flutua 9s ease-in-out infinite alternate}
+  @keyframes flutua{from{transform:rotate(-5deg)}to{transform:translate(12px,-22px) rotate(6deg)}}
+}
+
+/* Lista dos trabalhos, na margem */
+.vivo #indice{display:block;position:absolute;z-index:5;left:26px;top:50%;translate:0 -50%;width:calc((100vw - var(--larg,1100px))/2 - 40px);color:var(--claro);font-size:15px;line-height:1.25;font-weight:400;text-shadow:0 0 10px #04141f,0 0 3px #04141f}
+#indice a{display:block;padding:8px 0;text-decoration:none}
+#indice a:hover{text-decoration:underline;text-underline-offset:4px}
+#indice a[aria-current]{font:400 25px/1 Bebas,Impact,sans-serif;text-transform:uppercase}
+.vivo #indice.some{display:none}
+
+/* ---------- Fundo da prancha: o que está escrito embaixo ---------- */
+.vivo :is(.fundo-r,.fundo-c,.fundo-s,.fundo-o){width:1210px;height:600px;color:#152a38;font-size:14.5px;line-height:1.42;font-weight:400}
+.vivo .fundo-r>*{position:absolute;white-space:nowrap}
 .mao{font-family:Mao,cursive;line-height:.95}
-.m1{left:120px;top:104px;font-size:100px;transform:rotate(-1.4deg)}
-.m2{left:128px;top:212px;font-size:46px;transform:rotate(-1.2deg)}
-.m3{left:900px;top:362px;font-size:92px;transform:rotate(1.2deg)}
-.m4{left:906px;top:462px;font-size:46px;transform:rotate(1deg)}
-.vivo .medidas h2{left:122px;top:366px;font-size:104px}
-.vivo .cargo{left:126px;top:468px;font-size:26px;font-weight:400}
+.m1{left:40px;top:84px;font-size:104px;rotate:-1.4deg}
+.m2{left:50px;top:194px;font-size:44px;rotate:-1.2deg}
+.m3{left:690px;top:226px;font-size:88px;rotate:1.2deg}
+.m4{left:500px;top:324px;font-size:41px;rotate:.6deg}
+.m5{left:44px;top:390px;font-size:92px;rotate:-.8deg}
+.m6{left:52px;top:484px;font-size:40px;rotate:-.6deg}
+.vivo .fundo-c{font-size:15.5px}
+.vivo .fundo-c ol{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr .9fr;gap:0;height:100%;align-items:start;padding-top:76px}
+.fundo-c li{padding:14px 16px 0;border-top:3px solid #152a38;position:relative}
+.fundo-c li::before{content:"";position:absolute;left:0;top:-14px;width:3px;height:25px;background:#152a38}
+.quando{font:400 34px/1 Mao,cursive}
+.fundo-c h3,.fundo-s h3{font:400 27px/1 Bebas,Impact,sans-serif;text-transform:uppercase;margin:6px 0 4px}
+.fundo-c .cargo{margin-bottom:8px}
+.fundo-c .cargo i{font-style:normal;display:none}
+.fundo-c .marcas{margin-top:8px;font-size:13px;line-height:1.4}
+.vivo .fundo-s>*{position:absolute}
+.quem{left:30px;top:78px;width:450px;font-size:16px}
+.quem h2,.fundo-o h2{font-size:64px;margin-bottom:12px}
+.quem p+p{margin-top:.7em}
+.estudo{left:520px;top:86px;width:290px}
+.estudo li+li{margin-top:10px}
+.estudo strong{display:block;font-weight:400;font-size:16px}
+.hab{left:850px;top:86px;width:340px}
+.hab ul{columns:2;column-gap:22px}
+.hab li{break-inside:avoid}
+.hab a{display:block;padding:4px 0;text-decoration:none;line-height:1.25}
+.hab a:hover span{text-decoration:underline;text-underline-offset:3px}
+.hab small{display:block;font-size:14px}
+.vivo .fundo-s{font-size:15.5px}
+.metodo{left:30px;top:426px;width:1150px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;border-top:3px solid #152a38;padding-top:12px}
+.metodo b{display:block;font:400 42px/1 Mao,cursive;margin-bottom:4px}
+.fundo-o h2{position:absolute;left:200px;top:62px}
+.vivo .fundo-o ul{position:absolute;left:70px;top:130px;width:1130px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px}
+.fundo-o a{display:block;text-decoration:none}
+.fundo-o img{display:block;width:100%;height:142px;object-fit:cover}
+.fundo-o span{display:block;padding-top:6px;font-size:16px}
+.fundo-o a:hover span{text-decoration:underline;text-underline-offset:3px}
 
 .vivo .quilha{width:300px;height:80px;text-align:center;color:var(--claro);font:400 66px/80px Bebas,Impact,sans-serif;text-decoration:none;white-space:nowrap}
 .vivo .quilha::after{content:"";position:absolute;inset:-150px -20px -10px 0;clip-path:polygon(0 100%,100% 100%,62% 0,20% 0)}
 .vivo .quilha:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+
+
+/* ---------- Ficha com o projeto inteiro ---------- */
+#ficha{width:min(1180px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;border:0;background:var(--papel,#efebdf);color:var(--cor,#14212a);overflow:auto;overscroll-behavior:contain}
+#ficha::backdrop{background:rgba(4,20,31,.6)}
+#ficha[data-projeto=boletoflex]{--papel:#fff;--cor:#24126b;--forte:#e5188c}
+#ficha[data-projeto=praia-sem-bituca]{--papel:#eaf2f5;--cor:#063f5e}
+#ficha[data-projeto=reverse]{--papel:#d74e04;--cor:#10160f}
+#ficha[data-projeto=casa-albornoz]{--papel:#f3eedd;--cor:#333c17}
+#ficha[data-projeto=zucchetti]{--papel:#0668a8;--cor:#fff}
+#ficha[data-projeto=orium]{--papel:#101f3b;--cor:#fff}
+#ficha header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px clamp(20px,4vw,52px) 10px;background:var(--papel)}
+#ficha h2{font-size:clamp(2.6rem,6vw,5.6rem);color:var(--forte,inherit)}
+#ficha .fechar,#ficha .seguinte{border:2px solid;padding:11px 18px;font-weight:400}
+#ficha button:hover{text-decoration:underline;text-underline-offset:4px}
+#ficha .miolo{padding:10px clamp(20px,4vw,52px) 30px}
+#ficha .escrito{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;font-size:18px;line-height:1.55;font-weight:400}
+#ficha .escrito p{margin:0 0 1em}
+#ficha .escrito .lead{font-size:27px;line-height:1.25}
+#ficha .galeria{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px;align-items:start}
+#ficha .galeria img{width:100%;height:auto;grid-column:span 3}
+#ficha .galeria img:first-child{grid-column:1/-1}
+#ficha[data-projeto=boletoflex] .galeria img{grid-column:span 3}
+#ficha[data-projeto=orium] .galeria img:first-child{grid-column:2/span 4}
+#ficha footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px clamp(20px,4vw,52px) 40px;font-weight:400}
+#ficha footer a{padding:12px 0;text-underline-offset:4px}
 
 @media (max-width:820px){
   .vivo,.vivo body{height:100%;overflow:hidden}
@@ -108,20 +293,121 @@ html:not(.vivo) .conta,html:not(.vivo) .portatil{display:none}
   .vivo #topo a{padding:10px 0}
   .vivo .rodape{padding:0 18px max(18px,env(safe-area-inset-bottom));font-size:14px;line-height:1.45}
   .vivo .botao{padding:12px 16px;white-space:nowrap}
-  .vivo .praia{width:403px;height:560px}
-  .vivo .praia .selo{left:30px;top:32px;width:128px}
-  .vivo .praia .conta{left:182px;top:66px;font-size:88px}
-  .vivo .praia .portatil{left:28px;top:266px;width:76px;height:346px;transform-origin:0 0;transform:rotate(-90deg);filter:none}
+  .vivo #topo::before{height:80px}
+  .vivo #passo:not(.some){display:flex;position:absolute;z-index:6;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);align-items:center;justify-content:space-between;color:var(--claro);font-size:15px;font-weight:400;text-shadow:0 0 10px #04141f,0 0 4px #04141f}
+  #passo::before{content:"";position:absolute;inset:-14px 0 0;background:linear-gradient(rgba(4,20,31,0),rgba(4,20,31,.62) 60%);z-index:-1}
+  #passo button{width:52px;height:48px;position:relative}
+  #passo button:disabled{opacity:.3}
+  #passo button::before{content:"";position:absolute;left:21px;top:17px;width:13px;height:13px;border:solid;border-width:0 0 3px 3px;rotate:45deg}
+  #passo .depois::before{left:15px;rotate:225deg}
+
+  .vivo .projeto{width:437px;height:560px;font-size:14.5px;line-height:1.4}
+  .projeto h2{font-size:52px}
+  .projeto .lead{font-size:17px;line-height:1.3;margin-top:7px}
+  .projeto .fatos{margin-top:6px}
+  .acoes{margin-top:10px;gap:4px 16px}
+  .ler{padding:12px 15px}
+  #boletoflex .p1{left:158px;top:62px;width:128px}
+  #boletoflex .p2{left:48px;top:78px;width:118px}
+  #boletoflex .p3{left:278px;top:78px;width:118px}
+  #boletoflex .a1{left:36px;top:196px;width:104px}
+  #boletoflex .a2{left:326px;top:190px;width:76px}
+  #boletoflex .a3{left:238px;top:46px;width:70px}
+  #boletoflex .a4{left:150px;top:196px;width:58px}
+  .boleto{left:38px;top:246px;width:362px;padding:11px 15px 12px}
+  .boleto h2{font-size:42px}
+  .boleto .l1{display:block;padding-bottom:7px;border-width:2px}
+  .boleto .l1 .fatos{font-size:13.5px;margin:3px 0 0}
+  .boleto dl div{padding:5px 8px 4px 0;margin-right:10px}
+  .boleto dl .valor{flex:1.9}
+  .boleto dt{font-size:12.5px;white-space:nowrap}
+  .boleto .valor dt{white-space:normal;line-height:1.15}
+  .boleto dl div:not(.valor){padding-top:12px}
+  .boleto dd{font-size:23px;white-space:nowrap}
+  .boleto .lead{font-size:15.5px;margin-top:7px}
+  .vivo .barras{display:none}
+  .boleto .acoes{margin-top:9px}
+  .vivo .selo{left:42px;top:44px;width:122px}
+  .vivo .conta{left:192px;top:66px;font-size:88px}
+  .conta span{font-size:13.5px;white-space:normal;width:190px}
+  .vivo .portatil{left:34px;top:276px;width:78px;height:362px;transform-origin:0 0;transform:rotate(-90deg);filter:none}
   .vivo .medida{display:none}
-  .vivo .praia .texto{left:30px;top:284px;width:340px;font-size:15px;line-height:1.42}
-  .praia h2{font-size:38px;margin-bottom:6px}
-  .ficha{margin-top:6px}
-  .vivo .medidas{width:390px;height:520px}
-  .m1{left:26px;top:56px;font-size:70px;line-height:.86}
+  #praia-sem-bituca .texto{left:40px;top:288px;width:352px}
+  #praia-sem-bituca h2{font-size:44px}
+  #praia-sem-bituca .lead{font-size:16px;margin-top:4px}
+  #praia-sem-bituca .fatos{font-size:14px}
+  #reverse .texto{left:42px;top:48px;width:350px}
+  #reverse h2{font-size:88px}
+  #reverse .lead{font-size:18px}
+  #reverse .c1{left:36px;top:326px;width:186px}
+  #reverse .c2{left:230px;top:404px;width:172px}
+  .preso{padding:6px}
+  .vivo .fita{width:70px;height:20px}
+  #reverse .f1{left:92px;top:318px}
+  #reverse .f2{left:284px;top:396px}
+  .vivo .gota{left:22px;top:-6px;width:176px;height:308px}
+  #casa-albornoz .solto{left:58px;top:106px;width:106px}
+  #casa-albornoz .emb{left:214px;top:66px;width:184px}
+  #casa-albornoz .sac{left:240px;top:180px;width:158px}
+  #casa-albornoz .texto{left:40px;top:314px;width:356px}
+  #casa-albornoz h2{font-size:56px}
+  .vivo .jogadas{display:none}
+  .jg{border-width:3px}
+  .jg figcaption{font-size:13px;padding:4px 7px}
+  #zucchetti .g1{left:36px;top:58px;width:180px}
+  #zucchetti .g2{left:224px;top:70px;width:176px}
+  #zucchetti .g3{left:272px;top:208px;width:120px}
+  #zucchetti .texto{left:40px;top:292px;width:356px}
+  #zucchetti .texto h2{font-size:58px}
+  #orium .texto{left:42px;top:50px;width:340px}
+  #orium h2{font-size:84px}
+  #orium .o1{left:42px;top:296px;width:168px}
+  #orium .o2{left:96px;top:390px;width:158px}
+  .vivo .corda{display:none}
+  #orium .astro{left:236px;top:286px;width:180px}
+
+  .vivo .fundo-r{width:390px;height:520px}
+  .m1{left:28px;top:50px;font-size:72px;line-height:.86}
   .m1 span{display:block}
-  .m2{left:30px;top:180px;font-size:27px}
-  .m3{left:30px;top:290px;font-size:41px}
-  .m4{left:204px;top:286px;font-size:23px}
-  .vivo .medidas h2{left:28px;top:372px;font-size:50px}
-  .vivo .cargo{left:30px;top:424px;font-size:17px}
+  .m2{left:32px;top:176px;font-size:25px}
+  .m3{left:120px;top:222px;font-size:62px}
+  .m4{left:32px;top:290px;font-size:29px}
+  .m4 span{display:block}
+  .m5{left:28px;top:374px;font-size:54px}
+  .m6{left:32px;top:430px;font-size:22px}
+  .vivo :is(.fundo-c,.fundo-s){width:781px;height:530px;font-size:13.3px;line-height:1.36}
+  .vivo .fundo-c ol{grid-template-columns:1fr 1fr;grid-auto-flow:column dense;grid-template-rows:auto auto;gap:14px 30px;padding:22px 20px 0;align-content:start}
+  .fundo-c li{padding:7px 0 0;border-width:2px}
+  .fundo-c li::before{display:none}
+  .fundo-c li .quando{float:right;font-size:25px}
+  .fundo-c h3{font-size:21px;margin:0 0 2px}
+  .fundo-c .cargo{margin-bottom:4px}
+  .fundo-c .cargo br{display:none}
+  .fundo-c .cargo i{display:inline}
+  .fundo-c li:nth-child(-n+2){grid-column:2}
+  .fundo-c .marcas{display:none}
+  .quem{left:412px;top:34px;width:346px;font-size:14.5px}
+  .quem h2,.fundo-o h2{font-size:44px;margin-bottom:6px}
+  .estudo{left:412px;top:384px;width:346px}
+  .estudo li+li{margin-top:5px}
+  .estudo strong{font-size:14px}
+  .fundo-s h3{font-size:22px}
+  .hab{left:22px;top:22px;width:346px}
+  .hab a{padding:3px 0;line-height:1.2}
+  .vivo .fundo-s{font-size:14px}
+  .hab small{font-size:12.5px}
+  .metodo{left:22px;top:310px;width:346px;display:block;padding-top:8px;border-width:2px}
+  .metodo li{display:flex;align-items:baseline;gap:10px}
+  .metodo b{font-size:29px;width:112px;flex:none;margin:0 0 5px}
+  .vivo .fundo-o{width:390px;height:530px}
+  .fundo-o h2{left:22px;top:26px}
+  .vivo .fundo-o ul{left:22px;top:74px;width:346px;grid-template-columns:1fr 1fr;gap:7px 12px}
+  .fundo-o img{height:78px}
+  .fundo-o span{font-size:13px;line-height:1.25;padding-top:3px}
+  #ficha .escrito{display:block;font-size:17px}
+  #ficha .escrito .lead{font-size:22px}
+  #ficha .galeria{display:block}
+  #ficha .galeria img{margin-bottom:12px}
 }
+@media (max-width:374px){.vivo #topo{font-size:12px;padding:10px 12px}.vivo #topo nav{gap:10px}}
+@media (min-width:821px) and (max-height:520px){.vivo #indice{font-size:13px;top:62%}#indice a{padding:3px 0}#indice a[aria-current]{font-size:20px}}
