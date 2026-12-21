@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Murilo Pinto Pereira, designer</title>
+<meta name="description" content="Portfólio de Murilo Pinto Pereira, designer. Prova de movimento.">
+<meta name="theme-color" content="#04141f">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="pular" href="#contato">Ir para o contato</a>
+<main id="rolo">
+  <div id="palco">
+    <div id="agua" aria-hidden="true">
+      <img id="mar" src="assets/mar.jpg" alt="">
+      <div id="ceu"><img src="assets/ceu.jpg" alt=""></div>
+      <div id="fundo"><img src="assets/fundo.jpg" alt=""></div>
+    </div>
+    <canvas id="prancha" aria-hidden="true"></canvas>
+
+    <header id="topo">
+      <a href="#inicio" class="marca">Murilo Pinto Pereira</a>
+      <nav aria-label="Principal"><a href="#trabalhos">Trabalhos</a><a href="#quem">Quem faz</a><a href="#contato">Contato</a></nav>
+    </header>
+
+    <section id="inicio" class="abertura">
+      <h1>Murilo Pinto Pereira <span>Designer</span></h1>
+      <div class="rodape">
+        <p>Disponível para freelance e tempo integral<br>Florianópolis</p>
+        <a class="botao" href="#contato">Fale comigo</a>
+      </div>
+    </section>
+
+    <section id="trabalhos" class="cola praia" aria-labelledby="t-praia">
+      <img class="selo" src="assets/selo.webp" alt="Selo do Projeto Praia Sem Bituca, com sol, ondas e areia" width="310" height="310">
+      <div class="medida" aria-hidden="true"><span>10 cm</span></div>
+      <img class="portatil" src="assets/portatil.webp" alt="Bituqueira portátil de alumínio com tampas pretas e o selo do projeto">
+      <p class="conta" aria-live="off"><b id="n">0</b><i>/15</i></p>
+      <div class="texto">
+        <h2 id="t-praia">Praia Sem Bituca</h2>
+        <p>Além da estratégia de comunicação, o projeto também contemplou o desenvolvimento de uma bituqueira portátil e de um coletor integrado ao mobiliário urbano.</p>
+        <p class="ficha">15 bitucas, 40 g, alumínio com tampas plásticas</p>
+      </div>
+      <svg id="bitucas" aria-hidden="true"></svg>
+    </section>
+
+    <section id="pensamento" class="frase">
+      <blockquote>“Acredito no design como uma ferramenta de transformação cultural e social, capaz de gerar engajamento, provocar novas perspectivas e impulsionar mudanças de pensamento.”</blockquote>
+    </section>
+
+    <section id="quem" class="cola medidas" aria-labelledby="t-quem">
+      <h2 id="t-quem">Duo Studio Interativo</h2>
+      <p class="cargo">2024 — 2026</p>
+      <p class="mao m1">R$ 4 milhões <span>em 30 dias</span></p>
+      <p class="mao m2">vendas para Mercedes-Benz | Bamaq</p>
+      <p class="mao m3">ROAS 346%</p>
+      <p class="mao m4">42 veículos GWM<br><span>em setembro de 2025</span></p>
+    </section>
+
+    <section id="contato" aria-label="Contato">
+      <a class="cola quilha" id="q1" href="https://wa.me/5551997738316" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="cola quilha" id="q2" href="mailto:murilo.pintopereira@gmail.com">E-mail</a>
+      <a class="cola quilha" id="q3" href="https://www.behance.net/murilopereira" target="_blank" rel="noopener">Behance</a>
+    </section>
+
+    <svg id="gente" aria-hidden="true"><path id="cordinha"/><g id="surfista"></g></svg>
+  </div>
+  <div id="paradas" aria-hidden="true"></div>
+</main>
+<script src="surfista.js"></script>
+<script src="texturas/adesivos.js"></script>
+<script src="prancha.js"></script>
+</body>
+</html>

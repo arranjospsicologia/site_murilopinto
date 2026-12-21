@@ -12,4 +12,6 @@ for(const file of ['index.html','styles.css','script.js','surf-story.js','presen
 for(const directory of ['fontes','fotos']){
   fs.cpSync(path.join(root,'assets',directory),path.join(destination,'assets',directory),{recursive:true});
 }
+// Prova da prancha, em /v2/. Não altera a página principal.
+fs.cpSync(path.join(root,'v2'),path.join(destination,'v2'),{recursive:true});
 console.log('Publicação estática preparada em dist/.');

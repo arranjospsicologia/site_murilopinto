@@ -1,0 +1,127 @@
+@font-face{font-family:Bebas;src:url(assets/fontes/bebas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:300;src:url(assets/fontes/inter-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/fontes/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mao;src:url(assets/fontes/mao2.woff2) format("woff2");font-display:swap}
+:root{--resina:#efebdf;--tinta:#14212a;--noite:#04141f;--claro:#f5f5f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noite);color:var(--tinta);font:300 17px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb000;outline-offset:4px}
+h1,h2{font:400 3rem/.95 Bebas,Impact,sans-serif;text-transform:uppercase}
+.pular{position:fixed;left:16px;top:-80px;z-index:9;background:#fff;color:#000;padding:12px 18px}
+.pular:focus{top:16px}
+
+/* Sem JavaScript ou sem WebGL: página comum, em ordem de leitura. */
+#agua,#prancha,#gente,#bitucas,.medida{display:none}
+#palco>*{padding:28px 6vw}
+#topo,.rodape{color:var(--claro)}
+#topo{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#topo a{text-decoration:none}
+#topo nav{display:flex;gap:22px}
+.abertura h1{color:var(--claro);font-size:clamp(3.4rem,13vw,9rem)}
+.abertura h1 span{display:block;color:#6fb0d6}
+.botao{display:inline-block;margin-top:20px;background:var(--claro);color:#0a0a0a;padding:13px 22px;text-decoration:none;font-weight:400}
+.praia{background:var(--resina)}
+.praia img{max-width:220px;height:auto}
+.conta{font:400 4rem/1 Bebas,Impact,sans-serif}
+html:not(.vivo) .conta,html:not(.vivo) .portatil{display:none}
+.frase{background:var(--resina);font-size:1.4rem}
+.medidas,#contato{background:#a9c7d8}
+.quilha{display:inline-block;margin:0 24px 0 0;font:400 2rem Bebas,Impact,sans-serif}
+
+/* A prancha viva. */
+.vivo,.vivo body{overscroll-behavior:none}
+.vivo #palco{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;contain:strict;z-index:1}
+.vivo #palco>*{padding:0}
+.vivo #paradas{margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.vivo #agua,.vivo #prancha,.vivo #gente{display:block;position:absolute;inset:0;width:100%;height:100%}
+#agua{overflow:hidden;background:#0a3350}
+#agua img{display:block;position:absolute;object-fit:cover;max-width:none}
+#mar{left:-15%;top:-15%;width:130%;height:130%;will-change:transform}
+#ceu,#fundo{position:absolute;left:0;width:100%;overflow:hidden;will-change:transform}
+#ceu{top:-100%;height:100%}
+#ceu img{left:0;bottom:0;width:100%;height:62%;object-position:50% 100%}
+#ceu{background:#1c4f96}
+#fundo{top:0;height:125%;left:-10%;width:120%}
+#fundo img{left:0;top:0;width:100%;height:100%}
+#prancha{pointer-events:none}
+#gente{pointer-events:none;overflow:visible;color:var(--claro)}
+#cordinha{fill:none;stroke:var(--claro);stroke-linecap:round}
+.vivo #topo{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 26px;font-size:15px;pointer-events:none;color:var(--claro);text-shadow:0 0 10px rgba(4,20,31,.75),0 0 3px rgba(4,20,31,.6)}
+.vivo #topo::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(rgba(4,20,31,.62),rgba(4,20,31,0));z-index:-1}
+.vivo #topo a{pointer-events:auto;padding:6px 0;font-weight:400}
+.vivo #topo a:hover{text-decoration:underline;text-underline-offset:5px}
+.vivo #topo nav{gap:26px}
+.vivo #topo.lados .marca{width:min-content;line-height:1.35}
+.vivo #topo.lados nav{flex-direction:column;gap:2px;width:calc((100vw - var(--larg,1100px))/2 - 34px)}
+.vivo .abertura{position:absolute;inset:0;z-index:4;pointer-events:none}
+.vivo h1,.vivo .frase{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vivo .rodape{position:absolute;left:0;right:0;bottom:0;padding:0 26px 26px;display:flex;justify-content:space-between;align-items:flex-end;text-shadow:0 0 12px #04141f,0 0 4px #04141f;font-weight:400}
+.vivo .rodape a{pointer-events:auto;text-shadow:none;margin:0}
+.vivo #contato{background:none;position:static}
+.vivo .cola{position:absolute;left:0;top:0;transform-origin:0 0;margin:0;background:none;backface-visibility:visible}
+
+.vivo .some{visibility:hidden}
+.vivo .quilha.some{visibility:visible;opacity:0;pointer-events:none}   /* continua no caminho do teclado */
+.vivo .praia{width:1000px;height:720px;color:#064a6e}
+.vivo .praia>*{position:absolute}
+.vivo .praia .selo{left:84px;top:48px;width:262px;max-width:none}
+.vivo .praia .portatil{left:430px;top:40px;width:140px;height:642px;max-width:none;clip-path:inset(1.2% 2.5% 4.2% 2.5% round 12px);filter:drop-shadow(7px 9px 7px rgba(10,20,30,.4))}
+.medida{border:solid #064a6e;border-width:2px 0}
+.vivo .medida{display:block;left:384px;top:42px;width:20px;height:617px}
+.medida::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:#064a6e}
+.medida span{position:absolute;right:28px;top:50%;font:400 40px/1 Bebas;white-space:nowrap}
+.vivo .conta{left:616px;top:40px;font-size:164px;line-height:.92;color:#0a6fa8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.conta b{font-weight:400;display:inline-block;min-width:.4em}
+.conta i{font-style:normal;color:#8fb8cc}
+.vivo .praia .texto{left:620px;top:276px;width:300px;font-size:17px;line-height:1.5;font-weight:400}
+.praia h2{font-size:50px;margin-bottom:12px}
+.ficha{margin-top:12px}
+.vivo #bitucas{display:block;inset:0;width:100%;height:100%;overflow:visible}
+#bitucas g.b{transition:transform .55s cubic-bezier(.5,-.2,.7,1),opacity .15s linear .42s;cursor:pointer;pointer-events:auto}
+#bitucas g.b.foi{opacity:0;pointer-events:none}
+.vivo #bitucas{pointer-events:none}
+
+.vivo .medidas{width:1500px;height:620px;color:#1d2f3a}
+.vivo .medidas>*{position:absolute;white-space:nowrap}
+.mao{font-family:Mao,cursive;line-height:.95}
+.m1{left:120px;top:104px;font-size:100px;transform:rotate(-1.4deg)}
+.m2{left:128px;top:212px;font-size:46px;transform:rotate(-1.2deg)}
+.m3{left:900px;top:362px;font-size:92px;transform:rotate(1.2deg)}
+.m4{left:906px;top:462px;font-size:46px;transform:rotate(1deg)}
+.vivo .medidas h2{left:122px;top:366px;font-size:104px}
+.vivo .cargo{left:126px;top:468px;font-size:26px;font-weight:400}
+
+.vivo .quilha{width:300px;height:80px;text-align:center;color:var(--claro);font:400 66px/80px Bebas,Impact,sans-serif;text-decoration:none;white-space:nowrap}
+.vivo .quilha::after{content:"";position:absolute;inset:-150px -20px -10px 0;clip-path:polygon(0 100%,100% 100%,62% 0,20% 0)}
+.vivo .quilha:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+
+@media (max-width:820px){
+  .vivo,.vivo body{height:100%;overflow:hidden}
+  .vivo #rolo{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+  .vivo #rolo::-webkit-scrollbar{display:none}
+  .vivo #palco{left:0;flex:0 0 100%;height:100%}
+  .vivo #paradas{display:flex;margin:0 0 0 -100vw;flex:none}
+  .vivo #paradas i{flex:0 0 100vw;scroll-snap-align:start;scroll-snap-stop:always}
+  .vivo #topo{padding:10px 16px;font-size:13px;flex-wrap:nowrap;white-space:nowrap}
+  .vivo #topo nav{gap:14px}
+  .vivo #topo a{padding:10px 0}
+  .vivo .rodape{padding:0 18px max(18px,env(safe-area-inset-bottom));font-size:14px;line-height:1.45}
+  .vivo .botao{padding:12px 16px;white-space:nowrap}
+  .vivo .praia{width:403px;height:560px}
+  .vivo .praia .selo{left:30px;top:32px;width:128px}
+  .vivo .praia .conta{left:182px;top:66px;font-size:88px}
+  .vivo .praia .portatil{left:28px;top:266px;width:76px;height:346px;transform-origin:0 0;transform:rotate(-90deg);filter:none}
+  .vivo .medida{display:none}
+  .vivo .praia .texto{left:30px;top:284px;width:340px;font-size:15px;line-height:1.42}
+  .praia h2{font-size:38px;margin-bottom:6px}
+  .ficha{margin-top:6px}
+  .vivo .medidas{width:390px;height:520px}
+  .m1{left:26px;top:56px;font-size:70px;line-height:.86}
+  .m1 span{display:block}
+  .m2{left:30px;top:180px;font-size:27px}
+  .m3{left:30px;top:290px;font-size:41px}
+  .m4{left:204px;top:286px;font-size:23px}
+  .vivo .medidas h2{left:28px;top:372px;font-size:50px}
+  .vivo .cargo{left:30px;top:424px;font-size:17px}
+}
