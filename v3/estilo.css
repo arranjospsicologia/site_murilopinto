@@ -102,7 +102,7 @@ html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
 #boletoflex .p2{left:184px;top:92px;width:214px;--r:-7deg}
 #boletoflex .p3{left:602px;top:92px;width:214px;--r:6deg}
 #boletoflex .ad{z-index:4;rotate:var(--r)}
-#boletoflex .a1{left:96px;top:326px;width:200px;--r:-9deg}
+#boletoflex .a1{left:116px;top:326px;width:200px;--r:-9deg}
 #boletoflex .a2{left:752px;top:286px;width:136px;--r:12deg}
 #boletoflex .a3{left:560px;top:20px;width:130px;--r:9deg}
 #boletoflex .a4{left:322px;top:300px;width:112px;--r:-12deg}
@@ -246,12 +246,12 @@ html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
 .vivo :is(.fundo-r,.fundo-c,.fundo-s,.fundo-o){width:1210px;height:600px;color:#152a38;font-size:14.5px;line-height:1.42;font-weight:400}
 .vivo .fundo-r>*{position:absolute;white-space:nowrap}
 .mao{font-family:Mao,cursive;line-height:.95}
-.m1{left:40px;top:84px;font-size:104px;rotate:-1.4deg}
+.m1{left:46px;top:94px;font-size:100px;rotate:-1.4deg}
 .m2{left:50px;top:194px;font-size:44px;rotate:-1.2deg}
 .m3{left:690px;top:226px;font-size:88px;rotate:1.2deg}
-.m4{left:430px;top:324px;font-size:41px;rotate:.6deg}
-.m5{left:44px;top:390px;font-size:92px;rotate:-.8deg}
-.m6{left:52px;top:484px;font-size:40px;rotate:-.6deg}
+.m4{left:408px;top:324px;font-size:41px;rotate:.6deg}
+.m5{left:44px;top:384px;font-size:92px;rotate:-.8deg}
+.m6{left:52px;top:474px;font-size:40px;rotate:-.6deg}
 .vivo .fundo-c{font-size:15.5px}
 .vivo .fundo-c ol{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr .92fr;gap:0;width:1160px;height:100%;align-items:start;padding-top:76px}
 .fundo-c li{padding:14px 16px 0;border-top:3px solid #152a38;position:relative}
@@ -346,11 +346,11 @@ html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
   #boletoflex .p1{left:158px;top:62px;width:128px}
   #boletoflex .p2{left:48px;top:78px;width:118px}
   #boletoflex .p3{left:278px;top:78px;width:118px}
-  #boletoflex .a1{left:36px;top:196px;width:104px}
-  #boletoflex .a2{left:326px;top:190px;width:76px}
-  #boletoflex .a3{left:238px;top:46px;width:70px}
-  #boletoflex .a4{left:150px;top:196px;width:58px}
-  .boleto{left:38px;top:246px;width:362px;padding:11px 15px 12px}
+  #boletoflex .a1{left:36px;top:178px;width:96px}
+  #boletoflex .a2{left:326px;top:176px;width:76px}
+  #boletoflex .a3{left:238px;top:52px;width:70px}
+  #boletoflex .a4{left:146px;top:184px;width:50px}
+  .boleto{left:38px;top:236px;width:362px;padding:9px 15px 9px;rotate:0deg}
   .boleto h2{font-size:42px}
   .boleto .l1{display:block;padding-bottom:7px;border-width:2px}
   .boleto .l1 .fatos{font-size:13.5px;margin:3px 0 0}
@@ -384,8 +384,8 @@ html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
   .vivo .fita{width:70px;height:20px}
   #reverse .f1{left:180px;top:28px}
   #reverse .f2{left:268px;top:388px}
-  .vivo .gota{left:22px;top:-6px;width:176px;height:308px}
-  #casa-albornoz .solto{left:58px;top:106px;width:106px}
+  .vivo .gota{left:30px;top:20px;width:160px;height:280px}
+  #casa-albornoz .solto{left:62px;top:122px;width:96px}
   #casa-albornoz .emb{left:214px;top:66px;width:184px}
   #casa-albornoz .sac{left:240px;top:180px;width:158px}
   #casa-albornoz .texto{left:36px;top:304px;width:366px;height:216px;padding:17px 22px 0;border-radius:12px}
@@ -408,8 +408,8 @@ html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
   .escalacao li{font-size:14.5px;gap:8px;padding:2px 0 1px}
   .escalacao li::before{font-size:23px}
   #zucchetti .acoes{margin-top:9px}
-  #orium .texto{left:42px;top:62px;width:340px}
-  #orium h2{font-size:84px}
+  #orium .texto{left:42px;top:76px;width:340px}
+  #orium h2{font-size:76px}
   #orium .o1{left:42px;top:300px;width:200px}
   .janela{height:172px}
   @keyframes rola{0%,8%{transform:none}92%,100%{transform:translateY(calc(-100% + 152px))}}
