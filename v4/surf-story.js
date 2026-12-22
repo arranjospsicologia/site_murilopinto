@@ -33,10 +33,11 @@
     [.95,0,0,0,0,0,0,59,.05,0,0],
     [1,0,0,0,0,0,0,68,.05,0,0]
   ];
-  function pose(progress){
+  function pose(progress,travel=progress){
     const p=clamp(progress);let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;
     const a=keys[i],b=keys[i+1],t=smooth(clamp((p-a[0])/(b[0]-a[0])));
-    const v=a.map((n,j)=>mix(n,b[j],t)),paddle=1-clamp(v[3]),strokePhase=p*Math.PI*48;
+    const v=a.map((n,j)=>mix(n,b[j],t)),paddle=1-clamp(v[3]),strokePhase=clamp(travel)*Math.PI*48; // remada segue a página, mesmo com a pose parada
+   
     const stroke=Math.sin(strokePhase)*paddle;
     return{p,boardY:v[1]+Math.sin(strokePhase*2)*.35*paddle,boardAngle:v[2]+stroke*.65,posture:v[3],bodyLean:v[4],crouch:v[5],waveOpacity:v[6],waveX:v[7],waveScaleY:v[8],foamOpacity:v[9],air:v[10],stroke,strokePhase,paddle,support:1-Math.abs(v[3]-1)};
   }
@@ -74,7 +75,7 @@
     const set=(id,key,value)=>el[id].setAttribute(key,value),f=n=>Math.round(n*1000)/1000;
     const xy=p=>p.map(f).join(' ');
     function render(progress,width,height,travel=progress){
-      const v=pose(progress),r=rig(v),scale=height<65?.62:.78;
+      const v=pose(progress,travel),r=rig(v),scale=height<65?.62:.78;
       const x=mix(24,width-24,travel)+64*smooth(clamp((travel-.92)/.08)),y=height-9;
       set('story-scene','transform',`translate(${f(x)} ${y}) scale(${scale})`);
       set('story-rider','transform',`translate(0 ${f(v.boardY)}) rotate(${f(v.boardAngle)})`);

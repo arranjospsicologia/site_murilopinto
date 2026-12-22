@@ -207,7 +207,9 @@
     function render(){if(paused||!host)return;if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function surfProgress(){
       if(!panels.length)return 0;const at=id=>panels.find(p=>p.chapter.id===id).start,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1),value=position();
-      const knots=[[0,0],[at('projects'),.10],[at('skills'),.25],[at('work'),.35],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+.2,.87],[at('contato'),1]];
+      // A onda surge no primeiro projeto; ele ajoelha ao chegar em Habilidades e fica em pé na pós-graduação.
+        const works=panels.find(p=>p.kind==='works').start,course=at('writing'),abroad=panels.find(p=>p.map).start,step=1;
+        const knots=[[0,0],[at('projects')-step,.14],[at('projects'),.22],[works+step*.4,.25],[at('skills')-step*.12,.292],[course+step*.5,.31],[abroad,.362],[at('work'),.385],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+.2,.87],[at('contato'),1]];
       let i=0;while(i<knots.length-2&&value>knots[i+1][0])i++;const a=knots[i],b=knots[i+1];return a[1]+(b[1]-a[1])*clamp((value-a[0])/Math.max(.001,b[0]-a[0]));
     }
     return{isNative:true,isHorizontal:true,prepare,beforeBuild,mount,render,surfProgress,position,progress,

@@ -295,7 +295,9 @@ window.MuriloPresentation={
       surfProgress(y){
         if(native)return native.surfProgress(y);
         const at=id=>starts.find(s=>s.chapter.id===id).y,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1);
-        const knots=[[0,0],[at('projects'),.10],[at('skills'),.25],[at('work'),.35],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+lastMethod.length*.2,.87],[maxTravel,1]];
+        // A onda surge no primeiro projeto; ele ajoelha ao chegar em Habilidades e fica em pé na pós-graduação.
+        const works=panels.find(p=>p.kind==='works').start,course=at('writing'),abroad=panels.find(p=>p.map).start,step=stride;
+        const knots=[[0,0],[at('projects')-step,.14],[at('projects'),.22],[works+step*.4,.25],[at('skills')-step*.12,.292],[course+step*.5,.31],[abroad,.362],[at('work'),.385],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+lastMethod.length*.2,.87],[maxTravel,1]];
         let i=0;while(i<knots.length-2&&y>knots[i+1][0])i++;
         const a=knots[i],b=knots[i+1];return a[1]+(b[1]-a[1])*design.clamp((y-a[0])/Math.max(1,b[0]-a[0]));
       },
