@@ -20,15 +20,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04141f">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?6">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="style" href="estilo.css?7">
+<link rel="preload" as="script" href="texturas/pintura-celular.js?3" media="(max-width:820px)">
+<link rel="preload" as="script" href="texturas/pintura-desktop.js?3" media="(min-width:821px)">
+<style>
+/* Introdução: a primeira coisa a aparecer é o mar e o surfista. Dura o tempo de a prancha carregar. */
+#gente{display:none}
+.js:not(.vivo,.simples){background:#0b4a7c}
+.js:not(.vivo,.simples) :is(.pular,dialog,#palco>*){display:none!important}
+.js:not(.vivo,.simples) #palco>#gente{display:block!important;position:fixed;inset:0;width:100%;height:100%;padding:0!important;color:#f5f5f3;overflow:visible}
+.js:not(.vivo,.simples) .onda{fill:#8fb9d0}
+@media(min-width:821px){.js{overflow-y:scroll}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+function simples(){const c=document.documentElement.classList;if(!c.contains('pronta')){c.remove('vivo');c.add('simples')}}   // a página comum, se a prancha falhar
+setTimeout(simples,20000);
+</script>
 </head>
 <body>
 <a class="pular" href="#contato">Ir para o contato</a>
 <main id="rolo">
   <div id="palco">
-    <div id="agua" aria-hidden="true"><img id="mar" src="assets/mar.jpg" alt=""><div id="ceu"><img src="assets/ceu.jpg" alt=""></div><div id="fundo"><img src="assets/fundo.jpg" alt=""></div></div>
+    <div id="agua" aria-hidden="true"><img id="mar" src="assets/mar.jpg" fetchpriority="high" alt=""><div id="ceu"><img src="assets/ceu.jpg" fetchpriority="low" alt=""></div><div id="fundo"><img src="assets/fundo.jpg" fetchpriority="low" alt=""></div></div>
     <svg id="gente" aria-hidden="true"><g id="story-scene"><g id="story-wave" class="onda"><path id="wave-mass" d="M-40 0C-43-13-32-29-21-29C-15-29-11-26-11-22C-24-28-28-10-12 0Z"/></g><g id="story-foam" class="onda"><path d="M-17 0Q-14-8-8-5Q-3-13 3-6Q10-8 17 0Z"/></g><g id="story-rider" fill="currentColor"><rect id="story-board" x="-17" y="-2" width="34" height="4" rx="2"/><g id="story-body"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity=".65"><path id="arm-left"/><path id="leg-left"/></g><path id="story-torso"/><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path id="leg-right"/><path id="arm-right"/></g><circle id="story-head" r="4.8"/></g><g id="morena" style="display:none"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g opacity=".65" stroke-width="3"><path data-p="tras2"/><path data-p="frente"/></g><path data-p="rabo" stroke-width="2.7"/><path data-p="corpo" stroke-width="7.8"/><path data-p="pescoco" stroke-width="5.4"/><path data-p="tras" stroke-width="3.5"/><path data-p="frente2" stroke-width="3.5"/><path data-p="focinho" stroke-width="3.7"/><g stroke="#d6944f"><path data-p="petras" stroke-width="3.75"/><path data-p="pefrente2" stroke-width="3.75"/><path data-p="focinhoClaro" stroke-width="3.95"/></g></g><g fill="#f0808d" stroke="#f0808d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><path data-p="pontas" fill="none" stroke-width="2"/><path data-p="lenco"/></g><circle data-p="cabeca" r="4" fill="currentColor"/><path data-p="orelha" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/><circle data-p="nariz" r="1.05" fill="#0b2233"/></g></g></g></svg>
+    <script src="surfista.js?3"></script><script src="abertura.js?1"></script>
+    <link rel="stylesheet" href="estilo.css?7">
     <canvas id="prancha" aria-hidden="true"></canvas>
     <header id="topo"><a href="#inicio" class="marca">Murilo Pinto Pereira</a><nav aria-label="Principal"><a href="#boletoflex">Trabalhos</a><a href="#resultado">Quem faz</a><a href="#contato">Contato</a></nav></header>
     <nav id="indice" aria-label="Projetos"><ol><li><a href="#boletoflex">BoletoFlex</a></li><li><a href="#praia-sem-bituca">Praia Sem Bituca</a></li><li><a href="#reverse">Reverse</a></li><li><a href="#casa-albornoz">Casa Albornoz</a></li><li><a href="#zucchetti">Zucchetti</a></li><li><a href="#orium">Orium</a></li></ol></nav>
@@ -103,9 +120,8 @@
   <div id="paradas" aria-hidden="true"></div>
 </main>
 <dialog id="ficha" aria-labelledby="f-titulo"><div class="folha"><header><h2 id="f-titulo"></h2><button type="button" class="fechar">Fechar</button></header><div class="miolo"></div><footer><a class="be" target="_blank" rel="noopener">Ver no Behance<span class="so"> (abre em nova aba)</span></a><button type="button" class="seguinte"></button></footer></div></dialog>
-<script src="surfista.js?3"></script>
 <script src="morena.js?1"></script>
-<script src="texturas/adesivos.js"></script>
-<script src="prancha.js?7"></script>
+<script src="texturas/adesivos.js" onerror="simples()"></script>
+<script src="prancha.js?8" onerror="simples()"></script>
 </body>
 </html>

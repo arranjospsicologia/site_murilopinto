@@ -29,6 +29,10 @@ img{max-width:100%;height:auto}
 html:not(.vivo) .cola,html:not(.vivo) .frase{background:var(--resina);border-bottom:1px solid #cfc9b8}
 html:not(.vivo) .projeto img{max-width:min(420px,100%);margin:10px 14px 10px 0}
 html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:not(.vivo) .projeto>figure{display:none}
+html:not(.vivo) :is(#casa-albornoz,#zucchetti) .texto{color:var(--claro)}
+html:not(.vivo) .cola{overflow-x:clip}
+html:not(.vivo) .metodo{width:auto;max-width:100%;flex-wrap:wrap}
+html:not(.vivo) .quilha{background:none;color:var(--claro);border:0}
 .completo{margin-top:20px}
 .escrito p+p{margin-top:.8em}
 .quilha{display:inline-block;margin:0 24px 0 0;font:400 2rem Bebas,Impact,sans-serif}
@@ -39,7 +43,11 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
 .vivo #palco>*{padding:0}
 .vivo #paradas{margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .vivo #agua,.vivo #prancha,.vivo #gente{display:block;position:absolute;inset:0;width:100%;height:100%}
-#agua{overflow:hidden;background:#0a3350}
+#agua{overflow:hidden;background:#0b4a7c}
+/* Enquanto a prancha não entra, só o surfista aparece; o resto surge junto com ela. */
+.vivo :is(#topo,#mar){transition:opacity .7s}
+.vivo:not(.pronta) #topo,.vivo:not(.com-mar) #mar{opacity:0}
+.vivo:not(.pronta) :is(#mar,#ceu,#fundo,#prancha,.cola,.rodape,#passo,#indice){visibility:hidden!important}
 #agua img{display:block;position:absolute;object-fit:cover;max-width:none}
 #mar{left:-15%;top:-15%;width:130%;height:130%;will-change:transform}
 #ceu,#fundo{position:absolute;left:0;width:100%;overflow:hidden;will-change:transform}
@@ -68,6 +76,8 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
 .vivo .some{visibility:hidden}
 .vivo .some :is(a,button){visibility:visible;opacity:0;pointer-events:none}   /* continuam no caminho do teclado */
 .vivo .quilha.some{visibility:visible;opacity:0;pointer-events:none}   /* continua no caminho do teclado */
+
+@media (min-width:821px){.vivo .rodape p{max-width:max(150px,calc((100vw - var(--larg,1100px))/2 + 48px))}}   /* sem encostar na prancha */
 
 /* ---------- Trabalhos ---------- */
 .vivo .completo{display:none}
@@ -239,7 +249,7 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
 .m1{left:40px;top:84px;font-size:104px;rotate:-1.4deg}
 .m2{left:50px;top:194px;font-size:44px;rotate:-1.2deg}
 .m3{left:690px;top:226px;font-size:88px;rotate:1.2deg}
-.m4{left:500px;top:324px;font-size:41px;rotate:.6deg}
+.m4{left:430px;top:324px;font-size:41px;rotate:.6deg}
 .m5{left:44px;top:390px;font-size:92px;rotate:-.8deg}
 .m6{left:52px;top:484px;font-size:40px;rotate:-.6deg}
 .vivo .fundo-c{font-size:15.5px}
@@ -269,7 +279,7 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
 .metodo b{font:400 64px/1 Mao,cursive}
 .metodo li:nth-child(odd){rotate:-1.6deg}
 .metodo li:nth-child(even){rotate:1.2deg}
-.fundo-o h2{position:absolute;left:200px;top:62px}
+.vivo .fundo-o h2{position:absolute;left:100px;top:62px}
 .vivo .fundo-o ul{position:absolute;left:70px;top:130px;width:1080px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px}
 .fundo-o a{display:block;text-decoration:none}
 .fundo-o img{display:block;width:100%;height:142px;object-fit:cover}
@@ -425,22 +435,21 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
   .fundo-c .cargo{margin-bottom:3px;white-space:nowrap}
   .fundo-c .cargo br{display:none}
   .fundo-c .cargo i{display:inline}
-  .fundo-c li:nth-child(-n+2){grid-column:2}
   .fundo-c .marcas{display:none}
-  .quem{left:412px;top:34px;width:346px;font-size:14.5px}
+  .quem{left:22px;top:34px;width:346px;font-size:14.5px}
   .quem h2,.fundo-o h2{font-size:44px;margin-bottom:6px}
-  .estudo{left:412px;top:384px;width:346px}
+  .estudo{left:22px;top:384px;width:346px}
   .estudo li+li{margin-top:5px}
   .estudo strong{font-size:14px}
   .fundo-s h3{font-size:22px}
-  .hab{left:22px;top:22px;width:346px}
+  .hab{left:412px;top:22px;width:346px}
   .hab a{padding:3px 0;line-height:1.2}
   .vivo .fundo-s{font-size:14.6px}
   .hab small{font-size:13.5px}
-  .metodo{left:22px;top:330px;width:346px;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;padding-top:12px;border-width:2px}
+  .metodo{left:412px;top:330px;width:346px;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;padding-top:12px;border-width:2px}
   .metodo b{font-size:43px}
   .vivo .fundo-o{width:390px;height:530px}
-  .fundo-o h2{left:22px;top:26px}
+  .vivo .fundo-o h2{left:22px;top:26px}
   .vivo .fundo-o ul{left:22px;top:74px;width:346px;grid-template-columns:1fr 1fr;gap:7px 12px}
   .fundo-o img{height:78px}
   .fundo-o span{font-size:13px;line-height:1.25;padding-top:3px}

@@ -4,7 +4,7 @@
 'use strict';
 const raiz=document.documentElement,$=s=>document.querySelector(s);
 const tela=$('#prancha'),gl=tela.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
-if(!gl)return;                                   // sem WebGL 2 fica a página comum
+if(!gl)throw'sem WebGL 2';                       // fica a página comum
 const celular=matchMedia('(max-width:820px)'),calmo=matchMedia('(prefers-reduced-motion:reduce)');
 const lim=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),suave=(a,b,n)=>{n=lim((n-a)/(b-a));return n*n*(3-2*n)};
 const L=5.4,M2=L/2,ESP=.15,FOCO=1/Math.tan(15*Math.PI/180),RAD=Math.PI/180;
@@ -71,7 +71,7 @@ void main(){vp=p;vo=n;vn=giro*n;vc=c;vec3 q=p;
   gl_Position=mvp*vec4(q,1.);gl_Position.xy+=desl*gl_Position.w;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vp,vo,vn;in float vc;out vec4 s;
-uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float frente,sombra,vira,agua,estica;uniform vec2 faixas;uniform float cores;
+uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float sombra,vira,agua,estica,pFrase;uniform vec2 faixas,lugar;uniform float cores;
 float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float r(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){
@@ -91,15 +91,17 @@ void main(){
     vec3 pau=mix(vec3(.62,.43,.22),vec3(.84,.67,.44),.5+.5*sin(vp.y*900.))*(.9+.2*r(vec2(vp.x*60.,vp.y*900.)));
     k=mix(k,pau,fio*face);
     if(o.z>.2){
-      float cobre=smoothstep(.0,.018,frente+(r(vec2(vp.y*26.,vp.x*7.))-.5)*.12-vp.x);
-      vec4 a=texture(pintura,vec2(vp.x/${L.toFixed(1)}+.5,vira>0.?vp.y+.5:.5-vp.y));
-      a*=cobre*smoothstep(.45,.8,o.z);k=k*(1.-a.a)+a.rgb;
-      vec2 q=vec2((vp.x*estica-rNome.x)/rNome.z,(rNome.y-vp.y)/rNome.w);
-      if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 b=texture(nome,q)*(1.-cobre)*(1.-smoothstep(.8,.97,estica));k=k*(1.-b.a)+b.rgb;}
+      // a pintura é um desenho só, da rabeta ao bico: o nome na ponta e os seis trabalhos em seguida
+      float x=vp.x*lugar.x,u=(x-lugar.y)/${L.toFixed(1)}+.5;
+      vec4 a=texture(pintura,vec2(u,vira>0.?vp.y+.5:.5-vp.y))*step(0.,u)*step(u,1.);
+      a*=smoothstep(.45,.8,o.z);k=k*(1.-a.a)+a.rgb;
+      vec2 q=vira>0.?vec2(vp.y-rNome.y,x-rNome.x)/rNome.wz:vec2(x-rNome.x,rNome.y-vp.y)/rNome.zw;
+      if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 b=texture(nome,q)*smoothstep(.45,.8,o.z);k=k*(1.-b.a)+b.rgb;}
     }
     if(o.y<-.2){
-      float z=vp.z-(vp.x>0.?.17*pow(vp.x/2.7,2.6):.07*pow(-vp.x/2.7,2.4));
-      vec2 q=vec2((vp.x*estica-rFrase.x)/rFrase.z,(rFrase.y-z)/rFrase.w);
+      // em linha reta com a borda naquele ponto
+      float g=pFrase/2.7,z=vp.z-.17*pow(g,2.6),d=.17*2.6/2.7*pow(g,1.6)/estica,x=(vp.x-pFrase)*estica;
+      vec2 q=1.-vec2((x+d*z-rFrase.x)/rFrase.z,(rFrase.y-z+d*x)/rFrase.w);   // a frase é lida com a prancha já virada
       if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 b=texture(frase,q)*smoothstep(.5,.75,-o.y);k=k*(1.-b.a)+b.rgb;}
     }
   }
@@ -113,9 +115,9 @@ void main(){
 }`;
 const prog=gl.createProgram();
 for(const[t,f]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,f);gl.compileShader(o);gl.attachShader(prog,o);
-  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost()){console.warn(gl.getShaderInfoLog(o));return}}
-gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
-const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','frente','sombra','vira','agua','estica','faixas','cores'].map(n=>[n,gl.getUniformLocation(prog,n)]));
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw gl.getShaderInfoLog(o)}
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw'programa não montou';gl.useProgram(prog);
+const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','sombra','vira','agua','estica','pFrase','faixas','lugar','cores'].map(n=>[n,gl.getUniformLocation(prog,n)]));
 [[pos,3],[nor,3],[cor,1]].forEach(([v,n],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)});
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
 const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
@@ -131,77 +133,86 @@ const imagem=src=>new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i)
 const script=src=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=erro;document.head.append(s)});
 let adesivos;
 try{
-  await Promise.all([document.fonts.load('100px Bebas'),...(adesivos=[],Object.entries(window.ADESIVOS).map(async([k,v])=>{adesivos[k]=await imagem(v)}))]);
-}catch(e){console.warn('Prancha: material não carregou.',e);return}
+  await Promise.all([document.fonts.load('100px Bebas'),document.fonts.load('400 16px Inter'),...(adesivos=[],Object.entries(window.ADESIVOS).map(async([k,v])=>{adesivos[k]=await imagem(v)}))]);
+}catch(e){throw e||'material não carregou'}
+if(raiz.classList.contains('simples'))return;      // demorou demais: a página comum já está aberta
 function quadro(l,a,desenha){const c=document.createElement('canvas');c.width=l;c.height=a;const x=c.getContext('2d');x.textBaseline='alphabetic';desenha(x);return c}
 function cola(x,nome,cx,cy,l,ang){const i=adesivos[nome],a=l*i.height/i.width;x.save();x.translate(cx,cy);x.rotate(ang*RAD);x.shadowColor='rgba(10,20,30,.4)';x.shadowBlur=9;x.shadowOffsetY=4;x.drawImage(i,-l/2,-a/2,l,a);x.restore()}
 let rNome,rFrase;
 function pintaLetras(m){
+  const x0=-M2*E(m);                             // a rabeta, onde o nome começa
   if(m){
-    rNome=[-1.5,.36,1.6,.72];                    // 1 unidade = 1280 px
-    carrega(1,quadro(2048,922,x=>{x.fillStyle='#14212a';x.font='222px Bebas';['MURILO','PINTO','PEREIRA'].forEach((t,i)=>x.fillText(t,64,214+i*199));x.fillStyle='#2c6f96';x.fillText('DESIGNER',64,811);
-      cola(x,'selo',800,640,250,-8);cola(x,'cifrao',1130,230,240,9);cola(x,'eupix',1300,640,360,-6);cola(x,'cogu',1480,300,210,8);cola(x,'boleto',1640,700,220,10)}));
-    rFrase=[-.118,.066,.236,.132];
+    rNome=[x0,.4,.8,.8];                         // 1 unidade = 1280 px
+    carrega(1,quadro(1024,1024,x=>{x.fillStyle='#14212a';x.font='212px Bebas';['MURILO','PINTO','PEREIRA'].forEach((t,i)=>x.fillText(t,372,300+i*190));x.fillStyle='#2c6f96';x.fillText('DESIGNER',372,870)}));
+    rFrase=[-.0938,.0525,.1876,.105];
     carrega(2,quadro(1720,962,x=>{x.fillStyle='#14212a';x.textAlign='center';x.font='140px Bebas';
       ['“ACREDITO NO DESIGN COMO UMA','FERRAMENTA DE TRANSFORMAÇÃO','CULTURAL E SOCIAL, CAPAZ DE GERAR','ENGAJAMENTO, PROVOCAR NOVAS','PERSPECTIVAS E IMPULSIONAR','MUDANÇAS DE PENSAMENTO.”'].forEach((t,i)=>x.fillText(t,860,142+i*154,1600))}));
   }else{
-    rNome=[-1.62,.45,3.24,.9];                   // 1 unidade = 1100 px
-    carrega(1,quadro(3564,990,x=>{x.fillStyle='#14212a';x.font='452px Bebas';x.fillText('MURILO PINTO PEREIRA',120,456);x.fillStyle='#2c6f96';x.fillText('DESIGNER',120,890);
-      cola(x,'cifrao',1670,700,300,-12);cola(x,'eupix',1910,860,400,-4);cola(x,'selo',2070,690,300,7);cola(x,'cogu',2350,720,190,-9);cola(x,'capacete',2610,660,310,12);cola(x,'boleto',2490,850,220,-14);cola(x,'zero',2900,620,230,14)}));
-    rFrase=[-.52,.062,1.04,.124];
+    rNome=[x0,-.5,.6,1];                         // 1 unidade = 1600 px
+    carrega(1,quadro(1600,960,x=>{x.textAlign='center';x.fillStyle='#14212a';x.font='330px Bebas';x.fillText('MURILO',800,350);x.font='236px Bebas';x.fillText('PINTO PEREIRA',800,560);x.fillStyle='#2c6f96';x.fillText('DESIGNER',800,770);
+      cola(x,'selo',385,740,170,-10);cola(x,'cifrao',1190,700,170,12)}));
+    rFrase=[-.47,.056,.94,.112];
     carrega(2,quadro(3200,382,x=>{x.fillStyle='#14212a';x.font='128px Bebas';
-      ['“ACREDITO NO DESIGN COMO UMA FERRAMENTA DE TRANSFORMAÇÃO','CULTURAL E SOCIAL, CAPAZ DE GERAR ENGAJAMENTO, PROVOCAR NOVAS','PERSPECTIVAS E IMPULSIONAR MUDANÇAS DE PENSAMENTO.”'].forEach((t,i)=>x.fillText(t,40,118+i*122,3120))}));
+      ['“ACREDITO NO DESIGN COMO UMA FERRAMENTA DE TRANSFORMAÇÃO','CULTURAL E SOCIAL, CAPAZ DE GERAR ENGAJAMENTO, PROVOCAR NOVAS','PERSPECTIVAS E IMPULSIONAR MUDANÇAS DE PENSAMENTO.”'].forEach((t,i)=>x.fillText(t,200,118+i*122,2960))}));
   }
-  gl.uniform4fv(U.rNome,rNome);gl.uniform4fv(U.rFrase,rFrase);gl.uniform1f(U.vira,m?-1:1);
+  gl.uniform4fv(U.rNome,rNome);gl.uniform4fv(U.rFrase,rFrase);gl.uniform1f(U.vira,m?-1:1);gl.uniform1f(U.pFrase,PF(m));gl.uniform2f(U.lugar,E(m),S(m));
 }
 
 /* ---------- Percurso ----------
    Cada parada tem um trecho de rolagem em que a câmera quase não anda ("fica") e uma passagem até ela ("vem").
    yaw: giro na tela; phi: giro em torno do comprimento; x: ponto da prancha no centro; esc: pixels por largura;
    prof: plano em foco; ox/oy: deslocamento na tela; ceu/fundo: onde o céu termina e a água começa;
-   frente: até onde há pintura; estica: comprimento da malha; sx/sy/st: lugar e tamanho do surfista.
-   sy: 0 atrás do contorno da prancha, 1 no pé da tela, -1 na superfície da água. */
+   estica: comprimento da malha; sx/sy/st: lugar e tamanho do surfista.
+   sy: 0 atrás do contorno da prancha, 1 no pé da tela, -1 na superfície da água.
+   Regra: a prancha anda sempre no sentido do gesto (para a esquerda no celular, para cima no computador).
+   Só a virada foge dela: a prancha gira de ponta a ponta, a rabeta vai para a direita e o caminho continua até as quilhas. */
 const PROJETOS=['boletoflex','praia-sem-bituca','reverse','casa-albornoz','zucchetti','orium'],XP=[-1.93,-1.15,-.37,.41,1.19,1.97];
+const E=m=>m?1.075:1.04,S=m=>m?.217:.112;       // folga na malha para o nome caber antes da BoletoFlex, e quanto os trabalhos andam por isso
+const PF=m=>m?1.95:1.5;                         // ponto da borda onde a frase está escrita
 let vw=0,vh=0,ondas,gutter=.06,chaves,interp,total,paradas,lugar,RITMO=.85;
-const COLUNAS=['yaw','phi','x','esc','prof','ox','oy','ceu','fundo','frente','estica','sx','sy','st'],LOGS={esc:1,st:1};
+const COLUNAS=['yaw','phi','x','esc','prof','ox','oy','ceu','fundo','estica','sx','sy','st'],LOGS={esc:1,st:1};
 function monta(){
   const m=celular.matches,D=ESP/2,k=[],ps=[];let t=0;
   const para=(id,vem,fica,a,b)=>{t+=k.length?vem:0;const base=k.length?k[k.length-1].v:{},v={...base,...a};k.push({t,v});const i=t;if(fica){t+=fica;k.push({t,v:{...v,...b}})}ps.push({id,a:i,b:t})};
   const meio=(vem,a)=>{t+=vem;k.push({t,v:{...k[k.length-1].v,...a}})};
+  const s=S(m),estica=E(m),pf=PF(m),ev=m?2:1.75,torto=Math.atan(.17*2.6/M2*Math.pow(pf/M2,1.6)/ev)/RAD;   // a borda sobe para o bico; o giro a deixa no nível do mar
   if(m){
-    const e=Math.min(vh*.72,vw*1.44);
-    para('inicio',0,0,{yaw:0,phi:0,x:-1.17,esc:e,prof:D,ox:0,oy:.012,ceu:-.02,fundo:1.06,frente:-3.2,estica:.667,sx:.36,sy:0,st:100});
-    XP.forEach((x,i)=>{para(PROJETOS[i],1,0,{x,frente:i>4?4:x+.5,estica:1,sx:[.62,.7,.6,.68,.6,.76][i],st:[70,64,64,62,66,74][i]});if(i===1)para('praia-sem-bituca',1,0,{sx:.4,frente:x+.62})});
-    para('inteira',1,0,{yaw:66,phi:-24,x:0,esc:vh*.158,frente:4,sx:.76,sy:.9,st:104,oy:-.02});
-    para('pensamento',1,0,{yaw:0,phi:-88,x:0,esc:vw*4.3,prof:.5,oy:.03,ceu:.5,fundo:.5,sx:.6,sy:0,st:120});
-    const b={phi:-180,esc:e*.98,prof:D,oy:-.005,ceu:.13,fundo:.13,estica:2,sy:-1,st:42};
+    const e=Math.min(vh*.72,vw*1.44),f=vw*5.41;
+    para('inicio',0,0,{yaw:0,phi:0,x:XP[0]+s-.39+.055-vw/2/e,esc:e,prof:D,ox:0,oy:.012,ceu:-.02,fundo:1.06,estica,sx:.36,sy:0,st:100});
+    XP.forEach((x,i)=>para(PROJETOS[i],1,0,{x:x+s,sx:[.62,.7,.6,.68,.6,.76][i],st:[70,64,64,62,66,74][i]}));
+    para('inteira',1,0,{yaw:66,phi:-24,x:0,esc:vh*.147,sx:.76,sy:.9,st:104,oy:-.02});
+    para('pensamento',1,0,{yaw:180-torto,phi:-90,x:pf*ev,estica:ev,esc:f,prof:largura(pf)/2,oy:.03-curva(pf)*f/vh,ceu:.5,fundo:.5,sx:.6,sy:0,st:120});
+    const b={yaw:180,phi:-180,esc:e*.98,prof:D,oy:-.005,ceu:.13,fundo:.13,sy:-1,st:42};
     para('resultado',1,0,{...b,x:3.6,sx:.4});para('carreira',1,0,{x:2.75,sx:.6});para('carreira',1,0,{x:2.04,sx:.42});
     para('sobre',1,0,{x:1.05,sx:.62});para('sobre',1,0,{x:.34,sx:.42});para('outras-ondas',1,0,{x:-.65,sx:.6});
-    para('contato',1,0,{phi:-238,x:-1.95,esc:vw*.93,oy:-.02,estica:1,sx:.42});
+    para('contato',1,0,{phi:-122,x:-1.95,esc:vw*.93,oy:-.02,estica:1,sx:.42});
   }else{
-    const e=Math.min(vw*.775,vh*1.244),w=Math.min(vw*.955/3.6,vh*.6),b=Math.min(vw*.93,vh*1.9),g=Math.min(vh*.74,vw*.46),q=Math.min(1,vh/760),canto=1-(gutter=Math.max(74,(vw-e)/4)/vw);
-    para('inicio',0,.15,{yaw:0,phi:0,x:0,esc:w,prof:D,ox:0,oy:.03,ceu:-.02,fundo:1.06,frente:-3.2,estica:.667,sx:.3,sy:0,st:150*q},{sx:.33});
-    XP.forEach((x,i)=>para(PROJETOS[i],i?.85:1,.6,{yaw:-90,x:x-.012,esc:e,oy:0,frente:i>4?4:x+.46,estica:1,sx:i===5?1-canto:canto,sy:1,st:118*q},{x:x+.012}));
-    para('inteira',1.1,.15,{yaw:-25,phi:-26,x:.02,esc:Math.min(vw*.196,vh*.33),oy:.01,frente:4,sx:.2,sy:1,st:210*q},{yaw:-23});
-    para('pensamento',1.15,.6,{yaw:0,phi:-87,x:0,esc:b,prof:.5,oy:.12,ceu:.56,fundo:.56,sx:.56,sy:0,st:210*q},{phi:-89,x:.02,sx:.62});
-    const f={phi:-180,esc:g,prof:D,oy:.045,ceu:.135,fundo:.135,estica:1.75,sy:-1,st:84*q};
-    para('resultado',1.1,.5,{...f,x:2.55,sx:.4},{x:2.52,sx:.44});para('carreira',.9,.6,{x:.62},{x:.59,sx:.5});
-    para('sobre',.9,.6,{x:-1.38},{x:-1.41,sx:.56});para('outras-ondas',.9,.5,{x:-3.28},{x:-3.3,sx:.6});
-    para('contato',1.15,0,{phi:-236,x:-1.74,esc:Math.min(vw*.62,vh*.98),ox:.03,oy:.09,estica:1,sx:.66});
+    const e=Math.min(vw*.775,vh*1.244),b=Math.min(vw*.93,vh*1.9),g=Math.min(vh*.74,vw*.46),q=Math.min(1,vh/760),canto=1-(gutter=Math.max(74,(vw-e)/4)/vw),x0=-M2*estica+.315*vh/e;
+    para('inicio',0,.15,{yaw:-90,phi:0,x:x0,esc:e,prof:D,ox:0,oy:0,ceu:-.02,fundo:1.06,estica,sx:.5,sy:0,st:100*q},{x:x0+.012});
+    XP.forEach((x,i)=>para(PROJETOS[i],i?.85:1,.6,{x:x+s-.012,sx:i===5?1-canto:canto,sy:1,st:118*q},{x:x+s+.012}));
+    para('inteira',1.1,.15,{yaw:-155,phi:-26,x:.02,esc:Math.min(vw*.188,vh*.317),oy:.01,sx:.2,sy:1,st:210*q},{yaw:-157});
+    para('pensamento',1.15,.6,{yaw:-180-torto,phi:-89,x:pf*ev+.01,estica:ev,esc:b,prof:largura(pf)/2,oy:.12-curva(pf)*b/vh,ceu:.56,fundo:.56,sx:.56,sy:0,st:210*q},{phi:-91,x:pf*ev-.01,sx:.62});
+    const f={yaw:-180,phi:-180,esc:g,prof:D,oy:.045,ceu:.135,fundo:.135,sy:-1,st:84*q};
+    para('resultado',1.1,.5,{...f,x:2.55,sx:.4},{x:2.52,sx:.44});para('carreira',.9,.6,{x:.57},{x:.54,sx:.5});
+    para('sobre',.9,.6,{x:-1.33},{x:-1.36,sx:.56});para('outras-ondas',.9,.5,{x:-3.28},{x:-3.3,sx:.6});
+    para('contato',1.15,0,{phi:-124,x:-1.87,esc:Math.min(vw*.62,vh*.98),ox:-.035,oy:.09,estica:1,sx:.76});
   }
   gl.uniform2f(U.faixas,m?1.587:.9,m?-.078:-1.345);
   total=t;chaves=k;paradas=ps;lugar={};for(const p of ps)lugar[p.id]??=p;
   // o surfista entra e sai: cada passagem é uma lista de [tempo, lugar na tela]; fora delas ele não aparece
   const L=lugar;ondas=m?
-    [[[-1,.36],[0,.36],[.8,1.3]],[[1.35,-.3],[2,.58],[3,.72],[3.7,1.3]],[[7.35,-.3],[8,.63],[9,.64],[10,.75],[10.7,1.3]],[[15.3,-.3],[16,.42]]]:
-    [[[-1,.3],[L.inicio.b,.34],[L.boletoflex.a-.25,1.2]],
+    [[[-1,.36],[0,.36],[.8,-.45]],[[1.35,-.3],[2,.62],[2.7,1.3]],[[6.35,-.3],[7,.63],[8,.64],[9,.75],[9.7,1.3]],[[14.3,-.3],[15,.42]]]:
+    [[[-1,.5],[L.boletoflex.a-.2,.5]],
      [[L['praia-sem-bituca'].a-.6,.8],[L['praia-sem-bituca'].a,1-gutter],[L['praia-sem-bituca'].b,1.005-gutter],[L.reverse.a-.35,1.2]],
      [[L.orium.b+.25,-.2],[L.inteira.a,.18],[L.inteira.b,.2],[L.pensamento.a,.5],[L.pensamento.b,.56],[L.resultado.a,.64],[L.resultado.b,.68],[L.carreira.a-.2,1.15]],
-     [[L['outras-ondas'].b+.3,-.15],[L.contato.a,.6]]];
+     [[L['outras-ondas'].b+.3,-.15],[L.contato.a,.76]]];
   ondas[2].com='junto';ondas[3].com='morena';   // quem está na onda; sem nada, só o surfista
   for(const o of ondas)o.x=pchip(o.map(p=>p[0]),o.map(p=>p[1]));
   const ts=k.map(l=>l.t);
   interp=COLUNAS.map(n=>pchip(ts,k.map(l=>LOGS[n]?Math.log(l.v[n]):l.v[n])));
+  // no celular a prancha acompanha o dedo ponto a ponto; só a virada tem arranque e chegada macios
+  if(m){const X=k.map(l=>l.v.x),i0=L.orium.a,i1=L.resultado.a;
+    interp[COLUNAS.indexOf('x')]=t=>{const i=Math.max(0,Math.min(X.length-2,Math.floor(t))),q=lim(t-i);return X[i]+(X[i+1]-X[i])*(i>=i0&&i<i1?q*q*(3-2*q):q)}}
 }
 const estado=t=>Object.fromEntries(COLUNAS.map((n,i)=>[n,LOGS[n]?Math.exp(interp[i](t)):interp[i](t)]));
 
@@ -223,26 +234,21 @@ const projeta=(x,y,z)=>{const w=M[3]*x+M[7]*y+M[11]*z+M[15];return[((M[0]*x+M[4]
 /* ---------- HTML preso à prancha ---------- */
 const colas=[];
 function arrumaColas(){
-  const m=celular.matches,X=[1,0,0],Y=[0,1,0],nY=[0,-1,0],Z=[0,0,1];colas.length=0;
+  const m=celular.matches,X=[1,0,0],Y=[0,1,0],nX=[-1,0,0],nY=[0,-1,0],Z=[0,0,1];colas.length=0;
   const alto=x=>espessura(x)/2+curva(x)+.001,baixo=(x,k)=>-espessura(x/k)/2+curva(x/k)-.001;
-  PROJETOS.forEach((id,i)=>colas.push({el:$('#'+id),c:[XP[i],0,alto(XP[i])],u:m?X:Y,v:m?nY:X,un:m?560:1000,n:Z,desce:!m}));
-  const F=m?{resultado:3.6,carreira:2.395,sobre:.695,'outras-ondas':-.65}:{resultado:2.55,carreira:.6,sobre:-1.37,'outras-ondas':-3.3},k=m?2:1.75;
-  for(const id in F)colas.push({el:$('#'+id),c:[F[id],0,baixo(F[id],k)],u:X,v:Y,un:m?550:640,n:[0,0,-1],k});
-  for(const q of QUILHAS)colas.push({el:$('#'+q.id),c:[q.x-.012,q.y+.014,-espessura(q.x)/2+curva(q.x)-.062],u:X,v:Z,un:1000,n:Y,k:1});
+  PROJETOS.forEach((id,i)=>{const x=XP[i]+S(m);colas.push({el:$('#'+id),c:[x,0,alto(x/E(m))],u:m?X:Y,v:m?nY:X,un:m?560:1000,n:Z,k0:E(m)})});
+  const F=m?{resultado:3.6,carreira:2.395,sobre:.695,'outras-ondas':-.65}:{resultado:2.55,carreira:.55,sobre:-1.31,'outras-ondas':-3.3},k=m?2:1.75;
+  for(const id in F)colas.push({el:$('#'+id),c:[F[id],0,baixo(F[id],k)],u:nX,v:nY,un:m?550:640,n:[0,0,-1],k});
+  for(const q of QUILHAS)colas.push({el:$('#'+q.id),c:[q.x-.012,-q.y-.014,-espessura(q.x)/2+curva(q.x)-.062],u:nX,v:Z,un:1000,n:nY,k:1});
   for(const c of colas){c.l=c.el.offsetWidth;c.a=c.el.offsetHeight}
 }
 function posiciona(e){
-  const frente=e.frente;
   for(const c of colas){
     const n=c.n,s=1/c.un,face=giro[2]*n[0]+giro[5]*n[1]+giro[8]*n[2];
     const o=c.c.map((v,i)=>v-c.u[i]*c.l*s/2-c.v[i]*c.a*s/2);
-    const col=(v,w)=>[0,1,2,3].map(l=>M[l]*v[0]+M[4+l]*v[1]+M[8+l]*v[2]+(w?M[12+l]:0));
+    const r=e.estica/(c.k||c.k0),col=(v,w)=>[0,1,2,3].map(l=>M[l]*r*v[0]+M[4+l]*v[1]+M[8+l]*v[2]+(w?M[12+l]:0));
     const a=col(c.u).map(v=>v*s),b=col(c.v).map(v=>v*s),d=col(o,1),W=d[3];
-    let ver=face>.06&&W>.05&&(!c.k||Math.abs(e.estica-c.k)<(c.k===1?.08:.45)),corte='';
-    if(ver&&n[2]===1){                           // só aparece onde a pintura já chegou
-      const i=c.c[0]-(c.desce?c.a:c.l)*s/2,f=c.c[0]+(c.desce?c.a:c.l)*s/2,q=lim((f-frente)/(f-i));
-      if(q>=1)ver=false;else if(q>0)corte=c.desce?`inset(0 0 ${(q*100).toFixed(1)}% 0)`:`inset(0 ${(q*100).toFixed(1)}% 0 0)`;
-    }
+    let ver=face>.06&&W>.05&&(!c.k||Math.abs(e.estica-c.k)<(c.k===1?.08:.45));
     if(ver){                                      // fora da tela não precisa ser composto
       const p=[[0,0],[c.l,0],[0,c.a],[c.l,c.a]].map(([i,j])=>{const w=a[3]*i+b[3]*j+W;return[((a[0]*i+b[0]*j+d[0])/w+1+M.ox)*vw/2,(1-(a[1]*i+b[1]*j+d[1])/w-M.oy)*vh/2]});
       const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
@@ -250,7 +256,6 @@ function posiciona(e){
     }
     if(c.ver!==ver){c.ver=ver;c.el.classList.toggle('some',!ver)}
     if(!ver)continue;
-    if(c.corte!==corte)c.el.style.clipPath=c.corte=corte;
     const g=(k)=>[(k[0]+k[3]*(1+M.ox))*vw/2,(k[3]*(1-M.oy)-k[1])*vh/2,0,k[3]].map(v=>v/W);
     c.el.style.transform=`matrix3d(${[...g(a),...g(b),0,0,1,0,...g(d)].map(v=>+v.toFixed(7)).join()})`;
   }
@@ -275,50 +280,41 @@ function recolhe(q){
 }
 
 /* ---------- Surfista ----------
-   O desenho, a onda e as manobras são os aprovados (surfista.js). Aqui só se escolhe
+   O desenho, a onda e as manobras são os aprovados (surfista.js, abertura.js). Aqui só se escolhe
    em que ponto da história ele está e em que lugar da tela a onda passa. */
-const g$=id=>document.getElementById(id),f1=n=>Math.round(n*10)/10,xy=p=>p.map(f1).join(' ');
+const g$=id=>document.getElementById(id),f1=n=>Math.round(n*10)/10;
 const mistura=(a,b,q)=>{const o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*q;return o};
-let entrada=calmo.matches?1:0;
+let chega=0;                                     // de 0 a 1: a prancha entra puxada, no mesmo sentido do gesto, e a introdução vira a abertura
 function surfista(e,ms,dt){
   const o=ondas.find(o=>agora>=o[0][0]&&agora<=o[o.length-1][0]+(o===ondas[ondas.length-1]?1:0)),cena=$('#gente');
   if(!!o!==surfista.aqui){surfista.aqui=!!o;cena.style.visibility=o?'visible':'hidden'}
   if(!o)return;
   e.sx=o.x(agora);
-  // sempre pegando onda: vai e volta entre as manobras; a rolagem também o empurra
-  const u=(calmo.matches?0:ms*.00007)+agora*.12,z=u%2,vai=.37+.165*(z<1?z:2-z);
-  let v=MuriloSurf.pose(vai);
-  if(entrada<1&&agora<.6){entrada=Math.min(1,entrada+dt/2600);v=mistura(MuriloSurf.pose(.18+.24*entrada),v,suave(.75,1,entrada))}else entrada=1;
+  let v=Onda.pose(ms,agora,dt);
   // na virada da prancha ele decola
   const a=lugar.inteira.b,b=lugar.pensamento.a,q=(agora-a)/(b-a);
   if(q>0&&q<1.25)v=mistura(v,MuriloSurf.pose(.655+.15*lim(q/.92)),suave(0,.16,q)*(1-suave(.95,1.25,q)));
-  const s=FOCO*vh/2/(e.prof+FOCO*vh/2/e.esc),f=e.phi*RAD,X=(e.x+(e.sx-.5-e.ox)*vw/s)/e.estica,
-    h=X>-M2&&X<M2?Math.hypot(largura(X)/2*Math.cos(f),espessura(X)/2*Math.sin(f))-curva(X)*Math.sin(f):0,
-    contorno=vh/2-h*s+e.oy*vh+5,y=e.sy>=0?contorno+(vh+1-contorno)*e.sy:contorno+(e.ceu*vh+2-contorno)*-e.sy,cabe=vw<=820&&agora>lugar.pensamento.b?(y-44)/46:9,esc=Math.max(.7,Math.min(e.st/34,cabe));   // no celular, sob o menu
+  const m=celular.matches,s=FOCO*vh/2/(e.prof+FOCO*vh/2/e.esc),f=e.phi*RAD,gy=Math.sin(e.yaw*RAD),lado=Math.cos(e.yaw*RAD)<-.9?-1:1,X=(e.x+lado*(e.sx-.5-e.ox)*vw/s)/e.estica,
+    h=X>-M2&&X<M2?Math.hypot(largura(X)/2*Math.cos(f),espessura(X)/2*Math.sin(f))-lado*curva(X)*Math.sin(f)+(Math.abs(gy)<.2?gy*(X*e.estica-e.x):0):0,
+    ponta=!m&&o===ondas[0]?(M2*e.estica+e.x)*s:0,  // no computador ele abre o site em pé na ponta da prancha
+    contorno=vh/2-(ponta||h*s)+e.oy*vh+5,y=e.sy>=0&&!ponta?contorno+(vh+1-contorno)*e.sy:e.sy<0?contorno+(e.ceu*vh+2-contorno)*-e.sy:contorno,cabe=m&&agora>lugar.pensamento.b?(y-44)/46:9,esc=Math.max(.7,Math.min(e.st/34,cabe));   // no celular, sob o menu
   const junto=o.com==='junto',so=o.com==='morena';
-  const r=MuriloSurf.rig(v),T=r.torso,set=(id,n,o)=>g$(id).setAttribute(n,o);
-  set('story-scene','transform',`translate(${f1(e.sx*vw-(junto?9*esc:0))} ${f1(y)}) scale(${esc.toFixed(3)})`);
-  set('story-rider','transform',`translate(0 ${v.boardY.toFixed(2)}) rotate(${v.boardAngle.toFixed(2)})`);
+  const set=(id,n,o)=>g$(id).setAttribute(n,o);
+  if(chega<1){const i=Onda.meio(),k=chega*chega*(3-2*chega),de=(a,b)=>a+(b-a)*k;Onda.poe(de(i.x,e.sx*vw),de(i.y,y),de(i.esc,esc),v)}
+  else Onda.poe(e.sx*vw-(junto?9*esc:0),y,esc,v);
   // a Morena divide a prancha na virada e surfa sozinha no contato
   if(o.com!==surfista.com){surfista.com=o.com;g$('morena').style.display=junto||so?'':'none';g$('story-body').style.display=so?'none':'';set('story-board','width',junto?52:34)}
   if(junto||so){const ar=junto?v.air:0,n=calmo.matches?0:ms;
     set('morena','transform',`translate(${junto?22.5:0} ${(-9*ar).toFixed(2)}) scale(${junto?.88:1})`);
     Morena.desenha(g$('morena'),{ab:junto?v.crouch*.7:v.crouch,ar,vento:.5+.5*Math.sin(n*.006),rabo:Math.sin(n*.012),olha:so?.35:0})}
-  set('story-torso','d',`M${xy(T[0])}Q${xy(T[1])} ${xy(T[2])}L${xy(T[3])}Q${xy(T[4])} ${xy(T[5])}Z`);
-  set('story-head','cx',f1(r.head[0]));set('story-head','cy',f1(r.head[1]));
-  set('arm-left','d',`M${xy(r.shoulderL)}Q${xy(r.elbowL)} ${xy(r.handL)}`);set('arm-right','d',`M${xy(r.shoulderR)}Q${xy(r.elbowR)} ${xy(r.handR)}`);
-  set('leg-left','d',`M${xy(r.hipL)}L${xy(r.kneeL)}L${xy(r.footL)}`);set('leg-right','d',`M${xy(r.hipR)}L${xy(r.kneeR)}L${xy(r.footR)}`);
-  set('story-wave','opacity',v.waveOpacity.toFixed(2));set('story-wave','transform',`translate(${v.waveX.toFixed(2)} 0) scale(1 ${v.waveScaleY.toFixed(3)})`);
-  const c=suave(.6,.82,v.p);
-  set('wave-mass','d',`M-40 0C-43-13-32-29-21-29C${f1(-15+c*6)}-29 ${f1(-11+c*9)} ${f1(-26+c*10)} ${f1(-11+c*7)} ${f1(-22+c*12)}C-24-28-28-10-12 0Z`);
-  set('story-foam','opacity',v.foamOpacity.toFixed(2));set('story-foam','transform',`translate(${(v.waveX-16).toFixed(2)} 0) scale(${(1+v.foamOpacity*.4).toFixed(3)} 1)`);
+  Onda.pinta(v);
   const claro=Math.round(100*suave(-20,40,e.ceu*vh-y+e.st));   // contra o céu, ele vira silhueta
-  if(claro!==surfista.claro){surfista.claro=claro;$('#gente').style.setProperty('--claro-ceu',claro+'%')}
+  if(claro!==surfista.claro){surfista.claro=claro;cena.style.setProperty('--claro-ceu',claro+'%')}
 }
 
 /* ---------- Quadro a quadro ---------- */
 const rolo=$('#rolo'),mar=$('#mar'),ceu=$('#ceu'),fundo=$('#fundo'),rodape=$('.rodape'),topo=$('#topo'),indice=$('#indice'),passo=$('#passo');
-let alvo=0,agora=0,dpr=1,sujo=true,ultimo=0,lento=0,pinturaAtual='';
+let limpa=0,noInicio=true,alvo=0,agora=0,dpr=1,sujo=true,ultimo=0,lento=0,pinturaAtual='';
 const le=()=>{const m=celular.matches,p=m?rolo.scrollLeft/Math.max(1,vw):scrollY/Math.max(1,vh*RITMO);return lim(p,0,total)};
 let indoPara=null;
 const rola=(t,suaveMesmo)=>{const c=suaveMesmo&&!calmo.matches?'smooth':'auto';if(celular.matches)rolo.scrollTo({left:Math.round(t*vw),behavior:c});else scrollTo({top:t*vh*RITMO,behavior:c})};
@@ -353,9 +349,11 @@ function desenha(ms){
   else if(celular.matches)agora=alvo;
   else{agora+=(alvo-agora)*(1-Math.exp(-dt/95));if(Math.abs(alvo-agora)<.0004)agora=alvo}
   const e=estado(agora),bal=calmo.matches?0:Math.sin(ms/1700)*.9*lim(1.4-e.esc/900,.15,1);
-  camera(e,bal);
+  let c=e;
+  if(chega<1&&noInicio){const v=Math.pow(1-(chega=Math.min(1,chega+dt/1300)),3);c={...e,x:e.x+(-M2*e.estica-(celular.matches?vw:vh)/2/e.esc-.1-e.x)*v}}else chega=1;
+  camera(c,bal);
   gl.viewport(0,0,tela.width,tela.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST);gl.uniformMatrix3fv(U.giro,false,giro);gl.uniform1f(U.frente,e.frente);gl.uniform1f(U.agua,suave(-90,-180,0)||lim((-e.phi-90)/90));
+  gl.enable(gl.DEPTH_TEST);gl.uniformMatrix3fv(U.giro,false,giro);gl.uniform1f(U.agua,agora>=lugar.resultado.a?1:lim((-e.phi-90)/90));
   gl.uniform1f(U.estica,e.estica);{const a=lugar.pensamento.b,k=Math.min(1,Math.max(0,(agora-a)/(lugar.resultado.a-a)*2));gl.uniform1f(U.cores,k*k*(3-2*k))}
   gl.uniformMatrix4fv(U.mvp,false,[...M].map((v,i)=>i<4?v*e.estica:v));
   const so=lim(1-(e.ceu+.02)*4)*lim((e.phi+88)/50);
@@ -365,9 +363,9 @@ function desenha(ms){
     gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);
   }
   gl.uniform1f(U.sombra,0);gl.uniform2f(U.desl,M.ox,M.oy);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
-  posiciona(e);surfista(e,ms,dt);
+  posiciona(c);surfista(e,ms,dt);
   const ond=calmo.matches?0:Math.sin(ms/2300);
-  mar.style.transform=`translate3d(${f1(-e.x*vw*.03+ond*5)}px,${f1((celular.matches?0:-e.x*vh*.035)-e.ceu*vh*.2)}px,0)`;
+  mar.style.transform=`translate3d(${f1(-c.x*Math.cos(e.yaw*RAD)*vw*.03+ond*5)}px,${f1(c.x*Math.sin(e.yaw*RAD)*vh*.035-e.ceu*vh*.2)}px,0)`;
   ceu.style.transform=`translate3d(0,${f1(e.ceu*vh)}px,0)`;
   fundo.style.transform=`translate3d(${f1(ond*vw*.012)}px,${f1(e.fundo*vh-vh*.012)}px,0)`;
   const op=lim(1-(agora-lugar.inicio.b)*4);rodape.style.opacity=op;rodape.style.visibility=op?'visible':'hidden';
@@ -375,8 +373,10 @@ function desenha(ms){
   topo.classList.toggle('lados',!m&&agora>pj&&agora<po);indice.classList.toggle('some',m||agora<pj||agora>po);
   if(p.id!==desenha.id){desenha.id=p.id;for(const a of indice.querySelectorAll('a'))a.toggleAttribute('aria-current',a.hash==='#'+p.id)}
   if(i!==desenha.i){desenha.i=i;passo.classList.toggle('some',!i);passo.children[1].textContent=p.id==='inteira'?'A prancha inteira':g$(p.id).dataset.nome;passo.children[0].disabled=!i;passo.children[2].disabled=i===paradas.length-1}
-  for(const id of PROJETOS)if(!g$(id).classList.contains('chegou')&&agora>lugar[id].a-.16)g$(id).classList.add('chegou');
-  const l=lugar['praia-sem-bituca'],q=Math.round(lim(m?(agora-l.a-.1)/.8:(agora-l.a-.06)/.44)*15);if(q!==auto)recolhe(q);
+  for(const id of PROJETOS)if(!g$(id).classList.contains('chegou')&&agora>lugar[id].a-(id==='boletoflex'?9:m?.75:.4))g$(id).classList.add('chegou');
+  // no computador a rolagem recolhe as bitucas; no celular elas vão sozinhas assim que a parada chega
+  const l=lugar['praia-sem-bituca'],longe=Math.abs(agora-l.a);if(longe>.9)limpa=0;else if(m&&longe<.1)limpa||=ms;
+  const q=Math.round(m?(limpa?(calmo.matches?1:lim((ms-limpa-500)/1800)):0)*15:lim((agora-l.a-.06)/.44)*15);if(q!==auto)recolhe(q);
   // aparelho lento: diminui a resolução antes de perder fluidez
   if(dt>26)lento++;else lento=Math.max(0,lento-.4);
   if(lento>24&&dpr>1&&document.visibilityState==='visible'){dpr=Math.max(1,dpr-.5);lento=0;tela.width=Math.round(vw*dpr);tela.height=Math.round(vh*dpr)}
@@ -392,7 +392,10 @@ mede();
 try{await pinta()}catch(e){console.warn('Prancha: pintura não carregou.',e)}
 for(const i of document.querySelectorAll('[data-ad]'))i.src=window.ADESIVOS[i.dataset.ad];
 const ini=location.hash.slice(1);if(ini in lugar)vaiPara(ini,false);
-agora=antes=le();requestAnimationFrame(desenha);raiz.classList.add('pronta');
+agora=antes=le();noInicio=agora<.3&&!calmo.matches;
+const temMar=$('#mar').decode().catch(()=>{}).then(()=>raiz.classList.add('com-mar'));
+await Promise.race([temMar,new Promise(ok=>setTimeout(ok,800))]);   // espera o mar só se ele não demorar
+Onda.para();requestAnimationFrame(ms=>{ultimo=ms;desenha(ms);raiz.classList.add('pronta')});
 for(const i of document.querySelectorAll('.cola>img,.cola>figure img,#outras-ondas img'))i.loading='eager';   // as peças chegam antes da parada delas
 if(calmo.matches){const re=()=>requestAnimationFrame(desenha);addEventListener('scroll',re,{passive:true});rolo.addEventListener('scroll',re,{passive:true})}
 let pausa;addEventListener('resize',()=>{clearTimeout(pausa);pausa=setTimeout(async()=>{
@@ -419,4 +422,4 @@ ficha.querySelector('.seguinte').addEventListener('click',ev=>{const n=ev.target
 ficha.addEventListener('close',()=>{const b=document.querySelector(`[data-ficha="${ficha.dataset.projeto}"]`);(b||origem)?.focus({preventScroll:true});$('#palco').scrollTop=$('#palco').scrollLeft=0});
 tela.addEventListener('webglcontextlost',ev=>{ev.preventDefault();location.reload()});
 window.prancha={estado,get lugar(){return lugar},get paradas(){return paradas},ir:t=>{if(celular.matches)rolo.scrollLeft=t*vw;else scrollTo(0,t*vh*RITMO)},get t(){return agora},get dpr(){return dpr}};
-})();
+})().catch(e=>{console.warn('Prancha:',e);simples()});      // qualquer falha abre a página comum
