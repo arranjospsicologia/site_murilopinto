@@ -16,4 +16,6 @@ for(const directory of ['fontes','fotos']){
 fs.cpSync(path.join(root,'v2'),path.join(destination,'v2'),{recursive:true});
 // Mesma prancha, com a Morena, em /v3/.
 fs.cpSync(path.join(root,'v3'),path.join(destination,'v3'),{recursive:true});
+// Página original com o capítulo de projetos, em /v4/.
+fs.cpSync(path.join(root,'v4'),path.join(destination,'v4'),{recursive:true});
 console.log('Publicação estática preparada em dist/.');
