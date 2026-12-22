@@ -71,7 +71,7 @@ void main(){vp=p;vo=n;vn=giro*n;vc=c;vec3 q=p;
   gl_Position=mvp*vec4(q,1.);gl_Position.xy+=desl*gl_Position.w;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vp,vo,vn;in float vc;out vec4 s;
-uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float frente,sombra,vira,agua,estica;uniform vec2 faixas;
+uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float frente,sombra,vira,agua,estica;uniform vec2 faixas;uniform float cores;
 float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float r(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){
@@ -85,7 +85,7 @@ void main(){
     float bico=(vp.x-faixas.x)*28.,rabo=(faixas.y-vp.x)*28.;vec3 marinho=vec3(.07,.15,.24),ambar=vec3(.98,.75,.27),coral=vec3(.99,.56,.40);
     vec3 liso=azul;azul=mix(azul,ambar,smoothstep(-.02,.02,bico));azul=mix(azul,coral,smoothstep(-.02,.02,rabo));
     float lb=step(abs(bico),1.),lr=step(abs(rabo),1.);
-    azul=mix(azul,creme,max(lb,lr));azul=mix(azul,marinho,max(step(abs(bico-.55),.24),step(abs(rabo-.55),.24)));azul=mix(azul,coral,step(abs(bico+.45),.24));azul=mix(azul,ambar,step(abs(rabo+.45),.24));azul=mix(liso,azul,smoothstep(1.02,1.25,estica));
+    azul=mix(azul,creme,max(lb,lr));azul=mix(azul,marinho,max(step(abs(bico-.55),.24),step(abs(rabo-.55),.24)));azul=mix(azul,coral,step(abs(bico+.45),.24));azul=mix(azul,ambar,step(abs(rabo+.45),.24));azul=mix(liso,azul,cores);
     k=mix(creme,azul,smoothstep(.55,.9,-o.z));
     float face=smoothstep(.35,.6,abs(o.z)),fio=(1.-smoothstep(.0045,.0062,abs(vp.y)))*(o.z>0.?1.:1.-smoothstep(1.1,1.5,estica));
     vec3 pau=mix(vec3(.62,.43,.22),vec3(.84,.67,.44),.5+.5*sin(vp.y*900.))*(.9+.2*r(vec2(vp.x*60.,vp.y*900.)));
@@ -115,7 +115,7 @@ const prog=gl.createProgram();
 for(const[t,f]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,f);gl.compileShader(o);gl.attachShader(prog,o);
   if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost()){console.warn(gl.getShaderInfoLog(o));return}}
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
-const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','frente','sombra','vira','agua','estica','faixas'].map(n=>[n,gl.getUniformLocation(prog,n)]));
+const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','frente','sombra','vira','agua','estica','faixas','cores'].map(n=>[n,gl.getUniformLocation(prog,n)]));
 [[pos,3],[nor,3],[cor,1]].forEach(([v,n],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)});
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
 const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
@@ -225,7 +225,7 @@ function arrumaColas(){
   const m=celular.matches,X=[1,0,0],Y=[0,1,0],nY=[0,-1,0],Z=[0,0,1];colas.length=0;
   const alto=x=>espessura(x)/2+curva(x)+.001,baixo=(x,k)=>-espessura(x/k)/2+curva(x/k)-.001;
   PROJETOS.forEach((id,i)=>colas.push({el:$('#'+id),c:[XP[i],0,alto(XP[i])],u:m?X:Y,v:m?nY:X,un:m?560:1000,n:Z,desce:!m}));
-  const F=m?{resultado:3.6,carreira:2.395,sobre:.695,'outras-ondas':-.65}:{resultado:2.55,carreira:.6,sobre:-1.4,'outras-ondas':-3.3},k=m?2:1.75;
+  const F=m?{resultado:3.6,carreira:2.395,sobre:.695,'outras-ondas':-.65}:{resultado:2.55,carreira:.6,sobre:-1.37,'outras-ondas':-3.3},k=m?2:1.75;
   for(const id in F)colas.push({el:$('#'+id),c:[F[id],0,baixo(F[id],k)],u:X,v:Y,un:m?550:640,n:[0,0,-1],k});
   for(const q of QUILHAS)colas.push({el:$('#'+q.id),c:[q.x-.012,q.y+.014,-espessura(q.x)/2+curva(q.x)-.062],u:X,v:Z,un:1000,n:Y,k:1});
   for(const c of colas){c.l=c.el.offsetWidth;c.a=c.el.offsetHeight}
@@ -349,7 +349,7 @@ function desenha(ms){
   camera(e,bal);
   gl.viewport(0,0,tela.width,tela.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.uniformMatrix3fv(U.giro,false,giro);gl.uniform1f(U.frente,e.frente);gl.uniform1f(U.agua,suave(-90,-180,0)||lim((-e.phi-90)/90));
-  gl.uniform1f(U.estica,e.estica);
+  gl.uniform1f(U.estica,e.estica);{const a=lugar.pensamento.b,k=Math.min(1,Math.max(0,(agora-a)/(lugar.resultado.a-a)*2));gl.uniform1f(U.cores,k*k*(3-2*k))}
   gl.uniformMatrix4fv(U.mvp,false,[...M].map((v,i)=>i<4?v*e.estica:v));
   const so=lim(1-(e.ceu+.02)*4)*lim((e.phi+88)/50);
   if(so>.01){                                     // sombra macia sobre o mar visto de cima

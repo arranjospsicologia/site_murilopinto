@@ -243,7 +243,7 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
 .m5{left:44px;top:390px;font-size:92px;rotate:-.8deg}
 .m6{left:52px;top:484px;font-size:40px;rotate:-.6deg}
 .vivo .fundo-c{font-size:15.5px}
-.vivo .fundo-c ol{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr .9fr;gap:0;height:100%;align-items:start;padding-top:76px}
+.vivo .fundo-c ol{display:grid;grid-template-columns:1.45fr 1.05fr 1.1fr .92fr;gap:0;width:1160px;height:100%;align-items:start;padding-top:76px}
 .fundo-c li{padding:14px 16px 0;border-top:3px solid #152a38;position:relative}
 .fundo-c li::before{content:"";position:absolute;left:0;top:-14px;width:3px;height:25px;background:#152a38}
 .quando{font:400 34px/1 Mao,cursive}
@@ -417,7 +417,7 @@ html:not(.vivo) .conta,html:not(.vivo) .ler,html:not(.vivo) .projeto>img,html:no
   .m5{left:28px;top:374px;font-size:54px}
   .m6{left:32px;top:430px;font-size:22px}
   .vivo :is(.fundo-c,.fundo-s){width:781px;height:530px;font-size:14.6px;line-height:1.33}
-  .vivo .fundo-c ol{grid-template-columns:1fr 1fr;grid-auto-flow:column dense;grid-template-rows:auto auto;gap:9px 30px;padding:20px 18px 0;align-content:start}
+  .vivo .fundo-c ol{width:auto;grid-template-columns:1fr 1fr;grid-auto-flow:column dense;grid-template-rows:auto auto;gap:9px 30px;padding:20px 18px 0;align-content:start}
   .fundo-c li{padding:7px 0 0;border-width:2px}
   .fundo-c li::before{display:none}
   .fundo-c li .quando{float:right;font-size:25px;height:20px}
