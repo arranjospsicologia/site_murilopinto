@@ -1,4 +1,5 @@
-/* Capítulo Projetos: a cor da página vem somente das peças. */
+/* Capítulo Projetos: a cor da página vem somente das peças.
+   Antes desta, testamos uma versão com o site inteiro em cima de uma prancha. Divertida, mas a minimalista ganhou. */
 /* Folga acima das linhas: til e circunflexo da Bebas Neue não são cortados. */
 .motion-line{padding-top:.18em;margin-top:-.18em}
 .cta-arrow::before{content:'↓'}

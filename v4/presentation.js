@@ -293,6 +293,7 @@ window.MuriloPresentation={
       setReduced(value){reduced=value;if(native){native.setReduced(value);root.classList.add('cinematic');return;}root.classList.toggle('cinematic',!value);if(value){cancelAnimationFrame(raf);raf=0;chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));}else key='';},
       anchorY(target){if(native)return native.anchorY(target);const c=target.closest('main>section,footer')||chapters[0];return starts.find(s=>s.chapter===c)?.y||0;},
       // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
+      // Acertado no olho, em três rodadas: vinha cedo demais, depois saltava em Outros trabalhos, depois em Habilidades.
       surfWave(y){
         if(native)return native.surfWave();
         const at=y,start=starts.find(s=>s.chapter.id==='projects').y,meet=panels.find(p=>p.map).start,from=start+stride*.35;
@@ -302,7 +303,7 @@ window.MuriloPresentation={
       surfProgress(y){
         if(native)return native.surfProgress(y);
         const at=id=>starts.find(s=>s.chapter.id===id).y,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1);
-        // A onda surge no primeiro projeto; ele ajoelha ao chegar em Habilidades e fica em pé na pós-graduação.
+        // Rema nos projetos, ajoelha em Habilidades e só fica em pé na pós: nesta história, o surfe começa na Austrália.
         const works=panels.find(p=>p.kind==='works').start,course=at('writing'),abroad=panels.find(p=>p.map).start,step=stride;
         const knots=[[0,0],[at('projects')-step,.14],[at('projects'),.22],[works+step*.4,.25],[at('skills')-step*.12,.292],[course+step*.5,.31],[abroad,.362],[at('work'),.385],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+lastMethod.length*.2,.87],[maxTravel,1]];
         let i=0;while(i<knots.length-2&&y>knots[i+1][0])i++;
