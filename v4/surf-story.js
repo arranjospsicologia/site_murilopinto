@@ -5,6 +5,7 @@
   const mix=(a,b,t)=>a+(b-a)*t;
   const smooth=t=>t*t*(3-2*t);
   const point=(a,b,t)=>a.map((n,i)=>mix(n,b[i],t));
+  // Se ajustar esses valores, o bonequinho faz coisas incríveis. Mexa em um de cada vez.
   // p, altura/ângulo da prancha, postura (0 deitado, 1 joelhos, 2 em pé),
   // inclinação, flexão, onda (opacidade/x/altura), espuma, grab aéreo.
   const keys=[
@@ -91,6 +92,7 @@
       const coming=approach&&approach.amount<1;
       set('story-wave','opacity',f(coming?approach.opacity:v.waveOpacity));
       const catchUp=smooth(clamp((v.p-.14)/.21));
+      // Já testei a onda mais cedo, mais devagar e aos saltos. Deixa assim.
       // Até o encontro, a onda cruza a tela em velocidade constante, sem depender da pose.
       const waveX=coming?(mix(36,along(approach.contact)+contactPose.waveX*scale,clamp(approach.amount))-x)/scale:mix((36-x)/scale,v.waveX,approach?1:catchUp);
       const waveHeight=coming?mix(.45,contactPose.waveScaleY,clamp(approach.amount)):v.waveScaleY;

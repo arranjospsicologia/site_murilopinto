@@ -82,7 +82,7 @@
 /* O cabeçalho não muda de lugar quando muda a quantidade de itens. */
 .scene-skills .scene-inner,.scene-course .scene-inner{display:grid;height:100%;grid-template-rows:20px auto 1fr 12px;gap:24px}
 .scene-skills .skills-grid,.scene-course .academic-item{align-self:center}
-/* Tipografia da referência original: Bebas Neue 400 + Inter 300/400. */
+/* Tipografia: Bebas Neue 400 + Inter 300/400. */
 body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .display,.scene-title,.scene-hero .hero-title,.scene-quote .about-quote h2{font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;letter-spacing:-.02em!important;line-height:.9}
 .scene-paragraph,.scene-composed .scene-paragraph{font-family:Inter,system-ui,sans-serif;font-weight:400}
@@ -146,7 +146,7 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 .cinematic body::before{content:'';position:fixed;inset:var(--header-height) 0 0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 85% 85%,#101b20 0,transparent 48%),#0a0a0a}
 .cinematic .scroll-story{background:transparent}
 .scene-gate-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-/* As dez habilidades compõem um único quadro, na ordem da referência. */
+/* As dez habilidades compõem um único quadro. */
 .scene-skills .scene-inner{display:grid;grid-template-rows:18px auto minmax(0,1fr);gap:32px}
 .scene-skills .scene-kicker{text-align:left}
 .scene-skills .scene-title{position:static;text-align:left;font-size:clamp(64px,8vw,116px)}

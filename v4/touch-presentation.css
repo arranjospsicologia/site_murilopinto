@@ -134,7 +134,7 @@
 .native-scroll .native-stage .overview-skill{will-change:auto}
 .native-scroll .method-cycle.planning-board path,.native-scroll .method-cycle.planning-board circle{vector-effect:non-scaling-stroke;stroke-width:.8px}
 
-/* Referência móvel: rótulo discreto, texto integral e fotografia abaixo. */
+/* No celular: rótulo discreto, texto integral e fotografia abaixo. */
 .native-scroll.cinematic .scroll-panel.scene-about .scene-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:34px minmax(0,1fr) var(--about-photo-height,188px);gap:16px;height:100%}
 .native-scroll.cinematic .scroll-panel.scene-about .scene-kicker{display:none}
 .native-scroll.cinematic .scroll-panel.scene-about .scene-title{grid-area:1/1;font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;font-size:14px;line-height:20px;letter-spacing:1.4px!important;color:#939aa5;align-self:start;text-wrap:nowrap}

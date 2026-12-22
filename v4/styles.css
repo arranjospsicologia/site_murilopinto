@@ -43,7 +43,6 @@ dialog{padding-top:calc(24px + env(safe-area-inset-top,0px));padding-left:max(32
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.is-prepared>.motion-target{opacity:1;transform:none}.is-prepared>.draw-rule{transform:none}.photo-curtain{display:none!important}.story-stage{display:none}.scroll-story{height:calc(4px + var(--safe-bottom))}.story-track{height:4px}}
 @media print{body{padding:0}.site-header,.desktop-nav,.scroll-story,.skip-link,dialog,.no-script-nav{display:none}.is-prepared>.motion-target{opacity:1;transform:none}.is-prepared>.draw-rule{transform:none}.photo-curtain{display:none}.hero,.hero-inner{min-height:0}.hero-inner{padding:48px 32px}.section,.contact-footer{padding:48px 32px}.hero-title{font-size:96px}}
 
-/* Família fornecida por Murilo no Drive. */
 @font-face{font-family:Rubik;src:url("assets/fontes/rubik-variable.ttf") format("truetype");font-style:normal;font-weight:300 900;font-display:swap}
 body{font-family:Rubik,system-ui,sans-serif}
 .display{font-family:Rubik,system-ui,sans-serif;font-weight:400;letter-spacing:-.055em;line-height:1.02}
