@@ -71,7 +71,7 @@ void main(){vp=p;vo=n;vn=giro*n;vc=c;vec3 q=p;
   gl_Position=mvp*vec4(q,1.);gl_Position.xy+=desl*gl_Position.w;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vp,vo,vn;in float vc;out vec4 s;
-uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float frente,sombra,vira,agua,estica;
+uniform sampler2D pintura,nome,frase;uniform vec4 rNome,rFrase;uniform float frente,sombra,vira,agua,estica;uniform vec2 faixas;
 float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float r(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){
@@ -81,6 +81,11 @@ void main(){
   if(vc>.5){k=vc>1.5?vec3(.16,.42,.58):vec3(.075,.125,.16);brilho=.5;}
   else{
     vec3 creme=vec3(.937,.922,.875),azul=vec3(.655,.78,.85);
+    // fundo da prancha: bico âmbar e rabeta coral, separados do azul por listras de prancha antiga
+    float bico=(vp.x-faixas.x)*28.,rabo=(faixas.y-vp.x)*28.;vec3 marinho=vec3(.07,.15,.24),ambar=vec3(.98,.75,.27),coral=vec3(.99,.56,.40);
+    vec3 liso=azul;azul=mix(azul,ambar,smoothstep(-.02,.02,bico));azul=mix(azul,coral,smoothstep(-.02,.02,rabo));
+    float lb=step(abs(bico),1.),lr=step(abs(rabo),1.);
+    azul=mix(azul,creme,max(lb,lr));azul=mix(azul,marinho,max(step(abs(bico-.55),.24),step(abs(rabo-.55),.24)));azul=mix(azul,coral,step(abs(bico+.45),.24));azul=mix(azul,ambar,step(abs(rabo+.45),.24));azul=mix(liso,azul,smoothstep(1.02,1.25,estica));
     k=mix(creme,azul,smoothstep(.55,.9,-o.z));
     float face=smoothstep(.35,.6,abs(o.z)),fio=(1.-smoothstep(.0045,.0062,abs(vp.y)))*(o.z>0.?1.:1.-smoothstep(1.1,1.5,estica));
     vec3 pau=mix(vec3(.62,.43,.22),vec3(.84,.67,.44),.5+.5*sin(vp.y*900.))*(.9+.2*r(vec2(vp.x*60.,vp.y*900.)));
@@ -110,7 +115,7 @@ const prog=gl.createProgram();
 for(const[t,f]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,f);gl.compileShader(o);gl.attachShader(prog,o);
   if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost()){console.warn(gl.getShaderInfoLog(o));return}}
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
-const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','frente','sombra','vira','agua','estica'].map(n=>[n,gl.getUniformLocation(prog,n)]));
+const U=Object.fromEntries(['mvp','giro','desl','pintura','nome','frase','rNome','rFrase','frente','sombra','vira','agua','estica','faixas'].map(n=>[n,gl.getUniformLocation(prog,n)]));
 [[pos,3],[nor,3],[cor,1]].forEach(([v,n],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)});
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
 const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
@@ -157,7 +162,7 @@ function pintaLetras(m){
    frente: até onde há pintura; estica: comprimento da malha; sx/sy/st: lugar e tamanho do surfista.
    sy: 0 atrás do contorno da prancha, 1 no pé da tela, -1 na superfície da água. */
 const PROJETOS=['boletoflex','praia-sem-bituca','reverse','casa-albornoz','zucchetti','orium'],XP=[-1.93,-1.15,-.37,.41,1.19,1.97];
-let vw=0,vh=0,chaves,interp,total,paradas,lugar,RITMO=.85;
+let vw=0,vh=0,ondas,gutter=.06,chaves,interp,total,paradas,lugar,RITMO=.85;
 const COLUNAS=['yaw','phi','x','esc','prof','ox','oy','ceu','fundo','frente','estica','sx','sy','st'],LOGS={esc:1,st:1};
 function monta(){
   const m=celular.matches,D=ESP/2,k=[],ps=[];let t=0;
@@ -174,7 +179,7 @@ function monta(){
     para('sobre',1,0,{x:1.05,sx:.62});para('sobre',1,0,{x:.34,sx:.42});para('outras-ondas',1,0,{x:-.65,sx:.6});
     para('contato',1,0,{phi:-238,x:-1.95,esc:vw*.93,oy:-.02,estica:1,sx:.42});
   }else{
-    const e=Math.min(vw*.775,vh*1.244),w=Math.min(vw*.955/3.6,vh*.6),b=Math.min(vw*.93,vh*1.9),g=Math.min(vh*.74,vw*.46),q=Math.min(1,vh/760),canto=1-Math.max(74,(vw-e)/4)/vw;
+    const e=Math.min(vw*.775,vh*1.244),w=Math.min(vw*.955/3.6,vh*.6),b=Math.min(vw*.93,vh*1.9),g=Math.min(vh*.74,vw*.46),q=Math.min(1,vh/760),canto=1-(gutter=Math.max(74,(vw-e)/4)/vw);
     para('inicio',0,.15,{yaw:0,phi:0,x:0,esc:w,prof:D,ox:0,oy:.03,ceu:-.02,fundo:1.06,frente:-3.2,estica:.667,sx:.3,sy:0,st:150*q},{sx:.33});
     XP.forEach((x,i)=>para(PROJETOS[i],i?.85:1,.6,{yaw:-90,x:x-.012,esc:e,oy:0,frente:i>4?4:x+.46,estica:1,sx:i===5?1-canto:canto,sy:1,st:118*q},{x:x+.012}));
     para('inteira',1.1,.15,{yaw:-25,phi:-26,x:.02,esc:Math.min(vw*.196,vh*.33),oy:.01,frente:4,sx:.2,sy:1,st:210*q},{yaw:-23});
@@ -184,7 +189,16 @@ function monta(){
     para('sobre',.9,.6,{x:-1.38},{x:-1.41,sx:.56});para('outras-ondas',.9,.5,{x:-3.28},{x:-3.3,sx:.6});
     para('contato',1.15,0,{phi:-236,x:-1.74,esc:Math.min(vw*.62,vh*.98),ox:.03,oy:.09,estica:1,sx:.66});
   }
+  gl.uniform2f(U.faixas,m?1.587:.9,m?-.078:-1.345);
   total=t;chaves=k;paradas=ps;lugar={};for(const p of ps)lugar[p.id]??=p;
+  // o surfista entra e sai: cada passagem é uma lista de [tempo, lugar na tela]; fora delas ele não aparece
+  const L=lugar;ondas=m?
+    [[[-1,.36],[0,.36],[.8,1.3]],[[1.35,-.3],[2,.58],[3,.72],[3.7,1.3]],[[7.35,-.3],[8,.7],[9,.72],[10,.8],[10.7,1.3]],[[15.3,-.3],[16,.42]]]:
+    [[[-1,.3],[L.inicio.b,.34],[L.boletoflex.a-.25,1.2]],
+     [[L['praia-sem-bituca'].a-.6,.8],[L['praia-sem-bituca'].a,1-gutter],[L['praia-sem-bituca'].b,1.005-gutter],[L.reverse.a-.35,1.2]],
+     [[L.orium.b+.25,-.2],[L.inteira.a,.18],[L.inteira.b,.2],[L.pensamento.a,.5],[L.pensamento.b,.56],[L.resultado.a,.64],[L.resultado.b,.68],[L.carreira.a-.2,1.15]],
+     [[L['outras-ondas'].b+.3,-.15],[L.contato.a,.6]]];
+  for(const o of ondas)o.x=pchip(o.map(p=>p[0]),o.map(p=>p[1]));
   const ts=k.map(l=>l.t);
   interp=COLUNAS.map(n=>pchip(ts,k.map(l=>LOGS[n]?Math.log(l.v[n]):l.v[n])));
 }
@@ -266,6 +280,10 @@ const g$=id=>document.getElementById(id),f1=n=>Math.round(n*10)/10,xy=p=>p.map(f
 const mistura=(a,b,q)=>{const o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*q;return o};
 let entrada=calmo.matches?1:0;
 function surfista(e,ms,dt){
+  const o=ondas.find(o=>agora>=o[0][0]&&agora<=o[o.length-1][0]+(o===ondas[ondas.length-1]?1:0)),cena=$('#gente');
+  if(!!o!==surfista.aqui){surfista.aqui=!!o;cena.style.visibility=o?'visible':'hidden'}
+  if(!o)return;
+  e.sx=o.x(agora);
   // sempre pegando onda: vai e volta entre as manobras; a rolagem também o empurra
   const u=(calmo.matches?0:ms*.00007)+agora*.12,z=u%2,vai=.37+.165*(z<1?z:2-z);
   let v=MuriloSurf.pose(vai);
