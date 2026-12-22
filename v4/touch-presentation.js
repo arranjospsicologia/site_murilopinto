@@ -205,10 +205,10 @@
       }else cycle.style.opacity='0';
     }
     function render(){if(paused||!host)return;if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
-      // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
+    // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
     function surfWave(){
-        const at=position(),start=panels.find(p=>p.chapter.id==='projects').start,meet=panels.find(p=>p.map).start,from=start-.35,full=start;
-        return{amount:(at-from)/(meet-from),opacity:Math.max(0,Math.min(1,(at-from)/(full-from))),ratio:meet/Math.max(.001,at)};
+        const at=position(),start=panels.find(p=>p.chapter.id==='projects').start,meet=panels.find(p=>p.map).start,from=start;
+        return{amount:(at-from)/(meet-from),opacity:at>=start-.02?1:0,ratio:meet/Math.max(.001,at)};
     }
     function surfProgress(){
       if(!panels.length)return 0;const at=id=>panels.find(p=>p.chapter.id===id).start,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1),value=position();

@@ -150,3 +150,5 @@
  .career-tags{margin-top:2px;gap:5px}.career-tags .tag{padding:2px 8px}
  .scene-career .scene-paragraph{font-size:15px;line-height:1.6}
 }
+/* O surgimento da onda no rodapé é uma ação no tempo, não na rolagem. */
+#story-wave{transition:opacity 600ms ease-out}

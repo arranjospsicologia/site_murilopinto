@@ -136,7 +136,7 @@ window.MuriloPresentation={
         }
         if(id==='skills'){
           const names=[...chapter.querySelectorAll('.skill')].map(n=>n.textContent);
-          const entry=add(chapter,[title('HABILIDADES'),design.skills(names)],'skills');entry.duration=1.6;
+          const entry=add(chapter,[title('HABILIDADES'),design.skills(names)],'skills');
         }
         if(id==='work'){
           for(const job of [...chapter.querySelectorAll('.work-item')].reverse())career(chapter,job);
@@ -244,7 +244,7 @@ window.MuriloPresentation={
           p.img.style.transform=p.kind==='method'?'scale(1.02)':`scale(${1.035+(1-v)*.025})`;
         }
         p.mark.style.opacity=a;p.mark.style.setProperty('--draw',a);
-      });active=change>.5?Math.min(index+1,panels.length-1):index;
+      });const shown=change>.5?Math.min(index+1,panels.length-1):index;if(shown!==active){active=shown;window.dispatchEvent(new Event('murilo:carousel'));}
       const current=panels[active],inCareer=['writing','work'].includes(current.chapter.id);
       timeline.box.style.opacity=inCareer?'1':'0';if(inCareer)design.paintTimeline(timeline,y);
       const from=panels[index],to=panels[index+1],a=from?.diagramRect,b=to?.diagramRect;
@@ -295,8 +295,9 @@ window.MuriloPresentation={
       // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
       surfWave(y){
         if(native)return native.surfWave();
-        const at=y,start=starts.find(s=>s.chapter.id==='projects').y,meet=panels.find(p=>p.map).start,from=start,full=start+stride*.4;
-        return{amount:(at-from)/(meet-from),opacity:Math.max(0,Math.min(1,(at-from)/(full-from))),ratio:meet/Math.max(.001,at)};
+        const at=y,start=starts.find(s=>s.chapter.id==='projects').y,meet=panels.find(p=>p.map).start,from=start+stride*.35;
+        // A troca de tela termina depois da rolagem: a onda espera a BoletoFlex estar mesmo à vista.
+        return{amount:(at-from)/(meet-from),opacity:at>=from&&(panels[active]?.start??0)>=start?1:0,ratio:meet/Math.max(.001,at)};
       },
       surfProgress(y){
         if(native)return native.surfProgress(y);
