@@ -74,9 +74,11 @@
     const el=Object.fromEntries(ids.map(id=>[id,container.querySelector('#'+id)]));
     const set=(id,key,value)=>el[id].setAttribute(key,value),f=n=>Math.round(n*1000)/1000;
     const xy=p=>p.map(f).join(' ');
-    function render(progress,width,height,travel=progress){
+    // approach: { amount 0..1, opacity 0..1, contact: posição da página em que a onda alcança a prancha }.
+    const contactPose=pose(.362);
+    function render(progress,width,height,travel=progress,approach=null){
       const v=pose(progress,travel),r=rig(v),scale=height<65?.62:.78;
-      const x=mix(24,width-24,travel)+64*smooth(clamp((travel-.92)/.08)),y=height-9;
+      const along=t=>mix(24,width-24,t)+64*smooth(clamp((t-.92)/.08)),x=along(travel),y=height-9;
       set('story-scene','transform',`translate(${f(x)} ${y}) scale(${scale})`);
       set('story-rider','transform',`translate(0 ${f(v.boardY)}) rotate(${f(v.boardAngle)})`);
       set('story-body','transform','translate(0 0)');
@@ -86,9 +88,13 @@
       set('arm-right','d',`M${xy(r.shoulderR)}Q${xy(r.elbowR)} ${xy(r.handR)}`);
       set('leg-left','d',`M${xy(r.hipL)}L${xy(r.kneeL)}L${xy(r.footL)}`);
       set('leg-right','d',`M${xy(r.hipR)}L${xy(r.kneeR)}L${xy(r.footR)}`);
-      set('story-wave','opacity',f(v.waveOpacity));
-      const catchUp=smooth(clamp((v.p-.14)/.21)),waveX=mix((36-x)/scale,v.waveX,catchUp);
-      set('story-wave','transform',`translate(${f(waveX)} 0) scale(1 ${f(v.waveScaleY)})`);
+      const coming=approach&&approach.amount<1;
+      set('story-wave','opacity',f(coming?approach.opacity:v.waveOpacity));
+      const catchUp=smooth(clamp((v.p-.14)/.21));
+      // Até o encontro, a onda cruza a tela em velocidade constante, sem depender da pose.
+      const waveX=coming?(mix(36,along(approach.contact)+contactPose.waveX*scale,clamp(approach.amount))-x)/scale:mix((36-x)/scale,v.waveX,approach?1:catchUp);
+      const waveHeight=coming?mix(.45,contactPose.waveScaleY,clamp(approach.amount)):v.waveScaleY;
+      set('story-wave','transform',`translate(${f(waveX)} 0) scale(1 ${f(waveHeight)})`);
       const curl=smooth(clamp((v.p-.60)/.22));
       set('wave-mass','d',`M-40 0C-43-13-32-29-21-29C${f(-15+curl*6)}-29 ${f(-11+curl*9)} ${f(-26+curl*10)} ${f(-11+curl*7)} ${f(-22+curl*12)}C-24-28-28-10-12 0Z`);
       set('story-foam','opacity',f(v.foamOpacity));

@@ -205,6 +205,11 @@
       }else cycle.style.opacity='0';
     }
     function render(){if(paused||!host)return;if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
+      // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
+    function surfWave(){
+        const at=position(),start=panels.find(p=>p.chapter.id==='projects').start,meet=panels.find(p=>p.map).start,from=start-.35,full=start;
+        return{amount:(at-from)/(meet-from),opacity:Math.max(0,Math.min(1,(at-from)/(full-from))),ratio:meet/Math.max(.001,at)};
+    }
     function surfProgress(){
       if(!panels.length)return 0;const at=id=>panels.find(p=>p.chapter.id===id).start,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1),value=position();
       // A onda surge no primeiro projeto; ele ajoelha ao chegar em Habilidades e fica em pé na pós-graduação.
@@ -212,7 +217,7 @@
         const knots=[[0,0],[at('projects')-step,.14],[at('projects'),.22],[works+step*.4,.25],[at('skills')-step*.12,.292],[course+step*.5,.31],[abroad,.362],[at('work'),.385],[lastWork.start,.55],[at('education'),.67],[lastMethod.start+.2,.87],[at('contato'),1]];
       let i=0;while(i<knots.length-2&&value>knots[i+1][0])i++;const a=knots[i],b=knots[i+1];return a[1]+(b[1]-a[1])*clamp((value-a[0])/Math.max(.001,b[0]-a[0]));
     }
-    return{isNative:true,isHorizontal:true,prepare,beforeBuild,mount,render,surfProgress,position,progress,
+    return{isNative:true,isHorizontal:true,prepare,beforeBuild,mount,render,surfProgress,surfWave,position,progress,
       viewportHeight:()=>geometry?.height||innerHeight,
       shouldMeasure:()=>!geometry||root.clientWidth!==geometry.width||(screen.orientation?.angle??window.orientation??0)!==angle,
       pause(value){paused=value;if(value){pausedPosition=position();cancelAnimationFrame(frame);clearTimeout(settleTimer);frame=0;touching=false;mouse=null;host?.classList.remove('is-dragging');panels.forEach(stopAnimations);panels[Math.round(pausedPosition)]?.entrance.finish();}else if(host){host.scrollLeft=pausedPosition*host.clientWidth;goTo(Math.round(pausedPosition),{instant:true});}},

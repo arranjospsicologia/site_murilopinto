@@ -292,6 +292,12 @@ window.MuriloPresentation={
       pause(value){if(native){native.pause(value);return;}paused=value;if(!value&&!raf)raf=requestAnimationFrame(tick);},
       setReduced(value){reduced=value;if(native){native.setReduced(value);root.classList.add('cinematic');return;}root.classList.toggle('cinematic',!value);if(value){cancelAnimationFrame(raf);raf=0;chapters.forEach(c=>c.style.removeProperty('--chapter-distance'));}else key='';},
       anchorY(target){if(native)return native.anchorY(target);const c=target.closest('main>section,footer')||chapters[0];return starts.find(s=>s.chapter===c)?.y||0;},
+      // Nasce na tela da BoletoFlex e encontra a prancha na pós-graduação.
+      surfWave(y){
+        if(native)return native.surfWave();
+        const at=y,start=starts.find(s=>s.chapter.id==='projects').y,meet=panels.find(p=>p.map).start,from=start,full=start+stride*.4;
+        return{amount:(at-from)/(meet-from),opacity:Math.max(0,Math.min(1,(at-from)/(full-from))),ratio:meet/Math.max(.001,at)};
+      },
       surfProgress(y){
         if(native)return native.surfProgress(y);
         const at=id=>starts.find(s=>s.chapter.id===id).y,lastWork=panels.filter(p=>p.chapter.id==='work').at(-1),lastMethod=panels.filter(p=>p.kind==='method').at(-1);
